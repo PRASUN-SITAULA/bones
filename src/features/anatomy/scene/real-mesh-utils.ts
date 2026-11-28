@@ -1,0 +1,44 @@
+import * as THREE from "three";
+import { ANATOMY_SELECTION_COLOR, getStructureVisualPresentation } from "@/features/anatomy/scene/visual-presentation";
+import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
+import type { AnatomicalStructure } from "@/features/anatomy/types/anatomy";
+
+export interface RealMeshEntry {
+  mesh: THREE.Mesh;
+  material: THREE.MeshStandardMaterial;
+  structure: AnatomicalStructure;
+}
+
+export function anatomyIdFromObject(object: THREE.Object3D): string | null {
+  let current: THREE.Object3D | null = object;
+  while (current) {
+    const anatomyId: unknown = current.userData.anatomyId;
+    if (typeof anatomyId === "string") return anatomyId;
+    current = current.parent;
+  }
+  return null;
+}
+
+export function applyRealMeshPresentation(
+  entry: RealMeshEntry,
+  state: ReturnType<typeof useAnatomyViewerStore.getState>,
+) {
+  const presentation = getStructureVisualPresentation(entry.structure, state);
+  const hovered = state.hoveredId === entry.structure.id;
+  const opacity = presentation.opacity;
+  const transparent = opacity < 1;
+  entry.mesh.visible = presentation.visible;
+  entry.material.color.set(presentation.baseColor);
+  entry.material.opacity = opacity;
+  entry.material.transparent = transparent;
+  entry.material.depthWrite = !transparent;
+  entry.material.depthTest = opacity >= 0.99;
+  entry.material.emissive.set(
+    presentation.selected
+      ? ANATOMY_SELECTION_COLOR
+      : hovered || presentation.related
+        ? presentation.baseColor
+        : "#000000",
+  );
+  entry.material.emissiveIntensity = presentation.selected ? 0.32 : hovered || presentation.related ? 0.18 : 0;
+}

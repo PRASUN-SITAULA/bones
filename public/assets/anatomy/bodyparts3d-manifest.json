@@ -1,0 +1,4229 @@
+{
+  "asset": "bodyparts3d-skeleton.glb",
+  "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
+  "license": "CC BY 4.0",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "generatedAt": "2026-11-28T13:08:02.926843+00:00",
+  "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates; uniformly scaled and centered",
+  "targetBoundsY": [
+    -1.72,
+    3.66
+  ],
+  "scale": 3.152190019170354,
+  "structures": [
+    {
+      "structureId": "skull",
+      "elements": [
+        {
+          "elementId": "FJ3200",
+          "conceptId": "FMA52734",
+          "conceptName": "frontal bone",
+          "nodeName": "skull:FJ3200",
+          "vertexCount": 8472,
+          "triangleCount": 14510,
+          "bounds": [
+            [
+              -0.19957460668373267,
+              3.296300315588124,
+              -0.007510092720673355
+            ],
+            [
+              0.19537778089220914,
+              3.640046637178652,
+              0.21549474237555247
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3309",
+          "conceptId": "FMA52735",
+          "conceptName": "occipital bone",
+          "nodeName": "skull:FJ3309",
+          "vertexCount": 6995,
+          "triangleCount": 12450,
+          "bounds": [
+            [
+              -0.1953465742110195,
+              3.160377881961499,
+              -0.4003990567100662
+            ],
+            [
+              0.19132154277554073,
+              3.4968426446077423,
+              -0.025414532029560934
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3394",
+          "conceptId": "FMA52736",
+          "conceptName": "sphenoid bone",
+          "nodeName": "skull:FJ3394",
+          "vertexCount": 4957,
+          "triangleCount": 8154,
+          "bounds": [
+            [
+              -0.17756380943687186,
+              3.163971378583353,
+              -0.058658473628737266
+            ],
+            [
+              0.1734410601107988,
+              3.383206194416651,
+              0.11347096021508486
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3199",
+          "conceptId": "FMA52740",
+          "conceptName": "ethmoid",
+          "nodeName": "skull:FJ3199",
+          "vertexCount": 12484,
+          "triangleCount": 22276,
+          "bounds": [
+            [
+              -0.06783639008855376,
+              3.2218771092355123,
+              0.034026315161934426
+            ],
+            [
+              0.06364555345806662,
+              3.3323928913076246,
+              0.18338968703030242
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3395",
+          "conceptId": "FMA9710",
+          "conceptName": "vomer",
+          "nodeName": "skull:FJ3395",
+          "vertexCount": 3660,
+          "triangleCount": 7218,
+          "bounds": [
+            [
+              -0.019296824684155618,
+              3.150353917700536,
+              0.0054391038780784605
+            ],
+            [
+              0.015132214274627973,
+              3.2875372273348304,
+              0.17899868633359808
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3281",
+          "conceptId": "FMA52739",
+          "conceptName": "left temporal bone",
+          "nodeName": "skull:FJ3281",
+          "vertexCount": 3013,
+          "triangleCount": 4936,
+          "bounds": [
+            [
+              0.03660858922563866,
+              3.153159366817599,
+              -0.23310791932666872
+            ],
+            [
+              0.22876956020328454,
+              3.392662764474162,
+              0.077372080115546
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3274",
+          "conceptId": "FMA52789",
+          "conceptName": "left parietal bone",
+          "nodeName": "skull:FJ3274",
+          "vertexCount": 8367,
+          "triangleCount": 13210,
+          "bounds": [
+            [
+              -0.024833709496628723,
+              3.286560048428888,
+              -0.3907886597796197
+            ],
+            [
+              0.2359288141748242,
+              3.66,
+              0.07144281068948649
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3269",
+          "conceptId": "FMA53650",
+          "conceptName": "left maxilla",
+          "nodeName": "skull:FJ3269",
+          "vertexCount": 3577,
+          "triangleCount": 5198,
+          "bounds": [
+            [
+              -0.009703796320714669,
+              3.116940703497331,
+              0.05608534091608849
+            ],
+            [
+              0.14432207437070882,
+              3.335387471825837,
+              0.23281602653089356
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3287",
+          "conceptId": "FMA52893",
+          "conceptName": "left zygomatic bone",
+          "nodeName": "skull:FJ3287",
+          "vertexCount": 929,
+          "triangleCount": 1434,
+          "bounds": [
+            [
+              0.10050064394320447,
+              3.1693616235161333,
+              0.04010058532887569
+            ],
+            [
+              0.1993252684532162,
+              3.346262527391974,
+              0.16520785499972782
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3272",
+          "conceptId": "FMA53648",
+          "conceptName": "left nasal bone",
+          "nodeName": "skull:FJ3272",
+          "vertexCount": 263,
+          "triangleCount": 438,
+          "bounds": [
+            [
+              -0.00798424514335705,
+              3.2362826176231207,
+              0.18997776417036846
+            ],
+            [
+              0.02266244948952384,
+              3.336017909829671,
+              0.2535795021871688
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3265",
+          "conceptId": "FMA53646",
+          "conceptName": "left lacrimal bone",
+          "nodeName": "skull:FJ3265",
+          "vertexCount": 366,
+          "triangleCount": 640,
+          "bounds": [
+            [
+              0.02303916771871489,
+              3.223736901346822,
+              0.13158029187521855
+            ],
+            [
+              0.05648913645754417,
+              3.315181933802956,
+              0.17561008206298998
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3273",
+          "conceptId": "FMA53656",
+          "conceptName": "left palatine bone",
+          "nodeName": "skull:FJ3273",
+          "vertexCount": 1164,
+          "triangleCount": 1938,
+          "bounds": [
+            [
+              -0.004897683720385822,
+              3.1363897159156124,
+              -0.017965907014261377
+            ],
+            [
+              0.08652099642718589,
+              3.272690412344539,
+              0.12905223547984385
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3263",
+          "conceptId": "FMA54738",
+          "conceptName": "left inferior nasal concha",
+          "nodeName": "skull:FJ3263",
+          "vertexCount": 482,
+          "triangleCount": 738,
+          "bounds": [
+            [
+              0.014439268342713755,
+              3.175792091155242,
+              0.07858252108290731
+            ],
+            [
+              0.05021249569137216,
+              3.224304295550273,
+              0.19057668027401084
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3386",
+          "conceptId": "FMA52738",
+          "conceptName": "right temporal bone",
+          "nodeName": "skull:FJ3386",
+          "vertexCount": 3102,
+          "triangleCount": 4928,
+          "bounds": [
+            [
+              -0.23326174619960438,
+              3.1534430639193243,
+              -0.23329011590977677
+            ],
+            [
+              -0.04005046550757093,
+              3.3928834177755043,
+              0.07790480022878571
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3380",
+          "conceptId": "FMA52788",
+          "conceptName": "right parietal bone",
+          "nodeName": "skull:FJ3380",
+          "vertexCount": 8028,
+          "triangleCount": 13002,
+          "bounds": [
+            [
+              -0.24019372727076188,
+              3.286812223630422,
+              -0.39040787522530385
+            ],
+            [
+              0.01573554344429718,
+              3.66,
+              0.05946448861663916
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3375",
+          "conceptId": "FMA53649",
+          "conceptName": "right maxilla",
+          "nodeName": "skull:FJ3375",
+          "vertexCount": 3513,
+          "triangleCount": 5324,
+          "bounds": [
+            [
+              -0.15011107134091534,
+              3.116940703497331,
+              0.06415494736516461
+            ],
+            [
+              -0.0008244679082741596,
+              3.335576603226987,
+              0.23643789286292033
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3392",
+          "conceptId": "FMA52892",
+          "conceptName": "right zygomatic bone",
+          "nodeName": "skull:FJ3392",
+          "vertexCount": 934,
+          "triangleCount": 1556,
+          "bounds": [
+            [
+              -0.20359490983418257,
+              3.169424667316518,
+              0.04019830321946998
+            ],
+            [
+              -0.10479487240632042,
+              3.345947308390058,
+              0.16527405099013046
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3378",
+          "conceptId": "FMA53647",
+          "conceptName": "right nasal bone",
+          "nodeName": "skull:FJ3378",
+          "vertexCount": 265,
+          "triangleCount": 416,
+          "bounds": [
+            [
+              -0.02887157034548537,
+              3.234139128410085,
+              0.1909076602260238
+            ],
+            [
+              -0.002370166349504477,
+              3.3350722528239194,
+              0.25788539375335545
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3371",
+          "conceptId": "FMA53645",
+          "conceptName": "right lacrimal bone",
+          "nodeName": "skull:FJ3371",
+          "vertexCount": 401,
+          "triangleCount": 702,
+          "bounds": [
+            [
+              -0.05690459510207097,
+              3.236377183323696,
+              0.1321571426487267
+            ],
+            [
+              -0.023631874008019645,
+              3.316663463111965,
+              0.17806248589790452
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3379",
+          "conceptId": "FMA53655",
+          "conceptName": "right palatine bone",
+          "nodeName": "skull:FJ3379",
+          "vertexCount": 1132,
+          "triangleCount": 1736,
+          "bounds": [
+            [
+              -0.09084895332350694,
+              3.137303851021172,
+              -0.017994276724433936
+            ],
+            [
+              0.0004309705716109131,
+              3.2725012809433878,
+              0.12887886502878956
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3369",
+          "conceptId": "FMA54737",
+          "conceptName": "right inferior nasal concha",
+          "nodeName": "skull:FJ3369",
+          "vertexCount": 572,
+          "triangleCount": 714,
+          "bounds": [
+            [
+              -0.05214541861112758,
+              3.162742024475876,
+              0.0660052829064177
+            ],
+            [
+              -0.02111548071571595,
+              3.2256597372585167,
+              0.18063782514356674
+            ]
+          ]
+        }
+      ],
+      "elementCount": 21
+    },
+    {
+      "structureId": "mandible",
+      "elements": [
+        {
+          "elementId": "FJ3289",
+          "conceptId": "FMA52748",
+          "conceptName": "mandible",
+          "nodeName": "mandible:FJ3289",
+          "vertexCount": 2845,
+          "triangleCount": 5576,
+          "bounds": [
+            [
+              -0.16976560654844633,
+              2.9834139342852755,
+              -0.06042054784945346
+            ],
+            [
+              0.16562741149127932,
+              3.2496794252045946,
+              0.2042950112374402
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "cervical-vertebrae",
+      "elements": [
+        {
+          "elementId": "FJ3176",
+          "conceptId": "FMA12519",
+          "conceptName": "atlas",
+          "nodeName": "cervical-vertebrae:FJ3176",
+          "vertexCount": 1433,
+          "triangleCount": 2094,
+          "bounds": [
+            [
+              -0.1304221772621754,
+              3.1113298052632077,
+              -0.2156908085947449
+            ],
+            [
+              0.1267817130090354,
+              3.1719148974316624,
+              -0.06738531169681036
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3177",
+          "conceptId": "FMA12520",
+          "conceptName": "axis",
+          "nodeName": "cervical-vertebrae:FJ3177",
+          "vertexCount": 1540,
+          "triangleCount": 2288,
+          "bounds": [
+            [
+              -0.08186899439689442,
+              3.0197902071065013,
+              -0.22806283920098655
+            ],
+            [
+              0.07742944997389474,
+              3.162206152172617,
+              -0.07086879688699552
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3161",
+          "conceptId": "FMA12521",
+          "conceptName": "third cervical vertebra",
+          "nodeName": "cervical-vertebrae:FJ3161",
+          "vertexCount": 1323,
+          "triangleCount": 2030,
+          "bounds": [
+            [
+              -0.0941032742992984,
+              2.968819294496516,
+              -0.22345370695495567
+            ],
+            [
+              0.08992819861890711,
+              3.0594132356474724,
+              -0.06685259158357061
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3164",
+          "conceptId": "FMA12522",
+          "conceptName": "fourth cervical vertebra",
+          "nodeName": "cervical-vertebrae:FJ3164",
+          "vertexCount": 1469,
+          "triangleCount": 2410,
+          "bounds": [
+            [
+              -0.08751708847324387,
+              2.929732138258803,
+              -0.21538252441087
+            ],
+            [
+              0.08311379423546465,
+              3.016543451386756,
+              -0.06277082072774691
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3167",
+          "conceptId": "FMA12523",
+          "conceptName": "fifth cervical vertebra",
+          "nodeName": "cervical-vertebrae:FJ3167",
+          "vertexCount": 1539,
+          "triangleCount": 2196,
+          "bounds": [
+            [
+              -0.0936462067465187,
+              2.895593920351189,
+              -0.2299175878082664
+            ],
+            [
+              0.08927853225595611,
+              2.9719399626154948,
+              -0.057524000440837865
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3170",
+          "conceptId": "FMA12524",
+          "conceptName": "sixth cervical vertebra",
+          "nodeName": "cervical-vertebrae:FJ3170",
+          "vertexCount": 1498,
+          "triangleCount": 2374,
+          "bounds": [
+            [
+              -0.0985869493825663,
+              2.857200245917694,
+              -0.2516774707296013
+            ],
+            [
+              0.09436774304190663,
+              2.930173444861488,
+              -0.054692072927615194
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3172",
+          "conceptId": "FMA12525",
+          "conceptName": "seventh cervical vertebra",
+          "nodeName": "cervical-vertebrae:FJ3172",
+          "vertexCount": 1324,
+          "triangleCount": 1820,
+          "bounds": [
+            [
+              -0.10477816579921881,
+              2.803991278394099,
+              -0.2766207503512963
+            ],
+            [
+              0.10062137282093869,
+              2.88951019361419,
+              -0.05985882758803734
+            ]
+          ]
+        }
+      ],
+      "elementCount": 7
+    },
+    {
+      "structureId": "thoracic-vertebrae",
+      "elements": [
+        {
+          "elementId": "FJ3158",
+          "conceptId": "FMA9165",
+          "conceptName": "first thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3158",
+          "vertexCount": 1078,
+          "triangleCount": 1700,
+          "bounds": [
+            [
+              -0.11787141748184672,
+              2.7488594749588096,
+              -0.2897959589744226
+            ],
+            [
+              0.1131815891713249,
+              2.842416474727785,
+              -0.06981974804861564
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3160",
+          "conceptId": "FMA9187",
+          "conceptName": "second thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3160",
+          "vertexCount": 1161,
+          "triangleCount": 1938,
+          "bounds": [
+            [
+              -0.11326638308284073,
+              2.683829794863324,
+              -0.3054503650476264
+            ],
+            [
+              0.10896458936367881,
+              2.7902792518107074,
+              -0.0830466525880564
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3163",
+          "conceptId": "FMA9209",
+          "conceptName": "third thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3163",
+          "vertexCount": 1175,
+          "triangleCount": 2038,
+          "bounds": [
+            [
+              -0.10394850938617316,
+              2.607042445996335,
+              -0.3393691590080069
+            ],
+            [
+              0.10033546918619997,
+              2.731932214555864,
+              -0.10176908520691866
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3166",
+          "conceptId": "FMA9248",
+          "conceptName": "fourth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3166",
+          "vertexCount": 1210,
+          "triangleCount": 2066,
+          "bounds": [
+            [
+              -0.1118151147980147,
+              2.529845312426853,
+              -0.34303267837894696
+            ],
+            [
+              0.1080302802419967,
+              2.667501450564023,
+              -0.12424861310963016
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3169",
+          "conceptId": "FMA9922",
+          "conceptName": "fifth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3169",
+          "vertexCount": 1321,
+          "triangleCount": 2280,
+          "bounds": [
+            [
+              -0.1139894954732384,
+              2.4101566573989546,
+              -0.3437149569846173
+            ],
+            [
+              0.10994586611664652,
+              2.5914075835012493,
+              -0.13558357319956482
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3171",
+          "conceptId": "FMA9945",
+          "conceptName": "sixth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3171",
+          "vertexCount": 1353,
+          "triangleCount": 2248,
+          "bounds": [
+            [
+              -0.11484436940643741,
+              2.3143616027163674,
+              -0.3398977182304214
+            ],
+            [
+              0.11040041191741091,
+              2.5025473468608377,
+              -0.13806781415367297
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3173",
+          "conceptId": "FMA9968",
+          "conceptName": "seventh thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3173",
+          "vertexCount": 1478,
+          "triangleCount": 2574,
+          "bounds": [
+            [
+              -0.11737746930584272,
+              2.219543726939723,
+              -0.34153981064243794
+            ],
+            [
+              0.11445633481507739,
+              2.41655560313787,
+              -0.13252531844296572
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3174",
+          "conceptId": "FMA9991",
+          "conceptName": "eighth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3174",
+          "vertexCount": 1392,
+          "triangleCount": 2424,
+          "bounds": [
+            [
+              -0.10613392272646396,
+              2.139005271949921,
+              -0.34071928612387786
+            ],
+            [
+              0.10131832203417729,
+              2.3259301400867223,
+              -0.11661180235018609
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3175",
+          "conceptId": "FMA10014",
+          "conceptName": "ninth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3175",
+          "vertexCount": 1443,
+          "triangleCount": 2586,
+          "bounds": [
+            [
+              -0.10845204326656184,
+              2.0535178786300214,
+              -0.32425141328556684
+            ],
+            [
+              0.10398286825738197,
+              2.237006859645926,
+              -0.09887978783534711
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3154",
+          "conceptId": "FMA10037",
+          "conceptName": "tenth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3154",
+          "vertexCount": 1584,
+          "triangleCount": 2790,
+          "bounds": [
+            [
+              -0.10612572703241413,
+              1.9688500547151044,
+              -0.3189984777500206
+            ],
+            [
+              0.10160989961095052,
+              2.149659674214717,
+              -0.07869032598156293
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3155",
+          "conceptId": "FMA10059",
+          "conceptName": "eleventh thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3155",
+          "vertexCount": 1593,
+          "triangleCount": 2674,
+          "bounds": [
+            [
+              -0.08438885509821921,
+              1.8930398847540577,
+              -0.3026499594345955
+            ],
+            [
+              0.08053467236177946,
+              2.06183966028063,
+              -0.05197677644510186
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3156",
+          "conceptId": "FMA10081",
+          "conceptName": "twelfth thoracic vertebra",
+          "nodeName": "thoracic-vertebrae:FJ3156",
+          "vertexCount": 1593,
+          "triangleCount": 2772,
+          "bounds": [
+            [
+              -0.07059928464035657,
+              1.8118394698602291,
+              -0.2725402403714803
+            ],
+            [
+              0.0663356324204266,
+              1.9745870405499943,
+              -0.024071699081394376
+            ]
+          ]
+        }
+      ],
+      "elementCount": 12
+    },
+    {
+      "structureId": "lumbar-vertebrae",
+      "elements": [
+        {
+          "elementId": "FJ3157",
+          "conceptId": "FMA13072",
+          "conceptName": "first lumbar vertebra",
+          "nodeName": "lumbar-vertebrae:FJ3157",
+          "vertexCount": 1682,
+          "triangleCount": 2972,
+          "bounds": [
+            [
+              -0.11281782644311279,
+              1.7022693447938682,
+              -0.25154192655877694
+            ],
+            [
+              0.10859578313143585,
+              1.8812506940823603,
+              0.0014452791237896528
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3159",
+          "conceptId": "FMA13073",
+          "conceptName": "second lumbar vertebra",
+          "nodeName": "lumbar-vertebrae:FJ3159",
+          "vertexCount": 1875,
+          "triangleCount": 3214,
+          "bounds": [
+            [
+              -0.1272268022397424,
+              1.6301346283951739,
+              -0.23538253964450206
+            ],
+            [
+              0.12309396590560799,
+              1.7796871316646918,
+              0.01796275482424229
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3162",
+          "conceptId": "FMA13074",
+          "conceptName": "third lumbar vertebra",
+          "nodeName": "lumbar-vertebrae:FJ3162",
+          "vertexCount": 1849,
+          "triangleCount": 3272,
+          "bounds": [
+            [
+              -0.12676027811690518,
+              1.5525182535531419,
+              -0.2506227479491869
+            ],
+            [
+              0.12240111453939435,
+              1.6850268653890061,
+              0.019958091106377106
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3165",
+          "conceptId": "FMA13075",
+          "conceptName": "fourth lumbar vertebra",
+          "nodeName": "lumbar-vertebrae:FJ3165",
+          "vertexCount": 1968,
+          "triangleCount": 3512,
+          "bounds": [
+            [
+              -0.13483997157404265,
+              1.4610133294866456,
+              -0.2612071715955571
+            ],
+            [
+              0.13051611252474649,
+              1.6020360065642893,
+              0.004361054891522215
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3168",
+          "conceptId": "FMA13076",
+          "conceptName": "fifth lumbar vertebra",
+          "nodeName": "lumbar-vertebrae:FJ3168",
+          "vertexCount": 2115,
+          "triangleCount": 3892,
+          "bounds": [
+            [
+              -0.16079699550590285,
+              1.353621367723531,
+              -0.2861447772752176
+            ],
+            [
+              0.1562323091391421,
+              1.5119810899066113,
+              -0.03134852974064915
+            ]
+          ]
+        }
+      ],
+      "elementCount": 5
+    },
+    {
+      "structureId": "sacrum",
+      "elements": [
+        {
+          "elementId": "FJ3393",
+          "conceptId": "FMA16202",
+          "conceptName": "sacrum",
+          "nodeName": "sacrum:FJ3393",
+          "vertexCount": 5293,
+          "triangleCount": 9922,
+          "bounds": [
+            [
+              -0.18787588386558576,
+              0.9698170153693868,
+              -0.36652168252653766
+            ],
+            [
+              0.18343350247156884,
+              1.4248766231068768,
+              -0.0870795644985829
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "sternum",
+      "elements": [
+        {
+          "elementId": "FJ3290",
+          "conceptId": "FMA7486",
+          "conceptName": "manubrium",
+          "nodeName": "sternum:FJ3290",
+          "vertexCount": 1446,
+          "triangleCount": 2546,
+          "bounds": [
+            [
+              -0.08655976836442182,
+              2.537820353175354,
+              0.06865312252252075
+            ],
+            [
+              0.0864935723740191,
+              2.6796058602376363,
+              0.21928682696861443
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3178",
+          "conceptId": "FMA7487",
+          "conceptName": "body of sternum",
+          "nodeName": "sternum:FJ3178",
+          "vertexCount": 3691,
+          "triangleCount": 4646,
+          "bounds": [
+            [
+              -0.07447175007890734,
+              2.220646993446433,
+              0.17697813253130998
+            ],
+            [
+              0.07547950522803597,
+              2.56735637365498,
+              0.3303826120042544
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3153",
+          "conceptId": "FMA7488",
+          "conceptName": "xiphoid process",
+          "nodeName": "sternum:FJ3153",
+          "vertexCount": 495,
+          "triangleCount": 922,
+          "bounds": [
+            [
+              -0.032619807975380645,
+              2.1713782634468,
+              0.28208160434050705
+            ],
+            [
+              0.033392409749079144,
+              2.2359351150394087,
+              0.3288727129850718
+            ]
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "ribs",
+      "elements": [
+        {
+          "elementId": "FJ3228",
+          "conceptId": "FMA7987",
+          "conceptName": "left first rib",
+          "nodeName": "ribs:FJ3228",
+          "vertexCount": 1641,
+          "triangleCount": 3276,
+          "bounds": [
+            [
+              0.04346838514535719,
+              2.6317556157466306,
+              -0.14060185971008402
+            ],
+            [
+              0.21574880889109754,
+              2.8221794148047117,
+              0.06745213812521678
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3229",
+          "conceptId": "FMA8012",
+          "conceptName": "left second rib",
+          "nodeName": "ribs:FJ3229",
+          "vertexCount": 2862,
+          "triangleCount": 5594,
+          "bounds": [
+            [
+              0.04641410671827188,
+              2.516511548645762,
+              -0.18400814671206364
+            ],
+            [
+              0.3015085514286539,
+              2.7860868390852103,
+              0.1831595771589031
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3230",
+          "conceptId": "FMA8039",
+          "conceptName": "left third rib",
+          "nodeName": "ribs:FJ3230",
+          "vertexCount": 3637,
+          "triangleCount": 7254,
+          "bounds": [
+            [
+              0.040076313465727965,
+              2.422986070776977,
+              -0.22747337966740172
+            ],
+            [
+              0.3392465703381613,
+              2.7134288591433338,
+              0.22139564209143942
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3231",
+          "conceptId": "FMA8148",
+          "conceptName": "left fourth rib",
+          "nodeName": "ribs:FJ3231",
+          "vertexCount": 4445,
+          "triangleCount": 8850,
+          "bounds": [
+            [
+              0.04064812073520547,
+              2.3197833695493397,
+              -0.2705512084693838
+            ],
+            [
+              0.36650670962394655,
+              2.64839917904785,
+              0.2621786765594655
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3232",
+          "conceptId": "FMA8093",
+          "conceptName": "left fifth rib",
+          "nodeName": "ribs:FJ3232",
+          "vertexCount": 4912,
+          "triangleCount": 9710,
+          "bounds": [
+            [
+              0.04411174712826986,
+              2.1970686121030387,
+              -0.30355211621808204
+            ],
+            [
+              0.39641153633581566,
+              2.572652052887186,
+              0.2794936563347682
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3233",
+          "conceptId": "FMA8202",
+          "conceptName": "left sixth rib",
+          "nodeName": "ribs:FJ3233",
+          "vertexCount": 5172,
+          "triangleCount": 10264,
+          "bounds": [
+            [
+              0.04023739037570757,
+              2.089043060146071,
+              -0.33216864286911624
+            ],
+            [
+              0.4193783928154909,
+              2.4954549193177034,
+              0.2662765235843869
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3234",
+          "conceptId": "FMA8256",
+          "conceptName": "left seventh rib",
+          "nodeName": "ribs:FJ3234",
+          "vertexCount": 5054,
+          "triangleCount": 10032,
+          "bounds": [
+            [
+              0.03899889491717554,
+              1.9859349246190081,
+              -0.32947809107825343
+            ],
+            [
+              0.4279649584277109,
+              2.411669708608156,
+              0.22439337479967042
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3235",
+          "conceptId": "FMA8310",
+          "conceptName": "left eighth rib",
+          "nodeName": "ribs:FJ3235",
+          "vertexCount": 4211,
+          "triangleCount": 8336,
+          "bounds": [
+            [
+              0.038960753417943576,
+              1.8896670414335455,
+              -0.32925233122908043
+            ],
+            [
+              0.41491489174834567,
+              2.3204768513535576,
+              0.16912602719355666
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3236",
+          "conceptId": "FMA8391",
+          "conceptName": "left ninth rib",
+          "nodeName": "ribs:FJ3236",
+          "vertexCount": 3805,
+          "triangleCount": 7576,
+          "bounds": [
+            [
+              0.04585711474188448,
+              1.8122492545627213,
+              -0.3199278694552728
+            ],
+            [
+              0.402763199224444,
+              2.238645998455895,
+              0.08378678680455762
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3225",
+          "conceptId": "FMA8472",
+          "conceptName": "left tenth rib",
+          "nodeName": "ribs:FJ3225",
+          "vertexCount": 3419,
+          "triangleCount": 6826,
+          "bounds": [
+            [
+              0.049022228740133435,
+              1.72673033934263,
+              -0.3078649426023109
+            ],
+            [
+              0.38563419866027226,
+              2.155522747650373,
+              0.027403563931657493
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3226",
+          "conceptId": "FMA8532",
+          "conceptName": "left eleventh rib",
+          "nodeName": "ribs:FJ3226",
+          "vertexCount": 2435,
+          "triangleCount": 4866,
+          "bounds": [
+            [
+              0.05128140332687283,
+              1.6797627080569912,
+              -0.2870387383646543
+            ],
+            [
+              0.34687802237457277,
+              2.0381036694362775,
+              -0.04100936171140243
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3227",
+          "conceptId": "FMA8534",
+          "conceptName": "left twelfth rib",
+          "nodeName": "ribs:FJ3227",
+          "vertexCount": 1411,
+          "triangleCount": 2818,
+          "bounds": [
+            [
+              0.05320833708559166,
+              1.6900703694196786,
+              -0.25534819600692515
+            ],
+            [
+              0.2686000028475173,
+              1.9354053186117077,
+              -0.13539192004639927
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3334",
+          "conceptId": "FMA7857",
+          "conceptName": "right first rib",
+          "nodeName": "ribs:FJ3334",
+          "vertexCount": 1642,
+          "triangleCount": 3276,
+          "bounds": [
+            [
+              -0.21994279771160383,
+              2.6317556157466306,
+              -0.14060942496613008
+            ],
+            [
+              -0.04766552615588267,
+              2.8221794148047117,
+              0.06746474688529355
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3336",
+          "conceptId": "FMA7882",
+          "conceptName": "right second rib",
+          "nodeName": "ribs:FJ3336",
+          "vertexCount": 2861,
+          "triangleCount": 5594,
+          "bounds": [
+            [
+              -0.30570758375319085,
+              2.5166376362465286,
+              -0.1839889183529467
+            ],
+            [
+              -0.050624171707875955,
+              2.7860868390852103,
+              0.18325414285947822
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3338",
+          "conceptId": "FMA7909",
+          "conceptName": "right third rib",
+          "nodeName": "ribs:FJ3338",
+          "vertexCount": 3634,
+          "triangleCount": 7254,
+          "bounds": [
+            [
+              -0.3434547440137539,
+              2.4229230269765942,
+              -0.22756447795895574
+            ],
+            [
+              -0.04423941082404641,
+              2.7133973372431424,
+              0.22143031618165032
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3340",
+          "conceptId": "FMA7957",
+          "conceptName": "right fourth rib",
+          "nodeName": "ribs:FJ3340",
+          "vertexCount": 4435,
+          "triangleCount": 8832,
+          "bounds": [
+            [
+              -0.37070857891950076,
+              2.3197833695493397,
+              -0.27054301277533394
+            ],
+            [
+              -0.047353459343984806,
+              2.64839917904785,
+              0.26216921998940795
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3342",
+          "conceptId": "FMA8066",
+          "conceptName": "right fifth rib",
+          "nodeName": "ribs:FJ3342",
+          "vertexCount": 4910,
+          "triangleCount": 9710,
+          "bounds": [
+            [
+              -0.40061025344135076,
+              2.197037090202847,
+              -0.30353667048698807
+            ],
+            [
+              -0.04830636638678,
+              2.572652052887186,
+              0.27937702530405895
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3344",
+          "conceptId": "FMA8175",
+          "conceptName": "right sixth rib",
+          "nodeName": "ribs:FJ3344",
+          "vertexCount": 5168,
+          "triangleCount": 10246,
+          "bounds": [
+            [
+              -0.4235266748807192,
+              2.089074582046263,
+              -0.3321780679172736
+            ],
+            [
+              -0.04680308696663766,
+              2.4918929445960414,
+              0.26630804548457865
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3346",
+          "conceptId": "FMA8229",
+          "conceptName": "right seventh rib",
+          "nodeName": "ribs:FJ3346",
+          "vertexCount": 5058,
+          "triangleCount": 10032,
+          "bounds": [
+            [
+              -0.43215106677316933,
+              1.9859349246190081,
+              -0.3295128912560651
+            ],
+            [
+              -0.04318563370063776,
+              2.4117327524085397,
+              0.22437761384957455
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3347",
+          "conceptId": "FMA8283",
+          "conceptName": "right eighth rib",
+          "nodeName": "ribs:FJ3347",
+          "vertexCount": 4199,
+          "triangleCount": 8336,
+          "bounds": [
+            [
+              -0.41917350046424495,
+              1.8896985633337378,
+              -0.3292683443543778
+            ],
+            [
+              -0.04314402479238471,
+              2.320508373253749,
+              0.16913548376361406
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3348",
+          "conceptId": "FMA8364",
+          "conceptName": "right ninth rib",
+          "nodeName": "ribs:FJ3348",
+          "vertexCount": 3808,
+          "triangleCount": 7576,
+          "bounds": [
+            [
+              -0.40697452509005577,
+              1.8122492545627213,
+              -0.31992342486734576
+            ],
+            [
+              -0.05004133177333136,
+              2.2386775203560862,
+              0.08388135250513273
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3330",
+          "conceptId": "FMA8445",
+          "conceptName": "right tenth rib",
+          "nodeName": "ribs:FJ3330",
+          "vertexCount": 3415,
+          "triangleCount": 6820,
+          "bounds": [
+            [
+              -0.38979508948557723,
+              1.7267933831430133,
+              -0.3078498120902189
+            ],
+            [
+              -0.05321968496966084,
+              2.1554912257501817,
+              0.027315302611120723
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3331",
+          "conceptId": "FMA8531",
+          "conceptName": "right eleventh rib",
+          "nodeName": "ribs:FJ3331",
+          "vertexCount": 2437,
+          "triangleCount": 4866,
+          "bounds": [
+            [
+              -0.35103891319987773,
+              1.679825751857375,
+              -0.2870368470506428
+            ],
+            [
+              -0.05549997922952866,
+              2.038072147536086,
+              -0.04098855725727592
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3332",
+          "conceptId": "FMA8533",
+          "conceptName": "right twelfth rib",
+          "nodeName": "ribs:FJ3332",
+          "vertexCount": 1412,
+          "triangleCount": 2818,
+          "bounds": [
+            [
+              -0.2728021873620734,
+              1.6901018913198704,
+              -0.25541975072036033
+            ],
+            [
+              -0.05744235871934143,
+              1.9354368405118996,
+              -0.13530523482087203
+            ]
+          ]
+        }
+      ],
+      "elementCount": 24
+    },
+    {
+      "structureId": "pelvis",
+      "elements": [
+        {
+          "elementId": "FJ3288",
+          "conceptId": "FMA16587",
+          "conceptName": "left hip bone",
+          "nodeName": "pelvis:FJ3288",
+          "vertexCount": 1257,
+          "triangleCount": 2332,
+          "bounds": [
+            [
+              0.00863640173642305,
+              0.8724584744372914,
+              -0.33951154343117285
+            ],
+            [
+              0.456259016039784,
+              1.5222477727990487,
+              0.09479738654151965
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3152",
+          "conceptId": "FMA16586",
+          "conceptName": "right hip bone",
+          "nodeName": "pelvis:FJ3152",
+          "vertexCount": 1282,
+          "triangleCount": 2374,
+          "bounds": [
+            [
+              -0.45669717045244895,
+              0.8730952168211641,
+              -0.3401298770253333
+            ],
+            [
+              -0.008828653805692404,
+              1.5215511388048124,
+              0.09455782010006272
+            ]
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "clavicle-left",
+      "elements": [
+        {
+          "elementId": "FJ3237",
+          "conceptId": "FMA13323",
+          "conceptName": "left clavicle",
+          "nodeName": "clavicle-left:FJ3237",
+          "vertexCount": 602,
+          "triangleCount": 1176,
+          "bounds": [
+            [
+              0.02637825108412185,
+              2.626901243117108,
+              -0.17221674950735308
+            ],
+            [
+              0.4536994377442177,
+              2.773950907511405,
+              0.11996131946455664
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "clavicle-right",
+      "elements": [
+        {
+          "elementId": "FJ3362",
+          "conceptId": "FMA13322",
+          "conceptName": "right clavicle",
+          "nodeName": "clavicle-right:FJ3362",
+          "vertexCount": 583,
+          "triangleCount": 1146,
+          "bounds": [
+            [
+              -0.4579738074102128,
+              2.627184940218833,
+              -0.17213794475687383
+            ],
+            [
+              -0.030488454693918615,
+              2.7747704769163892,
+              0.11955153476206452
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "scapula-left",
+      "elements": [
+        {
+          "elementId": "FJ3279",
+          "conceptId": "FMA13396",
+          "conceptName": "left scapula",
+          "nodeName": "scapula-left:FJ3279",
+          "vertexCount": 14068,
+          "triangleCount": 28106,
+          "bounds": [
+            [
+              0.17983527756468584,
+              2.234201410528865,
+              -0.35965826158829706
+            ],
+            [
+              0.5246930613559724,
+              2.7571812566094183,
+              -0.019469501653405653
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "scapula-right",
+      "elements": [
+        {
+          "elementId": "FJ3384",
+          "conceptId": "FMA13395",
+          "conceptName": "right scapula",
+          "nodeName": "scapula-right:FJ3384",
+          "vertexCount": 13118,
+          "triangleCount": 26172,
+          "bounds": [
+            [
+              -0.5247592573463752,
+              2.234232932429057,
+              -0.3596782779949188
+            ],
+            [
+              -0.1798775169109429,
+              2.7571812566094183,
+              -0.019434827563194788
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "humerus-left",
+      "elements": [
+        {
+          "elementId": "FJ3262",
+          "conceptId": "FMA23131",
+          "conceptName": "left humerus",
+          "nodeName": "humerus-left:FJ3262",
+          "vertexCount": 2073,
+          "triangleCount": 3844,
+          "bounds": [
+            [
+              0.4415036145600476,
+              1.7464315269624444,
+              -0.18271858577522104
+            ],
+            [
+              0.758888171020253,
+              2.7151310417536862,
+              -0.02771563074355532
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "humerus-right",
+      "elements": [
+        {
+          "elementId": "FJ3368",
+          "conceptId": "FMA23130",
+          "conceptName": "right humerus",
+          "nodeName": "humerus-right:FJ3368",
+          "vertexCount": 2233,
+          "triangleCount": 3784,
+          "bounds": [
+            [
+              -0.7592096944022085,
+              1.746400005062253,
+              -0.1827715425675431
+            ],
+            [
+              -0.4416233977807763,
+              2.71519408555407,
+              -0.02774715264374701
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "radius-left",
+      "elements": [
+        {
+          "elementId": "FJ3277",
+          "conceptId": "FMA23465",
+          "conceptName": "left radius",
+          "nodeName": "radius-left:FJ3277",
+          "vertexCount": 368,
+          "triangleCount": 632,
+          "bounds": [
+            [
+              0.6929317470591325,
+              1.043344999756555,
+              -0.1498935702295925
+            ],
+            [
+              0.8798786805260687,
+              1.7647142290736324,
+              0.05746600014448517
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "radius-right",
+      "elements": [
+        {
+          "elementId": "FJ3349",
+          "conceptId": "FMA23464",
+          "conceptName": "right radius",
+          "nodeName": "radius-right:FJ3349",
+          "vertexCount": 388,
+          "triangleCount": 672,
+          "bounds": [
+            [
+              -0.8811805350039863,
+              1.042311081430267,
+              -0.15104947830962223
+            ],
+            [
+              -0.6929884864794777,
+              1.7648403166743993,
+              0.05638164677789053
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "ulna-left",
+      "elements": [
+        {
+          "elementId": "FJ3286",
+          "conceptId": "FMA23468",
+          "conceptName": "left ulna",
+          "nodeName": "ulna-left:FJ3286",
+          "vertexCount": 496,
+          "triangleCount": 824,
+          "bounds": [
+            [
+              0.6206078992592879,
+              1.039729437804566,
+              -0.20321916878389734
+            ],
+            [
+              0.7789360995421765,
+              1.819751466808347,
+              0.04494234919832134
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "ulna-right",
+      "elements": [
+        {
+          "elementId": "FJ3391",
+          "conceptId": "FMA23467",
+          "conceptName": "right ulna",
+          "nodeName": "ulna-right:FJ3391",
+          "vertexCount": 500,
+          "triangleCount": 834,
+          "bounds": [
+            [
+              -0.7791882747437103,
+              1.040224331637576,
+              -0.2024408930681642
+            ],
+            [
+              -0.6206394211594798,
+              1.8196884230079637,
+              0.045620070052442986
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "femur-left",
+      "elements": [
+        {
+          "elementId": "FJ3259",
+          "conceptId": "FMA24475",
+          "conceptName": "left femur",
+          "nodeName": "femur-left:FJ3259",
+          "vertexCount": 1623,
+          "triangleCount": 3204,
+          "bounds": [
+            [
+              0.100730438595602,
+              -0.3376515129721116,
+              -0.18767918720838944
+            ],
+            [
+              0.4735424739148951,
+              1.1318458867347816,
+              0.01025880241738994
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "femur-right",
+      "elements": [
+        {
+          "elementId": "FJ3365",
+          "conceptId": "FMA24474",
+          "conceptName": "right femur",
+          "nodeName": "femur-right:FJ3365",
+          "vertexCount": 1574,
+          "triangleCount": 3102,
+          "bounds": [
+            [
+              -0.47328399433332324,
+              -0.33735520711030964,
+              -0.18752788208746923
+            ],
+            [
+              -0.10056999212362638,
+              1.1318868652050307,
+              0.009994018455779628
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "patella-left",
+      "elements": [
+        {
+          "elementId": "FJ3275",
+          "conceptId": "FMA24487",
+          "conceptName": "left patella",
+          "nodeName": "patella-left:FJ3275",
+          "vertexCount": 180,
+          "triangleCount": 310,
+          "bounds": [
+            [
+              0.1909659757413783,
+              -0.35832672730784987,
+              -0.025597359050672824
+            ],
+            [
+              0.3221963745244689,
+              -0.23455283401510682,
+              0.04327799286819944
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "patella-right",
+      "elements": [
+        {
+          "elementId": "FJ3381",
+          "conceptId": "FMA24486",
+          "conceptName": "right patella",
+          "nodeName": "patella-right:FJ3381",
+          "vertexCount": 178,
+          "triangleCount": 306,
+          "bounds": [
+            [
+              -0.32246431067609854,
+              -0.35836140139806094,
+              -0.025310509758928297
+            ],
+            [
+              -0.19112137870932355,
+              -0.23444881174447427,
+              0.04320234030773931
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "tibia-left",
+      "elements": [
+        {
+          "elementId": "FJ3282",
+          "conceptId": "FMA24478",
+          "conceptName": "left tibia",
+          "nodeName": "tibia-left:FJ3282",
+          "vertexCount": 880,
+          "triangleCount": 1692,
+          "bounds": [
+            [
+              0.11040135757441664,
+              -1.517047601057425,
+              -0.17979902737946546
+            ],
+            [
+              0.3449898605530897,
+              -0.31934989772080846,
+              0.01731655587031238
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "tibia-right",
+      "elements": [
+        {
+          "elementId": "FJ3387",
+          "conceptId": "FMA24477",
+          "conceptName": "right tibia",
+          "nodeName": "tibia-right:FJ3387",
+          "vertexCount": 857,
+          "triangleCount": 1664,
+          "bounds": [
+            [
+              -0.344734533161537,
+              -1.5168642381640098,
+              -0.1795128085257248
+            ],
+            [
+              -0.11104062171030456,
+              -0.3191670706996965,
+              0.018325256676446848
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "fibula-left",
+      "elements": [
+        {
+          "elementId": "FJ3260",
+          "conceptId": "FMA24481",
+          "conceptName": "left fibula",
+          "nodeName": "fibula-left:FJ3260",
+          "vertexCount": 577,
+          "triangleCount": 1124,
+          "bounds": [
+            [
+              0.26641837213524944,
+              -1.577239520564788,
+              -0.19066809378456676
+            ],
+            [
+              0.3785701408273115,
+              -0.3657848088932072,
+              -0.09741055206741181
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "fibula-right",
+      "elements": [
+        {
+          "elementId": "FJ3366",
+          "conceptId": "FMA24480",
+          "conceptName": "right fibula",
+          "nodeName": "fibula-right:FJ3366",
+          "vertexCount": 593,
+          "triangleCount": 1142,
+          "bounds": [
+            [
+              -0.37881601164880696,
+              -1.5775210111335,
+              -0.1908149858394601
+            ],
+            [
+              -0.2659029890671153,
+              -0.36572491728284295,
+              -0.09725357300445713
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "talus-left",
+      "elements": [
+        {
+          "elementId": "FJ3280",
+          "conceptId": "FMA24483",
+          "conceptName": "left talus",
+          "nodeName": "talus-left:FJ3280",
+          "vertexCount": 776,
+          "triangleCount": 1356,
+          "bounds": [
+            [
+              0.1564271144823268,
+              -1.5965151625320149,
+              -0.18978548057919906
+            ],
+            [
+              0.28422635442955047,
+              -1.4880681312475834,
+              -0.010542499519115206
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "talus-right",
+      "elements": [
+        {
+          "elementId": "FJ3385",
+          "conceptId": "FMA24482",
+          "conceptName": "right talus",
+          "nodeName": "talus-right:FJ3385",
+          "vertexCount": 812,
+          "triangleCount": 1380,
+          "bounds": [
+            [
+              -0.284088288506711,
+              -1.5960439101241488,
+              -0.1899746119803493
+            ],
+            [
+              -0.15646777773357426,
+              -1.4880277201715377,
+              -0.010882936041185594
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "calcaneus-left",
+      "elements": [
+        {
+          "elementId": "FJ3256",
+          "conceptId": "FMA24498",
+          "conceptName": "left calcaneus",
+          "nodeName": "calcaneus-left:FJ3256",
+          "vertexCount": 719,
+          "triangleCount": 1288,
+          "bounds": [
+            [
+              0.14184697476765626,
+              -1.7134979776474573,
+              -0.26735205081892777
+            ],
+            [
+              0.31760678585655683,
+              -1.557950008961477,
+              -0.046903641828249056
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "calcaneus-right",
+      "elements": [
+        {
+          "elementId": "FJ3360",
+          "conceptId": "FMA24497",
+          "conceptName": "right calcaneus",
+          "nodeName": "calcaneus-right:FJ3360",
+          "vertexCount": 739,
+          "triangleCount": 1262,
+          "bounds": [
+            [
+              -0.31771396031720883,
+              -1.7137296636138664,
+              -0.26798784754579447
+            ],
+            [
+              -0.14149014685748634,
+              -1.5582132168280778,
+              -0.04688252215512066
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "hand-bones-left",
+      "elements": [
+        {
+          "elementId": "FJ3278",
+          "conceptId": "FMA24436",
+          "conceptName": "left scaphoid",
+          "nodeName": "hand-bones-left:FJ3278",
+          "vertexCount": 176,
+          "triangleCount": 312,
+          "bounds": [
+            [
+              0.7862870066668818,
+              1.0120027743959439,
+              0.007897812093031345
+            ],
+            [
+              0.8604422768678642,
+              1.0607419364723556,
+              0.054919030608995514
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3268",
+          "conceptId": "FMA24438",
+          "conceptName": "left lunate",
+          "nodeName": "hand-bones-left:FJ3268",
+          "vertexCount": 187,
+          "triangleCount": 314,
+          "bounds": [
+            [
+              0.7449523389455008,
+              1.0151612687951526,
+              0.005063993265797207
+            ],
+            [
+              0.7971021706226553,
+              1.0550869075779643,
+              0.05708458515216552
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3285",
+          "conceptId": "FMA24440",
+          "conceptName": "left triquetral",
+          "nodeName": "hand-bones-left:FJ3285",
+          "vertexCount": 180,
+          "triangleCount": 304,
+          "bounds": [
+            [
+              0.7307107444388892,
+              0.989083200766556,
+              0.017032858768587025
+            ],
+            [
+              0.7651011375480378,
+              1.031861571516717,
+              0.06551984564346534
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3276",
+          "conceptId": "FMA24442",
+          "conceptName": "left pisiform",
+          "nodeName": "hand-bones-left:FJ3276",
+          "vertexCount": 116,
+          "triangleCount": 210,
+          "bounds": [
+            [
+              0.7307643316692151,
+              0.9915293002214323,
+              0.056769366150248524
+            ],
+            [
+              0.7565870723062587,
+              1.0279433993228884,
+              0.09005018837264907
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3283",
+          "conceptId": "FMA24444",
+          "conceptName": "left trapezium",
+          "nodeName": "hand-bones-left:FJ3283",
+          "vertexCount": 226,
+          "triangleCount": 356,
+          "bounds": [
+            [
+              0.834606927470744,
+              0.9789898883251726,
+              0.027387802981561623
+            ],
+            [
+              0.8882382884569086,
+              1.0421786894494616,
+              0.0804832916644671
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3284",
+          "conceptId": "FMA24445",
+          "conceptName": "left trapezoid",
+          "nodeName": "hand-bones-left:FJ3284",
+          "vertexCount": 279,
+          "triangleCount": 398,
+          "bounds": [
+            [
+              0.8266381911022814,
+              0.9694545135171826,
+              0.01457415055363414
+            ],
+            [
+              0.8614257601538454,
+              1.009008193877732,
+              0.06124232378745118
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3257",
+          "conceptId": "FMA24447",
+          "conceptName": "left capitate",
+          "nodeName": "hand-bones-left:FJ3257",
+          "vertexCount": 237,
+          "triangleCount": 402,
+          "bounds": [
+            [
+              0.7836328626707404,
+              0.9676955914864853,
+              0.004890622814742796
+            ],
+            [
+              0.8330528977912932,
+              1.038380300476361,
+              0.057778066956383
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3261",
+          "conceptId": "FMA24449",
+          "conceptName": "left hamate",
+          "nodeName": "hand-bones-left:FJ3261",
+          "vertexCount": 280,
+          "triangleCount": 452,
+          "bounds": [
+            [
+              0.7457656039704469,
+              0.9648334029490784,
+              0.007251613139101433
+            ],
+            [
+              0.7929633451274846,
+              1.0259070845705043,
+              0.0786802389735016
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3240",
+          "conceptId": "FMA24465",
+          "conceptName": "left first metacarpal bone",
+          "nodeName": "hand-bones-left:FJ3240",
+          "vertexCount": 304,
+          "triangleCount": 578,
+          "bounds": [
+            [
+              0.8584753102959021,
+              0.8987603479572488,
+              0.04534267733075598
+            ],
+            [
+              0.9759637366904194,
+              1.0157444239486992,
+              0.14109360135307464
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3243",
+          "conceptId": "FMA24467",
+          "conceptName": "left second metacarpal bone",
+          "nodeName": "hand-bones-left:FJ3243",
+          "vertexCount": 420,
+          "triangleCount": 774,
+          "bounds": [
+            [
+              0.8253394888143832,
+              0.7687230530964142,
+              0.02551855430019366
+            ],
+            [
+              0.9223386800842934,
+              0.9825266455266817,
+              0.10531939682551031
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3246",
+          "conceptId": "FMA24469",
+          "conceptName": "left third metacarpal bone",
+          "nodeName": "hand-bones-left:FJ3246",
+          "vertexCount": 392,
+          "triangleCount": 708,
+          "bounds": [
+            [
+              0.7954535752426292,
+              0.7737886224572208,
+              0.010681195879958753
+            ],
+            [
+              0.8581569391039657,
+              0.9767140071313316,
+              0.10651722903279502
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3249",
+          "conceptId": "FMA24471",
+          "conceptName": "left fourth metacarpal bone",
+          "nodeName": "hand-bones-left:FJ3249",
+          "vertexCount": 316,
+          "triangleCount": 528,
+          "bounds": [
+            [
+              0.7607668762716785,
+              0.7883013053054813,
+              0.021676034666824964
+            ],
+            [
+              0.799910771929736,
+              0.9773223798050312,
+              0.1036739536355034
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3252",
+          "conceptId": "FMA24473",
+          "conceptName": "left fifth metacarpal bone",
+          "nodeName": "hand-bones-left:FJ3252",
+          "vertexCount": 282,
+          "triangleCount": 500,
+          "bounds": [
+            [
+              0.7100607476233043,
+              0.8096668492554178,
+              0.03531240868975594
+            ],
+            [
+              0.7734954195690884,
+              0.9821799046245732,
+              0.11158279839360177
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3318",
+          "conceptId": "FMA65470",
+          "conceptName": "proximal phalanx of left thumb",
+          "nodeName": "hand-bones-left:FJ3318",
+          "vertexCount": 202,
+          "triangleCount": 346,
+          "bounds": [
+            [
+              0.9415071475908683,
+              0.8206932099424755,
+              0.1059372260692677
+            ],
+            [
+              1.0043145337228376,
+              0.9204253499590067,
+              0.17567627805339253
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3188",
+          "conceptId": "FMA23951",
+          "conceptName": "distal phalanx of left thumb",
+          "nodeName": "hand-bones-left:FJ3188",
+          "vertexCount": 189,
+          "triangleCount": 270,
+          "bounds": [
+            [
+              0.9797873431836731,
+              0.7693566432902676,
+              0.15199702662938497
+            ],
+            [
+              1.0210715758647473,
+              0.8418191874509555,
+              0.20253293701672404
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3313",
+          "conceptId": "FMA71915",
+          "conceptName": "proximal phalanx of left index finger",
+          "nodeName": "hand-bones-left:FJ3313",
+          "vertexCount": 222,
+          "triangleCount": 392,
+          "bounds": [
+            [
+              0.8851459900481023,
+              0.6636889294676387,
+              0.07901752330555291
+            ],
+            [
+              0.9544815617097735,
+              0.7823216008391152,
+              0.15141702366585755
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3296",
+          "conceptId": "FMA23938",
+          "conceptName": "middle phalanx of left index finger",
+          "nodeName": "hand-bones-left:FJ3296",
+          "vertexCount": 188,
+          "triangleCount": 306,
+          "bounds": [
+            [
+              0.9279369695583399,
+              0.6172067354449526,
+              0.13313116936465033
+            ],
+            [
+              0.9739967701184571,
+              0.6817572826575231,
+              0.19869987395341282
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3183",
+          "conceptId": "FMA23953",
+          "conceptName": "distal phalanx of left index finger",
+          "nodeName": "hand-bones-left:FJ3183",
+          "vertexCount": 204,
+          "triangleCount": 328,
+          "bounds": [
+            [
+              0.9495988193700787,
+              0.5884461537100425,
+              0.19099907373657973
+            ],
+            [
+              0.981098654231648,
+              0.6316815920129832,
+              0.24489206649433526
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3316",
+          "conceptId": "FMA71908",
+          "conceptName": "proximal phalanx of left middle finger",
+          "nodeName": "hand-bones-left:FJ3316",
+          "vertexCount": 264,
+          "triangleCount": 460,
+          "bounds": [
+            [
+              0.8170177071637735,
+              0.6592065152603783,
+              0.08249438889669779
+            ],
+            [
+              0.8743213695222715,
+              0.7873966267699795,
+              0.17360528921079774
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3299",
+          "conceptId": "FMA23940",
+          "conceptName": "middle phalanx of left middle finger",
+          "nodeName": "hand-bones-left:FJ3299",
+          "vertexCount": 229,
+          "triangleCount": 384,
+          "bounds": [
+            [
+              0.8400791293440238,
+              0.5902050757407398,
+              0.153941927871213
+            ],
+            [
+              0.8832263063264275,
+              0.6701383102468614,
+              0.22649903773247623
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3186",
+          "conceptId": "FMA23955",
+          "conceptName": "distal phalanx of left middle finger",
+          "nodeName": "hand-bones-left:FJ3186",
+          "vertexCount": 173,
+          "triangleCount": 266,
+          "bounds": [
+            [
+              0.855348337796885,
+              0.5617029735874011,
+              0.21769812319895265
+            ],
+            [
+              0.8852720776488692,
+              0.6026940525966926,
+              0.2713011144749445
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3317",
+          "conceptId": "FMA71916",
+          "conceptName": "proximal phalanx of left ring finger",
+          "nodeName": "hand-bones-left:FJ3317",
+          "vertexCount": 205,
+          "triangleCount": 376,
+          "bounds": [
+            [
+              0.7580433840951153,
+              0.6773410644406657,
+              0.08412407113660883
+            ],
+            [
+              0.8002638172118831,
+              0.7999801693265074,
+              0.16677764562927475
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3291",
+          "conceptId": "FMA23942",
+          "conceptName": "middle phalanx of left ring finger",
+          "nodeName": "hand-bones-left:FJ3291",
+          "vertexCount": 216,
+          "triangleCount": 340,
+          "bounds": [
+            [
+              0.7652618992390156,
+              0.6135691081628301,
+              0.1505879976908158
+            ],
+            [
+              0.8023001319642672,
+              0.6887898185902921,
+              0.2254619672161692
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3187",
+          "conceptId": "FMA23957",
+          "conceptName": "distal phalanx of left ring finger",
+          "nodeName": "hand-bones-left:FJ3187",
+          "vertexCount": 140,
+          "triangleCount": 196,
+          "bounds": [
+            [
+              0.7731991137072864,
+              0.5977797883568059,
+              0.21981639489183505
+            ],
+            [
+              0.7995072916072822,
+              0.6264237390610068,
+              0.2690031679509693
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3314",
+          "conceptId": "FMA66791",
+          "conceptName": "proximal phalanx of left little finger",
+          "nodeName": "hand-bones-left:FJ3314",
+          "vertexCount": 164,
+          "triangleCount": 274,
+          "bounds": [
+            [
+              0.7004686333949689,
+              0.719369213966264,
+              0.09345140140333395
+            ],
+            [
+              0.7448104903946382,
+              0.8215159315374791,
+              0.15899488847194315
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3297",
+          "conceptId": "FMA23944",
+          "conceptName": "middle phalanx of left little finger",
+          "nodeName": "hand-bones-left:FJ3297",
+          "vertexCount": 192,
+          "triangleCount": 254,
+          "bounds": [
+            [
+              0.6900474931915916,
+              0.6691895010510913,
+              0.14465557607473722
+            ],
+            [
+              0.7259131112297119,
+              0.7309566644767342,
+              0.19687790812233247
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3184",
+          "conceptId": "FMA23959",
+          "conceptName": "distal phalanx of left little finger",
+          "nodeName": "hand-bones-left:FJ3184",
+          "vertexCount": 154,
+          "triangleCount": 198,
+          "bounds": [
+            [
+              0.6899623840610741,
+              0.6350260656233229,
+              0.18723535885369025
+            ],
+            [
+              0.7160026258094403,
+              0.6749989872564217,
+              0.23093732127946806
+            ]
+          ]
+        }
+      ],
+      "elementCount": 27
+    },
+    {
+      "structureId": "hand-bones-right",
+      "elements": [
+        {
+          "elementId": "FJ3383",
+          "conceptId": "FMA24435",
+          "conceptName": "right scaphoid",
+          "nodeName": "hand-bones-right:FJ3383",
+          "vertexCount": 195,
+          "triangleCount": 322,
+          "bounds": [
+            [
+              -0.8607701046298583,
+              1.0124251678585126,
+              0.008045965023932369
+            ],
+            [
+              -0.785974939854984,
+              1.061082372994426,
+              0.05560936022319381
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3374",
+          "conceptId": "FMA24437",
+          "conceptName": "right lunate",
+          "nodeName": "hand-bones-right:FJ3374",
+          "vertexCount": 196,
+          "triangleCount": 332,
+          "bounds": [
+            [
+              -0.7966671684000098,
+              1.015914642209734,
+              0.0050860585959314215
+            ],
+            [
+              -0.7445866849032773,
+              1.0548725586566607,
+              0.05643208181819731
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3390",
+          "conceptId": "FMA24439",
+          "conceptName": "right triquetral",
+          "nodeName": "hand-bones-right:FJ3390",
+          "vertexCount": 139,
+          "triangleCount": 170,
+          "bounds": [
+            [
+              -0.7652776601891115,
+              0.9885158065631054,
+              0.01768220991253611
+            ],
+            [
+              -0.7318360762757332,
+              1.032082224818059,
+              0.06529604015210429
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3382",
+          "conceptId": "FMA24441",
+          "conceptName": "right pisiform",
+          "nodeName": "hand-bones-right:FJ3382",
+          "vertexCount": 110,
+          "triangleCount": 190,
+          "bounds": [
+            [
+              -0.7572521844003038,
+              0.9913716907204739,
+              0.05745654357442765
+            ],
+            [
+              -0.73120248608188,
+              1.0280947044438087,
+              0.09026768948397186
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3388",
+          "conceptId": "FMA24443",
+          "conceptName": "right trapezium",
+          "nodeName": "hand-bones-right:FJ3388",
+          "vertexCount": 277,
+          "triangleCount": 434,
+          "bounds": [
+            [
+              -0.8880743745759117,
+              0.9791727153462844,
+              0.02745084678194505
+            ],
+            [
+              -0.8351680172941566,
+              1.041989558048311,
+              0.08055263984488883
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3389",
+          "conceptId": "FMA23725",
+          "conceptName": "right trapezoid",
+          "nodeName": "hand-bones-right:FJ3389",
+          "vertexCount": 271,
+          "triangleCount": 360,
+          "bounds": [
+            [
+              -0.8614036948237115,
+              0.9699052766899239,
+              0.01420219213137206
+            ],
+            [
+              -0.8263481896205178,
+              1.0091374336685182,
+              0.061046888006262685
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3361",
+          "conceptId": "FMA24446",
+          "conceptName": "right capitate",
+          "nodeName": "hand-bones-right:FJ3361",
+          "vertexCount": 256,
+          "triangleCount": 428,
+          "bounds": [
+            [
+              -0.8337306186454151,
+              0.9677807006170032,
+              0.004767687403995204
+            ],
+            [
+              -0.7830402509471365,
+              1.0384086701865336,
+              0.05822252574908602
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3367",
+          "conceptId": "FMA24448",
+          "conceptName": "right hamate",
+          "nodeName": "hand-bones-right:FJ3367",
+          "vertexCount": 335,
+          "triangleCount": 522,
+          "bounds": [
+            [
+              -0.7941580251447502,
+              0.9649500339797881,
+              0.0075163971007117455
+            ],
+            [
+              -0.745841256530907,
+              1.025976432750926,
+              0.07851947728252402
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3350",
+          "conceptId": "FMA24464",
+          "conceptName": "right first metacarpal bone",
+          "nodeName": "hand-bones-right:FJ3350",
+          "vertexCount": 307,
+          "triangleCount": 566,
+          "bounds": [
+            [
+              -0.975878627559902,
+              0.8987162172969805,
+              0.04603931132499262
+            ],
+            [
+              -0.8581727000540618,
+              1.0152117038354593,
+              0.14134262436458908
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3352",
+          "conceptId": "FMA24466",
+          "conceptName": "right second metacarpal bone",
+          "nodeName": "hand-bones-right:FJ3352",
+          "vertexCount": 418,
+          "triangleCount": 748,
+          "bounds": [
+            [
+              -0.9226381381361148,
+              0.7681840286031363,
+              0.025329422899043424
+            ],
+            [
+              -0.8253394888143833,
+              0.9825266455266817,
+              0.1064352720922966
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3354",
+          "conceptId": "FMA24468",
+          "conceptName": "right third metacarpal bone",
+          "nodeName": "hand-bones-right:FJ3354",
+          "vertexCount": 404,
+          "triangleCount": 702,
+          "bounds": [
+            [
+              -0.8585194409561706,
+              0.7743906907508824,
+              0.01041641191834844
+            ],
+            [
+              -0.7959169471754473,
+              0.9774610761658746,
+              0.1062650538312614
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3356",
+          "conceptId": "FMA24470",
+          "conceptName": "right fourth metacarpal bone",
+          "nodeName": "hand-bones-right:FJ3356",
+          "vertexCount": 340,
+          "triangleCount": 536,
+          "bounds": [
+            [
+              -0.7998729456495061,
+              0.7883832622459799,
+              0.021735926277189215
+            ],
+            [
+              -0.7610537255634232,
+              0.9771332484038815,
+              0.10386308503665363
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3358",
+          "conceptId": "FMA24472",
+          "conceptName": "right fifth metacarpal bone",
+          "nodeName": "hand-bones-right:FJ3358",
+          "vertexCount": 279,
+          "triangleCount": 506,
+          "bounds": [
+            [
+              -0.7733094403579576,
+              0.8096195664051302,
+              0.03484588456691871
+            ],
+            [
+              -0.7099125946924034,
+              0.9826842550276405,
+              0.11189801739551886
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3327",
+          "conceptId": "FMA24450",
+          "conceptName": "proximal phalanx of right thumb",
+          "nodeName": "hand-bones-right:FJ3327",
+          "vertexCount": 197,
+          "triangleCount": 318,
+          "bounds": [
+            [
+              -1.0049796458168827,
+              0.8209390807639709,
+              0.10601287862972777
+            ],
+            [
+              -0.9414314950304083,
+              0.9205199156595818,
+              0.17608606275588473
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3198",
+          "conceptId": "FMA24459",
+          "conceptName": "distal phalanx of right thumb",
+          "nodeName": "hand-bones-right:FJ3198",
+          "vertexCount": 187,
+          "triangleCount": 240,
+          "bounds": [
+            [
+              -1.0210715758647473,
+              0.7690288155282736,
+              0.15166289448735282
+            ],
+            [
+              -0.9780410299130529,
+              0.8416142950997096,
+              0.20280087316835352
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3322",
+          "conceptId": "FMA24451",
+          "conceptName": "proximal phalanx of right index finger",
+          "nodeName": "hand-bones-right:FJ3322",
+          "vertexCount": 226,
+          "triangleCount": 386,
+          "bounds": [
+            [
+              -0.9544059091493136,
+              0.6639978440895173,
+              0.07903013206562952
+            ],
+            [
+              -0.8856471882611505,
+              0.7818204026260671,
+              0.15047451885012564
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3303",
+          "conceptId": "FMA24455",
+          "conceptName": "middle phalanx of right index finger",
+          "nodeName": "hand-bones-right:FJ3303",
+          "vertexCount": 190,
+          "triangleCount": 264,
+          "bounds": [
+            [
+              -0.9740598139188407,
+              0.617304453335547,
+              0.13329823543566635
+            ],
+            [
+              -0.9280378396389535,
+              0.681829783027964,
+              0.19878183089391133
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3193",
+          "conceptId": "FMA24460",
+          "conceptName": "distal phalanx of right index finger",
+          "nodeName": "hand-bones-right:FJ3193",
+          "vertexCount": 188,
+          "triangleCount": 210,
+          "bounds": [
+            [
+              -0.981524199884236,
+              0.5884303927599468,
+              0.1911030960072123
+            ],
+            [
+              -0.9501819745236253,
+              0.6320661591953216,
+              0.24495195810469947
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3325",
+          "conceptId": "FMA24452",
+          "conceptName": "proximal phalanx of right middle finger",
+          "nodeName": "hand-bones-right:FJ3325",
+          "vertexCount": 271,
+          "triangleCount": 458,
+          "bounds": [
+            [
+              -0.8744947399733258,
+              0.6591497758400331,
+              0.08224221369516417
+            ],
+            [
+              -0.8171059684843106,
+              0.7870656468179662,
+              0.17393626916281052
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3306",
+          "conceptId": "FMA24456",
+          "conceptName": "middle phalanx of right middle finger",
+          "nodeName": "hand-bones-right:FJ3306",
+          "vertexCount": 227,
+          "triangleCount": 342,
+          "bounds": [
+            [
+              -0.8832830457467729,
+              0.5903563808616596,
+              0.15375594866008202
+            ],
+            [
+              -0.8403691308257878,
+              0.6702643978476284,
+              0.22668186475358812
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3196",
+          "conceptId": "FMA24461",
+          "conceptName": "distal phalanx of right middle finger",
+          "nodeName": "hand-bones-right:FJ3196",
+          "vertexCount": 143,
+          "triangleCount": 174,
+          "bounds": [
+            [
+              -0.8855211006603838,
+              0.5607573165816502,
+              0.2180795381912723
+            ],
+            [
+              -0.8554271425473645,
+              0.6031984029997595,
+              0.2723697068914432
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3326",
+          "conceptId": "FMA24453",
+          "conceptName": "proximal phalanx of right ring finger",
+          "nodeName": "hand-bones-right:FJ3326",
+          "vertexCount": 209,
+          "triangleCount": 376,
+          "bounds": [
+            [
+              -0.8001345774210973,
+              0.6770762804790553,
+              0.08396330944563116
+            ],
+            [
+              -0.7584216468974161,
+              0.7998982123860092,
+              0.16692579856017573
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3292",
+          "conceptId": "FMA24457",
+          "conceptName": "middle phalanx of right ring finger",
+          "nodeName": "hand-bones-right:FJ3292",
+          "vertexCount": 219,
+          "triangleCount": 316,
+          "bounds": [
+            [
+              -0.8016129545400881,
+              0.6132003019305869,
+              0.14977473266586983
+            ],
+            [
+              -0.765268203619054,
+              0.6885376433887591,
+              0.2255250110165526
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3197",
+          "conceptId": "FMA24462",
+          "conceptName": "distal phalanx of right ring finger",
+          "nodeName": "hand-bones-right:FJ3197",
+          "vertexCount": 114,
+          "triangleCount": 112,
+          "bounds": [
+            [
+              -0.7994726175170714,
+              0.5979594631878988,
+              0.21969345948108746
+            ],
+            [
+              -0.7732054180873249,
+              0.6267673277730965,
+              0.26906621175135265
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3323",
+          "conceptId": "FMA24454",
+          "conceptName": "proximal phalanx of right little finger",
+          "nodeName": "hand-bones-right:FJ3323",
+          "vertexCount": 187,
+          "triangleCount": 314,
+          "bounds": [
+            [
+              -0.7449870130357119,
+              0.7192778004557081,
+              0.09361846747434997
+            ],
+            [
+              -0.7002984151339338,
+              0.8220391950806618,
+              0.15919032425313165
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3304",
+          "conceptId": "FMA24458",
+          "conceptName": "middle phalanx of right little finger",
+          "nodeName": "hand-bones-right:FJ3304",
+          "vertexCount": 169,
+          "triangleCount": 208,
+          "bounds": [
+            [
+              -0.7267547459648306,
+              0.6695173288130849,
+              0.14437503116303102
+            ],
+            [
+              -0.6901578198422629,
+              0.731252970338536,
+              0.19675182052156562
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3194",
+          "conceptId": "FMA24463",
+          "conceptName": "distal phalanx of right little finger",
+          "nodeName": "hand-bones-right:FJ3194",
+          "vertexCount": 140,
+          "triangleCount": 188,
+          "bounds": [
+            [
+              -0.7162201269207633,
+              0.6354074806156425,
+              0.1864504635389168
+            ],
+            [
+              -0.6900317322414959,
+              0.6748981171758086,
+              0.22964177118158907
+            ]
+          ]
+        }
+      ],
+      "elementCount": 27
+    },
+    {
+      "structureId": "foot-bones-left",
+      "elements": [
+        {
+          "elementId": "FJ3307",
+          "conceptId": "FMA24501",
+          "conceptName": "navicular bone of left foot",
+          "nodeName": "foot-bones-left:FJ3307",
+          "vertexCount": 459,
+          "triangleCount": 744,
+          "bounds": [
+            [
+              0.18257200893932957,
+              -1.5954705267596618,
+              -0.04648061792767644
+            ],
+            [
+              0.3046065237794945,
+              -1.5176836499594932,
+              0.038064270576491616
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3258",
+          "conceptId": "FMA24529",
+          "conceptName": "left cuboid bone",
+          "nodeName": "foot-bones-left:FJ3258",
+          "vertexCount": 494,
+          "triangleCount": 886,
+          "bounds": [
+            [
+              0.25833615692609674,
+              -1.6602420424925761,
+              -0.08151090561071657
+            ],
+            [
+              0.3628911476719581,
+              -1.5667187711568051,
+              0.024156808211912063
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3271",
+          "conceptId": "FMA24522",
+          "conceptName": "left medial cuneiform bone",
+          "nodeName": "foot-bones-left:FJ3271",
+          "vertexCount": 582,
+          "triangleCount": 996,
+          "bounds": [
+            [
+              0.2081457265648586,
+              -1.6401376897693094,
+              0.009581081563268336
+            ],
+            [
+              0.2966176133949091,
+              -1.5425701586389429,
+              0.09928610512881826
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3264",
+          "conceptId": "FMA24524",
+          "conceptName": "left intermediate cuneiform bone",
+          "nodeName": "foot-bones-left:FJ3264",
+          "vertexCount": 305,
+          "triangleCount": 466,
+          "bounds": [
+            [
+              0.25848935336102835,
+              -1.6063600823998876,
+              0.0019244120067035445
+            ],
+            [
+              0.32134843540931207,
+              -1.5334864926606997,
+              0.06716844102349151
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3267",
+          "conceptId": "FMA24526",
+          "conceptName": "left lateral cuneiform bone",
+          "nodeName": "foot-bones-left:FJ3267",
+          "vertexCount": 405,
+          "triangleCount": 680,
+          "bounds": [
+            [
+              0.2749198286169519,
+              -1.6258983017957114,
+              -0.025606815620730344
+            ],
+            [
+              0.3558018723188441,
+              -1.5445349186778918,
+              0.05082748796411241
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3241",
+          "conceptId": "FMA24508",
+          "conceptName": "left first metatarsal bone",
+          "nodeName": "foot-bones-left:FJ3241",
+          "vertexCount": 614,
+          "triangleCount": 1172,
+          "bounds": [
+            [
+              0.2358673464694504,
+              -1.7039105917041506,
+              0.06603680480660935
+            ],
+            [
+              0.32898619182576183,
+              -1.5676253410063186,
+              0.26232367730034734
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3244",
+          "conceptId": "FMA24510",
+          "conceptName": "left second metatarsal bone",
+          "nodeName": "foot-bones-left:FJ3244",
+          "vertexCount": 487,
+          "triangleCount": 774,
+          "bounds": [
+            [
+              0.2855219045274295,
+              -1.706394517439257,
+              0.04245211908317676
+            ],
+            [
+              0.3824788564510827,
+              -1.555540790129825,
+              0.24697251190698769
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3247",
+          "conceptId": "FMA24512",
+          "conceptName": "left third metatarsal bone",
+          "nodeName": "foot-bones-left:FJ3247",
+          "vertexCount": 429,
+          "triangleCount": 742,
+          "bounds": [
+            [
+              0.3098899094706259,
+              -1.707469729454796,
+              0.028746396879824093
+            ],
+            [
+              0.42113101046614965,
+              -1.5724403112606011,
+              0.22624371034092336
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3250",
+          "conceptId": "FMA24514",
+          "conceptName": "left fourth metatarsal bone",
+          "nodeName": "foot-bones-left:FJ3250",
+          "vertexCount": 437,
+          "triangleCount": 772,
+          "bounds": [
+            [
+              0.3207747368258231,
+              -1.710261624154775,
+              -0.0064793265844046675
+            ],
+            [
+              0.4495889819592196,
+              -1.5987705544907311,
+              0.19040330982295656
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3253",
+          "conceptId": "FMA24516",
+          "conceptName": "left fifth metatarsal bone",
+          "nodeName": "foot-bones-left:FJ3253",
+          "vertexCount": 447,
+          "triangleCount": 864,
+          "bounds": [
+            [
+              0.3354765510752336,
+              -1.7179009566662344,
+              -0.06218987210721378
+            ],
+            [
+              0.4802818561758813,
+              -1.623205070643332,
+              0.14520405713807288
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3329",
+          "conceptId": "FMA43254",
+          "conceptName": "proximal phalanx of left big toe",
+          "nodeName": "foot-bones-left:FJ3329",
+          "vertexCount": 318,
+          "triangleCount": 516,
+          "bounds": [
+            [
+              0.27327217889393157,
+              -1.713491673267419,
+              0.24276433823139526
+            ],
+            [
+              0.369031613829302,
+              -1.6603362929741494,
+              0.3475273735185219
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3182",
+          "conceptId": "FMA32651",
+          "conceptName": "distal phalanx of left big toe",
+          "nodeName": "foot-bones-left:FJ3182",
+          "vertexCount": 256,
+          "triangleCount": 378,
+          "bounds": [
+            [
+              0.3230789877298366,
+              -1.7185077532449247,
+              0.3205887576146921
+            ],
+            [
+              0.3941671770421664,
+              -1.683942728808714,
+              0.40000503295767004
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3328",
+          "conceptId": "FMA32635",
+          "conceptName": "proximal phalanx of left second toe",
+          "nodeName": "foot-bones-left:FJ3328",
+          "vertexCount": 233,
+          "triangleCount": 380,
+          "bounds": [
+            [
+              0.3512753274513154,
+              -1.7085266587682237,
+              0.23472310149249168
+            ],
+            [
+              0.4207622042339067,
+              -1.6695340682310864,
+              0.3234225764419263
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3293",
+          "conceptId": "FMA32643",
+          "conceptName": "middle phalanx of left second toe",
+          "nodeName": "foot-bones-left:FJ3293",
+          "vertexCount": 197,
+          "triangleCount": 324,
+          "bounds": [
+            [
+              0.39439098253352745,
+              -1.71203662235457,
+              0.3105143583134236
+            ],
+            [
+              0.4387895789535419,
+              -1.684889016252469,
+              0.3644168076412367
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3179",
+          "conceptId": "FMA32653",
+          "conceptName": "distal phalanx of left second toe",
+          "nodeName": "foot-bones-left:FJ3179",
+          "vertexCount": 169,
+          "triangleCount": 240,
+          "bounds": [
+            [
+              0.4165382696082184,
+              -1.719202180706148,
+              0.3525488122190603
+            ],
+            [
+              0.45198149418376987,
+              -1.6964931733700408,
+              0.394009567541208
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3311",
+          "conceptId": "FMA32637",
+          "conceptName": "proximal phalanx of left third toe",
+          "nodeName": "foot-bones-left:FJ3311",
+          "vertexCount": 248,
+          "triangleCount": 408,
+          "bounds": [
+            [
+              0.3944067434836234,
+              -1.7112318682426757,
+              0.20676948040248894
+            ],
+            [
+              0.45958142431998955,
+              -1.674083624085755,
+              0.2957148261734189
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3294",
+          "conceptId": "FMA32645",
+          "conceptName": "middle phalanx of left third toe",
+          "nodeName": "foot-bones-left:FJ3294",
+          "vertexCount": 185,
+          "triangleCount": 294,
+          "bounds": [
+            [
+              0.4378533785178483,
+              -1.7152833780743153,
+              0.28334878472821357
+            ],
+            [
+              0.4785040210050692,
+              -1.6904608273303547,
+              0.3367500358429786
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3180",
+          "conceptId": "FMA32655",
+          "conceptName": "distal phalanx of left third toe",
+          "nodeName": "foot-bones-left:FJ3180",
+          "vertexCount": 188,
+          "triangleCount": 336,
+          "bounds": [
+            [
+              0.45968859878064144,
+              -1.7193109312618093,
+              0.3255975875551538
+            ],
+            [
+              0.4880551567631554,
+              -1.7007344450408346,
+              0.36133396580248817
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3312",
+          "conceptId": "FMA32639",
+          "conceptName": "proximal phalanx of left fourth toe",
+          "nodeName": "foot-bones-left:FJ3312",
+          "vertexCount": 255,
+          "triangleCount": 438,
+          "bounds": [
+            [
+              0.4233343912895497,
+              -1.7175583136111507,
+              0.1746518162971622
+            ],
+            [
+              0.4913933259934568,
+              -1.6760118187204815,
+              0.25029492018719324
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3295",
+          "conceptId": "FMA32647",
+          "conceptName": "middle phalanx of left fourth toe",
+          "nodeName": "foot-bones-left:FJ3295",
+          "vertexCount": 183,
+          "triangleCount": 284,
+          "bounds": [
+            [
+              0.4697819112220249,
+              -1.7178312932668107,
+              0.24086356764983546
+            ],
+            [
+              0.508698849198702,
+              -1.6931736020608525,
+              0.2829326956456831
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3181",
+          "conceptId": "FMA32657",
+          "conceptName": "distal phalanx of left fourth toe",
+          "nodeName": "foot-bones-left:FJ3181",
+          "vertexCount": 146,
+          "triangleCount": 226,
+          "bounds": [
+            [
+              0.48922461926026756,
+              -1.7194622363827294,
+              0.27237916346150076
+            ],
+            [
+              0.5171624794001745,
+              -1.6978549194583226,
+              0.30743782085471344
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3315",
+          "conceptId": "FMA32641",
+          "conceptName": "proximal phalanx of left little toe",
+          "nodeName": "foot-bones-left:FJ3315",
+          "vertexCount": 231,
+          "triangleCount": 396,
+          "bounds": [
+            [
+              0.4505346389649706,
+              -1.7178858261541425,
+              0.12531058592708874
+            ],
+            [
+              0.5194162952638812,
+              -1.6869247005668493,
+              0.20488447077102512
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3298",
+          "conceptId": "FMA230988",
+          "conceptName": "middle phalanx of left little toe",
+          "nodeName": "foot-bones-left:FJ3298",
+          "vertexCount": 143,
+          "triangleCount": 226,
+          "bounds": [
+            [
+              0.4983281440356315,
+              -1.7186584279278412,
+              0.19710801799373176
+            ],
+            [
+              0.5253550212599982,
+              -1.6988793812145528,
+              0.22044052851563078
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3185",
+          "conceptId": "FMA32659",
+          "conceptName": "distal phalanx of left little toe",
+          "nodeName": "foot-bones-left:FJ3185",
+          "vertexCount": 160,
+          "triangleCount": 220,
+          "bounds": [
+            [
+              0.508292216686229,
+              -1.72,
+              0.21163330960206886
+            ],
+            [
+              0.5338154992714514,
+              -1.7031329464264213,
+              0.2443688029511529
+            ]
+          ]
+        }
+      ],
+      "elementCount": 24
+    },
+    {
+      "structureId": "foot-bones-right",
+      "elements": [
+        {
+          "elementId": "FJ3308",
+          "conceptId": "FMA24500",
+          "conceptName": "navicular bone of right foot",
+          "nodeName": "foot-bones-right:FJ3308",
+          "vertexCount": 455,
+          "triangleCount": 716,
+          "bounds": [
+            [
+              -0.3050200911100098,
+              -1.5948467083548679,
+              -0.04631355185666042
+            ],
+            [
+              -0.18345777433471658,
+              -1.5172382139878842,
+              0.03773644281449792
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3364",
+          "conceptId": "FMA24528",
+          "conceptName": "right cuboid bone",
+          "nodeName": "foot-bones-right:FJ3364",
+          "vertexCount": 543,
+          "triangleCount": 932,
+          "bounds": [
+            [
+              -0.3628028863514215,
+              -1.6589789599518945,
+              -0.07971510295679525
+            ],
+            [
+              -0.25966795720919633,
+              -1.567460481468316,
+              0.024418439983503158
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3377",
+          "conceptId": "FMA24521",
+          "conceptName": "right medial cuneiform bone",
+          "nodeName": "foot-bones-right:FJ3377",
+          "vertexCount": 615,
+          "triangleCount": 952,
+          "bounds": [
+            [
+              -0.2967411792436608,
+              -1.6405436918437786,
+              0.009332058551753848
+            ],
+            [
+              -0.20809150889652908,
+              -1.542688365764662,
+              0.09924827884858826
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3370",
+          "conceptId": "FMA24523",
+          "conceptName": "right intermediate cuneiform bone",
+          "nodeName": "foot-bones-right:FJ3370",
+          "vertexCount": 288,
+          "triangleCount": 450,
+          "bounds": [
+            [
+              -0.32157854528071167,
+              -1.6063846694820372,
+              0.001776259075802521
+            ],
+            [
+              -0.25806979686947695,
+              -1.5337229069121374,
+              0.0678114877874022
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3373",
+          "conceptId": "FMA24525",
+          "conceptName": "right lateral cuneiform bone",
+          "nodeName": "foot-bones-right:FJ3373",
+          "vertexCount": 395,
+          "triangleCount": 626,
+          "bounds": [
+            [
+              -0.35583654640905504,
+              -1.6257006594815093,
+              -0.02579594702188058
+            ],
+            [
+              -0.2748987089438236,
+              -1.544663528030674,
+              0.05109857630576107
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3351",
+          "conceptId": "FMA24507",
+          "conceptName": "right first metatarsal bone",
+          "nodeName": "foot-bones-right:FJ3351",
+          "vertexCount": 602,
+          "triangleCount": 1122,
+          "bounds": [
+            [
+              -0.32901140934591533,
+              -1.7037640148682593,
+              0.06595169567609176
+            ],
+            [
+              -0.23586009643240646,
+              -1.5675610363299275,
+              0.2621376980892162
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3353",
+          "conceptId": "FMA24509",
+          "conceptName": "right second metatarsal bone",
+          "nodeName": "foot-bones-right:FJ3353",
+          "vertexCount": 515,
+          "triangleCount": 752,
+          "bounds": [
+            [
+              -0.3823086381900477,
+              -1.7068802699212111,
+              0.04232287929239078
+            ],
+            [
+              -0.2857999276871205,
+              -1.5555968991121665,
+              0.24708283855765867
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3355",
+          "conceptId": "FMA24511",
+          "conceptName": "right third metatarsal bone",
+          "nodeName": "foot-bones-right:FJ3355",
+          "vertexCount": 423,
+          "triangleCount": 700,
+          "bounds": [
+            [
+              -0.421153075796284,
+              -1.7070681404463537,
+              0.029439878684041566
+            ],
+            [
+              -0.30996335549807275,
+              -1.5724541808966856,
+              0.22643914612211194
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3357",
+          "conceptId": "FMA24513",
+          "conceptName": "right fourth metatarsal bone",
+          "nodeName": "foot-bones-right:FJ3357",
+          "vertexCount": 397,
+          "triangleCount": 674,
+          "bounds": [
+            [
+              -0.4497560480302357,
+              -1.7101147320998817,
+              -0.0064478046842129325
+            ],
+            [
+              -0.32113723867802785,
+              -1.598573227395531,
+              0.19121972703792162
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3359",
+          "conceptId": "FMA24515",
+          "conceptName": "right fifth metatarsal bone",
+          "nodeName": "foot-bones-right:FJ3359",
+          "vertexCount": 436,
+          "triangleCount": 794,
+          "bounds": [
+            [
+              -0.4802093558054405,
+              -1.7179186089303418,
+              -0.06190712066249425
+            ],
+            [
+              -0.3356089430560389,
+              -1.6235414093183775,
+              0.14517883961791941
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3310",
+          "conceptId": "FMA43253",
+          "conceptName": "proximal phalanx of right big toe",
+          "nodeName": "foot-bones-right:FJ3310",
+          "vertexCount": 281,
+          "triangleCount": 486,
+          "bounds": [
+            [
+              -0.3694571594818901,
+              -1.7141974486127112,
+              0.242871512692047
+            ],
+            [
+              -0.27320062418049657,
+              -1.6598839537063983,
+              0.347584112938867
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3192",
+          "conceptId": "FMA32650",
+          "conceptName": "distal phalanx of right big toe",
+          "nodeName": "foot-bones-right:FJ3192",
+          "vertexCount": 289,
+          "triangleCount": 440,
+          "bounds": [
+            [
+              -0.39443196100377687,
+              -1.718165425408843,
+              0.3207684324457849
+            ],
+            [
+              -0.3228110515782073,
+              -1.68383019562503,
+              0.4003990567100663
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3319",
+          "conceptId": "FMA32634",
+          "conceptName": "proximal phalanx of right second toe",
+          "nodeName": "foot-bones-right:FJ3319",
+          "vertexCount": 236,
+          "triangleCount": 414,
+          "bounds": [
+            [
+              -0.42105535790568965,
+              -1.708632257133866,
+              0.23494375479383367
+            ],
+            [
+              -0.3510168478697436,
+              -1.6697745803295492,
+              0.32359909908299983
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3300",
+          "conceptId": "FMA32642",
+          "conceptName": "middle phalanx of right second toe",
+          "nodeName": "foot-bones-right:FJ3300",
+          "vertexCount": 192,
+          "triangleCount": 264,
+          "bounds": [
+            [
+              -0.43930653811668596,
+              -1.712215351528657,
+              0.3108894689257049
+            ],
+            [
+              -0.39480391942603893,
+              -1.6850863433476693,
+              0.36460278685236774
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3189",
+          "conceptId": "FMA32652",
+          "conceptName": "distal phalanx of right second toe",
+          "nodeName": "foot-bones-right:FJ3189",
+          "vertexCount": 170,
+          "triangleCount": 200,
+          "bounds": [
+            [
+              -0.4518869284831949,
+              -1.7193966708303308,
+              0.3530153363418976
+            ],
+            [
+              -0.41721914265235943,
+              -1.6965902608226313,
+              0.39425859055272244
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3320",
+          "conceptId": "FMA32636",
+          "conceptName": "proximal phalanx of right third toe",
+          "nodeName": "foot-bones-right:FJ3320",
+          "vertexCount": 276,
+          "triangleCount": 422,
+          "bounds": [
+            [
+              -0.45994392617219426,
+              -1.7110638565146539,
+              0.20619893400901915
+            ],
+            [
+              -0.3942964168329525,
+              -1.6750009113813336,
+              0.2957368915035531
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3301",
+          "conceptId": "FMA32644",
+          "conceptName": "middle phalanx of right third toe",
+          "nodeName": "foot-bones-right:FJ3301",
+          "vertexCount": 190,
+          "triangleCount": 292,
+          "bounds": [
+            [
+              -0.47830228084384246,
+              -1.714802669096392,
+              0.28321008836737
+            ],
+            [
+              -0.4378376175677527,
+              -1.689847726371626,
+              0.3364127515109273
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3190",
+          "conceptId": "FMA32654",
+          "conceptName": "distal phalanx of right third toe",
+          "nodeName": "foot-bones-right:FJ3190",
+          "vertexCount": 162,
+          "triangleCount": 260,
+          "bounds": [
+            [
+              -0.48807091771325134,
+              -1.7191101367575883,
+              0.3254242171040994
+            ],
+            [
+              -0.4599092520819834,
+              -1.7007927605561892,
+              0.36138124865277566
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3321",
+          "conceptId": "FMA32638",
+          "conceptName": "proximal phalanx of right fourth toe",
+          "nodeName": "foot-bones-right:FJ3321",
+          "vertexCount": 254,
+          "triangleCount": 438,
+          "bounds": [
+            [
+              -0.49155408768443465,
+              -1.717670846794835,
+              0.17449735898622287
+            ],
+            [
+              -0.4234951529805276,
+              -1.6759282856849735,
+              0.25030437675725076
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3302",
+          "conceptId": "FMA32646",
+          "conceptName": "middle phalanx of right fourth toe",
+          "nodeName": "foot-bones-right:FJ3302",
+          "vertexCount": 220,
+          "triangleCount": 350,
+          "bounds": [
+            [
+              -0.5086137400681846,
+              -1.7181367404796684,
+              0.2408698720298739
+            ],
+            [
+              -0.4699332163429452,
+              -1.6930664276002008,
+              0.2830178047762007
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3191",
+          "conceptId": "FMA32656",
+          "conceptName": "distal phalanx of right fourth toe",
+          "nodeName": "foot-bones-right:FJ3191",
+          "vertexCount": 144,
+          "triangleCount": 244,
+          "bounds": [
+            [
+              -0.517392589271574,
+              -1.7197238681543208,
+              0.27218057549029295
+            ],
+            [
+              -0.4896785346230283,
+              -1.6976702011231992,
+              0.3073810814343683
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3324",
+          "conceptId": "FMA32640",
+          "conceptName": "proximal phalanx of right little toe",
+          "nodeName": "foot-bones-right:FJ3324",
+          "vertexCount": 238,
+          "triangleCount": 406,
+          "bounds": [
+            [
+              -0.5196306441851849,
+              -1.7181506101157527,
+              0.12510884576586181
+            ],
+            [
+              -0.4504337688843573,
+              -1.6871144624060033,
+              0.20508936312227122
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3305",
+          "conceptId": "FMA230986",
+          "conceptName": "middle phalanx of right little toe",
+          "nodeName": "foot-bones-right:FJ3305",
+          "vertexCount": 102,
+          "triangleCount": 136,
+          "bounds": [
+            [
+              -0.5254716522907077,
+              -1.7187722219875332,
+              0.1967864946117764
+            ],
+            [
+              -0.498331296225651,
+              -1.6987517175187765,
+              0.22001183067302363
+            ]
+          ]
+        },
+        {
+          "elementId": "FJ3195",
+          "conceptId": "FMA32658",
+          "conceptName": "distal phalanx of right little toe",
+          "nodeName": "foot-bones-right:FJ3195",
+          "vertexCount": 178,
+          "triangleCount": 210,
+          "bounds": [
+            [
+              -0.5337839773712599,
+              -1.7196025088385827,
+              0.21175939720283563
+            ],
+            [
+              -0.5080684111948681,
+              -1.7031736096776686,
+              0.2444759774118048
+            ]
+          ]
+        }
+      ],
+      "elementCount": 24
+    }
+  ],
+  "structureCount": 35,
+  "meshCount": 200,
+  "triangleCount": 510772,
+  "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, and triangle indices are narrowed/meshopt-compressed"
+}

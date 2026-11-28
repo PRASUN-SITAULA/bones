@@ -1,0 +1,389 @@
+{
+  "asset": "hra-knee-ligaments.glb",
+  "sourceVersion": "HuBMAP Human Reference Atlas united male v1.10 / Visible Human Male",
+  "license": "CC BY 4.0",
+  "attribution": "HuBMAP Human Reference Atlas, Visible Human Male reference geometry, licensed under CC BY 4.0",
+  "generatedAt": "2026-11-28T13:26:59.403854+00:00",
+  "coordinateTransform": "per-side uniform-scale long-axis registration from Visible Human Male anatomy onto the generated BodyParts3D skeleton",
+  "registrations": {
+    "L": {
+      "scale": 2.9920241564419165,
+      "sourceJoint": [
+        0.13610561495371254,
+        -0.41941617101059026,
+        -0.02356981034582196
+      ],
+      "targetJoint": [
+        0.23215316958330917,
+        -0.3222899650131763,
+        -0.10101991281401754
+      ],
+      "rotation": [
+        [
+          0.9916599895520768,
+          0.12865548257291898,
+          0.007630984569785856
+        ],
+        [
+          -0.1288631656298006,
+          0.9887774508993538,
+          0.0755872815812467
+        ],
+        [
+          0.0021793727174452427,
+          -0.07594023569166375,
+          0.9971099893881582
+        ]
+      ]
+    },
+    "R": {
+      "scale": 2.990823354845343,
+      "sourceJoint": [
+        -0.13084905948403577,
+        -0.4182691629780805,
+        -0.019795376804324825
+      ],
+      "targetJoint": [
+        -0.22791225898837347,
+        -0.32235541030321735,
+        -0.1016986885646235
+      ],
+      "rotation": [
+        [
+          0.9917158531540149,
+          -0.12822829301640412,
+          -0.007561181991166863
+        ],
+        [
+          0.12843068638518876,
+          0.9887918851020866,
+          0.07613256038575898
+        ],
+        [
+          -0.0022859128665883516,
+          -0.07647295486877141,
+          0.9970690356118804
+        ]
+      ]
+    }
+  },
+  "structures": [
+    {
+      "structureId": "acl-left",
+      "elements": [
+        {
+          "elementId": "VH_M_anterior_cruciate_ligament_of_knee_joint_L",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "anterior cruciate ligament of knee joint L",
+          "nodeName": "acl-left:VH_M_anterior_cruciate_ligament_of_knee_joint_L",
+          "vertexCount": 514,
+          "triangleCount": 1024,
+          "bounds": [
+            [
+              0.2202200820908655,
+              -0.3480484764731686,
+              -0.14437912465455693
+            ],
+            [
+              0.27271690043535857,
+              -0.29688384084851477,
+              -0.027379664959142874
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "acl-right",
+      "elements": [
+        {
+          "elementId": "VH_M_anterior_cruciate_ligament_of_knee_joint_R",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "anterior cruciate ligament of knee joint R",
+          "nodeName": "acl-right:VH_M_anterior_cruciate_ligament_of_knee_joint_R",
+          "vertexCount": 514,
+          "triangleCount": 1024,
+          "bounds": [
+            [
+              -0.26845319608854845,
+              -0.34806216939120965,
+              -0.14505050797202274
+            ],
+            [
+              -0.21599172821503387,
+              -0.2969623763230033,
+              -0.028074096313577643
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "pcl-left",
+      "elements": [
+        {
+          "elementId": "VH_M_posterior_cruciate_ligament_of_knee_joint_L",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "posterior cruciate ligament of knee joint L",
+          "nodeName": "pcl-left:VH_M_posterior_cruciate_ligament_of_knee_joint_L",
+          "vertexCount": 185,
+          "triangleCount": 366,
+          "bounds": [
+            [
+              0.2211675889337547,
+              -0.37064786747645834,
+              -0.16972592695399807
+            ],
+            [
+              0.2763299468395607,
+              -0.2567650316327505,
+              -0.13155057479042787
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "pcl-right",
+      "elements": [
+        {
+          "elementId": "VH_M_posterior_cruciate_ligament_of_knee_joint_R",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "posterior cruciate ligament of knee joint R",
+          "nodeName": "pcl-right:VH_M_posterior_cruciate_ligament_of_knee_joint_R",
+          "vertexCount": 185,
+          "triangleCount": 366,
+          "bounds": [
+            [
+              -0.27208755613442814,
+              -0.37072485989199105,
+              -0.17035030253294423
+            ],
+            [
+              -0.21691040020057045,
+              -0.2568728888878656,
+              -0.13224401402981606
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "mcl-left",
+      "elements": [
+        {
+          "elementId": "VH_M_left_tibial_collateral_ligament",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "left tibial collateral ligament",
+          "nodeName": "mcl-left:VH_M_left_tibial_collateral_ligament",
+          "vertexCount": 460,
+          "triangleCount": 916,
+          "bounds": [
+            [
+              0.10363620618507721,
+              -0.5441622558537202,
+              -0.13489947087762033
+            ],
+            [
+              0.2096103315134504,
+              -0.22348587241490986,
+              -0.0664098669662002
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "mcl-right",
+      "elements": [
+        {
+          "elementId": "VH_M_right_tibial_collaterial_ligament",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "right tibial collaterial ligament",
+          "nodeName": "mcl-right:VH_M_right_tibial_collaterial_ligament",
+          "vertexCount": 460,
+          "triangleCount": 916,
+          "bounds": [
+            [
+              -0.20547038216518881,
+              -0.544140447608103,
+              -0.13560117899100257
+            ],
+            [
+              -0.09941467145276703,
+              -0.2236535866641412,
+              -0.06700377055948284
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "lcl-left",
+      "elements": [
+        {
+          "elementId": "VH_M_fibular_collateral_ligament_L",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "fibular collateral ligament L",
+          "nodeName": "lcl-left:VH_M_fibular_collateral_ligament_L",
+          "vertexCount": 397,
+          "triangleCount": 790,
+          "bounds": [
+            [
+              0.3610061823193791,
+              -0.4372299150024282,
+              -0.16662822718428377
+            ],
+            [
+              0.40966890957220964,
+              -0.21990519233309974,
+              -0.09146261759476679
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "lcl-right",
+      "elements": [
+        {
+          "elementId": "VH_M_fibular_collateral_ligament_R",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "fibular collateral ligament R",
+          "nodeName": "lcl-right:VH_M_fibular_collateral_ligament_R",
+          "vertexCount": 397,
+          "triangleCount": 790,
+          "bounds": [
+            [
+              -0.4054023610212568,
+              -0.4371867335480476,
+              -0.1672354232671756
+            ],
+            [
+              -0.35666961083945303,
+              -0.21995975510672242,
+              -0.0921862124001233
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "patellar-ligament-left",
+      "elements": [
+        {
+          "elementId": "VH_M_patellar_ligament_L",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "patellar ligament L",
+          "nodeName": "patellar-ligament-left:VH_M_patellar_ligament_L",
+          "vertexCount": 546,
+          "triangleCount": 1088,
+          "bounds": [
+            [
+              0.2760332625623651,
+              -0.5129159664195135,
+              0.008557674355495593
+            ],
+            [
+              0.32866611013467906,
+              -0.2550012560264888,
+              0.09716686162514956
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "patellar-ligament-right",
+      "elements": [
+        {
+          "elementId": "VH_M_patellar_ligament_R",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "patellar ligament R",
+          "nodeName": "patellar-ligament-right:VH_M_patellar_ligament_R",
+          "vertexCount": 546,
+          "triangleCount": 1088,
+          "bounds": [
+            [
+              -0.3243528218978887,
+              -0.5128116903801604,
+              0.007940639410799491
+            ],
+            [
+              -0.2718491800909735,
+              -0.2549525000800842,
+              0.09637607518230648
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "meniscus-left",
+      "elements": [
+        {
+          "elementId": "VH_M_meniscus_L",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "meniscus L",
+          "nodeName": "meniscus-left:VH_M_meniscus_L",
+          "vertexCount": 748,
+          "triangleCount": 1488,
+          "bounds": [
+            [
+              0.140131763142069,
+              -0.35731128200275963,
+              -0.16481592914896165
+            ],
+            [
+              0.37771333832760823,
+              -0.32427563032973283,
+              -0.020778304743495374
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "meniscus-right",
+      "elements": [
+        {
+          "elementId": "VH_M_meniscus_R",
+          "conceptId": "HRA Visible Human Male",
+          "conceptName": "meniscus R",
+          "nodeName": "meniscus-right:VH_M_meniscus_R",
+          "vertexCount": 748,
+          "triangleCount": 1488,
+          "bounds": [
+            [
+              -0.3734189461555,
+              -0.35740120332069236,
+              -0.16545635473077774
+            ],
+            [
+              -0.1359374242142078,
+              -0.3243125085831256,
+              -0.021480554059441118
+            ]
+          ]
+        }
+      ],
+      "elementCount": 1
+    }
+  ],
+  "structureCount": 12,
+  "meshCount": 12,
+  "triangleCount": 11344,
+  "limitations": "Registered reference anatomy. The transform is geometrically consistent with the surrounding bones but is not a specimen-specific or clinically validated registration.",
+  "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, and triangle indices are narrowed/meshopt-compressed"
+}

@@ -1,0 +1,370 @@
+import { create } from "zustand";
+import { anchorForStructure } from "@/features/anatomy/data/bodyparts3d-asset";
+import { KNEE_TOUR } from "@/features/anatomy/data/mock-movements";
+import { regionById } from "@/features/anatomy/data/mock-regions";
+import { structureById } from "@/features/anatomy/data/mock-structures";
+import { movementRuntime } from "@/features/anatomy/stores/movement-runtime";
+import type {
+  CameraRequest,
+  CameraView,
+  LabelMode,
+  StructureType,
+  Vec3,
+  ViewMode,
+} from "@/features/anatomy/types/anatomy";
+
+const BOOKMARKS_KEY = "anatomy-explorer-bookmarks-v1";
+const RECENTS_KEY = "anatomy-explorer-recent-searches-v1";
+
+function readStoredStringArray(key: string): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const value: unknown = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+    if (!Array.isArray(value)) return [];
+    return value.filter((item): item is string => typeof item === "string").slice(0, 24);
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredStringArray(key: string, value: string[]) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(key, JSON.stringify(value));
+}
+
+const initialLayerVisibility: Record<StructureType, boolean> = {
+  bone: true,
+  ligament: true,
+  tendon: true,
+  muscle: false,
+  joint: true,
+  cartilage: true,
+  landmark: true,
+};
+
+
+const allLayersVisible: Record<StructureType, boolean> = {
+  bone: true,
+  ligament: true,
+  tendon: true,
+  muscle: true,
+  joint: true,
+  cartilage: true,
+  landmark: true,
+};
+
+interface SelectOptions {
+  additive?: boolean;
+  focus?: boolean;
+}
+
+interface AnatomyViewerState {
+  selectedIds: string[];
+  hoveredId: string | null;
+  hiddenIds: string[];
+  isolatedId: string | null;
+  layerVisibility: Record<StructureType, boolean>;
+  labelMode: LabelMode;
+  viewMode: ViewMode;
+  cameraRequest: CameraRequest | null;
+  activeRegionId: string;
+  bookmarkedIds: string[];
+  bookmarksOpen: boolean;
+  recentSearches: string[];
+  leftPanelOpen: boolean;
+  rightPanelOpen: boolean;
+  mobileNavigationOpen: boolean;
+  mobileDetailsOpen: boolean;
+  learningMode: boolean;
+  learningStepIndex: number;
+  movementAngle: number;
+  movementPlaying: boolean;
+  selectStructure: (id: string, options?: SelectOptions) => void;
+  toggleStructureSelection: (id: string) => void;
+  clearSelection: () => void;
+  setHoveredId: (id: string | null) => void;
+  hideSelectedStructures: () => void;
+  restoreHiddenStructures: () => void;
+  isolateSelectedStructure: () => void;
+  clearIsolation: () => void;
+  toggleLayerVisibility: (type: StructureType) => void;
+  setLayerVisibility: (type: StructureType, visible: boolean) => void;
+  showAllLayers: () => void;
+  setLabelMode: (mode: LabelMode) => void;
+  setViewMode: (mode: ViewMode) => void;
+  requestCameraView: (view: CameraView) => void;
+  resetCamera: () => void;
+  focusStructure: (id: string) => void;
+  focusPosition: (position: Vec3, distance?: number) => void;
+  focusRegion: (regionId: string) => void;
+  toggleBookmark: (id: string) => void;
+  setBookmarksOpen: (open: boolean) => void;
+  addRecentSearch: (id: string) => void;
+  clearRecentSearches: () => void;
+  toggleLeftPanel: () => void;
+  toggleRightPanel: () => void;
+  setMobileNavigationOpen: (open: boolean) => void;
+  setMobileDetailsOpen: (open: boolean) => void;
+  setLearningMode: (enabled: boolean) => void;
+  setLearningStep: (index: number) => void;
+  nextLearningStep: () => void;
+  previousLearningStep: () => void;
+  setMovementAngle: (angle: number) => void;
+  setMovementPlaying: (playing: boolean) => void;
+  resetMovement: () => void;
+}
+
+function cameraFocusRequest(
+  state: CameraRequest | null,
+  target: Vec3,
+  distance: number,
+): CameraRequest {
+  return {
+    nonce: (state?.nonce ?? 0) + 1,
+    kind: "focus",
+    target,
+    distance,
+  };
+}
+
+
+function structureBelongsToRegion(structure: { treePath: string[] }, regionId: string): boolean {
+  const region = regionById.get(regionId);
+  if (!region?.treePath) return true;
+  return region.treePath.every((part, index) => structure.treePath[index] === part);
+}
+
+function learningSelection(stepIndex: number) {
+  const step = KNEE_TOUR[stepIndex];
+  return step ? step.structureId : null;
+}
+
+export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => ({
+  selectedIds: [],
+  hoveredId: null,
+  hiddenIds: [],
+  isolatedId: null,
+  layerVisibility: initialLayerVisibility,
+  labelMode: "selected",
+  viewMode: "normal",
+  cameraRequest: null,
+  activeRegionId: "full-body",
+  bookmarkedIds: readStoredStringArray(BOOKMARKS_KEY),
+  bookmarksOpen: false,
+  recentSearches: readStoredStringArray(RECENTS_KEY),
+  leftPanelOpen: true,
+  rightPanelOpen: true,
+  mobileNavigationOpen: false,
+  mobileDetailsOpen: false,
+  learningMode: false,
+  learningStepIndex: 0,
+  movementAngle: 0,
+  movementPlaying: false,
+
+  selectStructure: (id, options = {}) => {
+    if (!structureById.has(id)) return;
+    set((state) => {
+      const alreadySelected = state.selectedIds.includes(id);
+      const selectedIds = options.additive
+        ? alreadySelected
+          ? state.selectedIds.filter((selectedId) => selectedId !== id)
+          : [...state.selectedIds, id]
+        : [id];
+      const structure = structureById.get(id);
+      const cameraRequest = options.focus && structure
+        ? cameraFocusRequest(state.cameraRequest, anchorForStructure(structure), structure.focusDistance)
+        : state.cameraRequest;
+      const activeRegionId = structure && !structureBelongsToRegion(structure, state.activeRegionId)
+        ? "full-body"
+        : state.activeRegionId;
+      return {
+        selectedIds,
+        cameraRequest,
+        activeRegionId,
+        layerVisibility: structure && !state.layerVisibility[structure.type]
+          ? { ...state.layerVisibility, [structure.type]: true }
+          : state.layerVisibility,
+        mobileDetailsOpen: true,
+        mobileNavigationOpen: false,
+      };
+    });
+  },
+
+  toggleStructureSelection: (id) => get().selectStructure(id, { additive: true }),
+
+  clearSelection: () => set({ selectedIds: [], isolatedId: null, viewMode: "normal" }),
+
+  setHoveredId: (id) => set({ hoveredId: id }),
+
+  hideSelectedStructures: () =>
+    set((state) => ({
+      hiddenIds: Array.from(new Set([...state.hiddenIds, ...state.selectedIds])),
+      selectedIds: [],
+      isolatedId: null,
+      viewMode: state.viewMode === "isolated" ? "normal" : state.viewMode,
+    })),
+
+  restoreHiddenStructures: () => set({ hiddenIds: [] }),
+
+  isolateSelectedStructure: () =>
+    set((state) => {
+      const firstSelected = state.selectedIds[0];
+      if (!firstSelected) return state;
+      return { isolatedId: firstSelected, viewMode: "isolated" };
+    }),
+
+  clearIsolation: () => set({ isolatedId: null, viewMode: "normal" }),
+
+  toggleLayerVisibility: (type) =>
+    set((state) => ({
+      layerVisibility: {
+        ...state.layerVisibility,
+        [type]: !state.layerVisibility[type],
+      },
+    })),
+
+  setLayerVisibility: (type, visible) =>
+    set((state) => ({
+      layerVisibility: {
+        ...state.layerVisibility,
+        [type]: visible,
+      },
+    })),
+
+  showAllLayers: () =>
+    set({
+      layerVisibility: allLayersVisible,
+      hiddenIds: [],
+      isolatedId: null,
+      viewMode: "normal",
+    }),
+
+  setLabelMode: (mode) => set({ labelMode: mode }),
+
+  setViewMode: (mode) =>
+    set((state) => ({
+      viewMode: mode,
+      isolatedId: mode === "isolated" ? state.isolatedId ?? state.selectedIds[0] ?? null : null,
+    })),
+
+  requestCameraView: (view) =>
+    set((state) => ({
+      cameraRequest: {
+        nonce: (state.cameraRequest?.nonce ?? 0) + 1,
+        kind: "view",
+        view,
+      },
+    })),
+
+  resetCamera: () =>
+    set((state) => ({
+      cameraRequest: {
+        nonce: (state.cameraRequest?.nonce ?? 0) + 1,
+        kind: "reset",
+      },
+      activeRegionId: "full-body",
+    })),
+
+  focusStructure: (id) => {
+    const structure = structureById.get(id);
+    if (!structure) return;
+    set((state) => ({
+      cameraRequest: cameraFocusRequest(state.cameraRequest, anchorForStructure(structure), structure.focusDistance),
+    }));
+  },
+
+  focusPosition: (position, distance = 1.1) =>
+    set((state) => ({
+      cameraRequest: cameraFocusRequest(state.cameraRequest, position, distance),
+    })),
+
+  focusRegion: (regionId) => {
+    const region = regionById.get(regionId);
+    if (!region) return;
+    set((state) => ({
+      activeRegionId: regionId,
+      cameraRequest: cameraFocusRequest(state.cameraRequest, region.target, region.distance),
+    }));
+  },
+
+  toggleBookmark: (id) =>
+    set((state) => {
+      const bookmarkedIds = state.bookmarkedIds.includes(id)
+        ? state.bookmarkedIds.filter((bookmarkId) => bookmarkId !== id)
+        : [id, ...state.bookmarkedIds];
+      writeStoredStringArray(BOOKMARKS_KEY, bookmarkedIds);
+      return { bookmarkedIds };
+    }),
+
+  setBookmarksOpen: (open) => set({ bookmarksOpen: open }),
+
+  addRecentSearch: (id) =>
+    set((state) => {
+      const recentSearches = [id, ...state.recentSearches.filter((recentId) => recentId !== id)].slice(0, 7);
+      writeStoredStringArray(RECENTS_KEY, recentSearches);
+      return { recentSearches };
+    }),
+
+  clearRecentSearches: () => {
+    writeStoredStringArray(RECENTS_KEY, []);
+    set({ recentSearches: [] });
+  },
+
+  toggleLeftPanel: () => set((state) => ({ leftPanelOpen: !state.leftPanelOpen })),
+  toggleRightPanel: () => set((state) => ({ rightPanelOpen: !state.rightPanelOpen })),
+  setMobileNavigationOpen: (open) => set({ mobileNavigationOpen: open }),
+  setMobileDetailsOpen: (open) => set({ mobileDetailsOpen: open }),
+
+  setLearningMode: (enabled) => {
+    if (!enabled) {
+      set({ learningMode: false, learningStepIndex: 0, leftPanelOpen: true, rightPanelOpen: true });
+      return;
+    }
+    const first = learningSelection(0);
+    const firstStructure = first ? structureById.get(first) : undefined;
+    set((state) => ({
+      learningMode: true,
+      learningStepIndex: 0,
+      leftPanelOpen: false,
+      rightPanelOpen: false,
+      mobileNavigationOpen: false,
+      selectedIds: first ? [first] : state.selectedIds,
+      cameraRequest: firstStructure
+        ? cameraFocusRequest(state.cameraRequest, anchorForStructure(firstStructure), firstStructure.focusDistance)
+        : state.cameraRequest,
+    }));
+  },
+
+  setLearningStep: (index) => {
+    const boundedIndex = Math.max(0, Math.min(KNEE_TOUR.length - 1, index));
+    const structureId = learningSelection(boundedIndex);
+    const structure = structureId ? structureById.get(structureId) : undefined;
+    set((state) => ({
+      learningStepIndex: boundedIndex,
+      selectedIds: structureId ? [structureId] : state.selectedIds,
+      cameraRequest: structure
+        ? cameraFocusRequest(state.cameraRequest, anchorForStructure(structure), structure.focusDistance)
+        : state.cameraRequest,
+    }));
+  },
+
+  nextLearningStep: () => get().setLearningStep(get().learningStepIndex + 1),
+  previousLearningStep: () => get().setLearningStep(get().learningStepIndex - 1),
+
+  setMovementAngle: (angle) => {
+    const clampedAngle = Math.max(0, Math.min(135, angle));
+    movementRuntime.angle = clampedAngle;
+    set({ movementAngle: clampedAngle, movementPlaying: false });
+  },
+
+  setMovementPlaying: (playing) =>
+    set((state) => ({
+      movementPlaying: playing,
+      movementAngle: !playing && state.movementPlaying ? movementRuntime.angle : state.movementAngle,
+    })),
+
+  resetMovement: () => {
+    movementRuntime.angle = 0;
+    set({ movementAngle: 0, movementPlaying: false });
+  },
+}));

@@ -1,0 +1,214 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Bone,
+  BicepsFlexed,
+  Camera,
+  Eye,
+  EyeOff,
+  Focus,
+  Link,
+  Maximize,
+  Minimize,
+  RotateCcw,
+  ScanEye,
+  Spline,
+  Tag,
+  Tags,
+} from "lucide-react";
+import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
+import type { CameraView, LabelMode, StructureType, ViewMode } from "@/features/anatomy/types/anatomy";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+
+function ToolbarButton({
+  label,
+  onClick,
+  active,
+  disabled,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  active?: boolean;
+  disabled?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={label}
+            disabled={disabled}
+            onClick={onClick}
+            className={cn(
+              "cursor-pointer rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
+              active && "bg-primary/15 text-primary hover:bg-primary/20 hover:text-primary",
+            )}
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent side="top">{label}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+function nextLabelMode(mode: LabelMode): LabelMode {
+  if (mode === "off") return "selected";
+  if (mode === "selected") return "all";
+  return "off";
+}
+
+export function AnatomyToolbar() {
+  const [fullscreen, setFullscreen] = useState(false);
+  const layerVisibility = useAnatomyViewerStore((state) => state.layerVisibility);
+  const setLayerVisibility = useAnatomyViewerStore((state) => state.setLayerVisibility);
+  const labelMode = useAnatomyViewerStore((state) => state.labelMode);
+  const setLabelMode = useAnatomyViewerStore((state) => state.setLabelMode);
+  const viewMode = useAnatomyViewerStore((state) => state.viewMode);
+  const setViewMode = useAnatomyViewerStore((state) => state.setViewMode);
+  const requestCameraView = useAnatomyViewerStore((state) => state.requestCameraView);
+  const resetCamera = useAnatomyViewerStore((state) => state.resetCamera);
+  const selectedIds = useAnatomyViewerStore((state) => state.selectedIds);
+  const hiddenIds = useAnatomyViewerStore((state) => state.hiddenIds);
+  const hideSelectedStructures = useAnatomyViewerStore((state) => state.hideSelectedStructures);
+  const restoreHiddenStructures = useAnatomyViewerStore((state) => state.restoreHiddenStructures);
+
+  useEffect(() => {
+    const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
+
+  const cameraButtons: { view: CameraView; label: string; icon: React.ReactNode }[] = [
+    { view: "front", label: "Front view", icon: <span className="font-heading text-[10px]">F</span> },
+    { view: "back", label: "Back view", icon: <span className="font-heading text-[10px]">B</span> },
+    { view: "left", label: "Left view", icon: <ArrowLeft className="size-3.5" aria-hidden="true" /> },
+    { view: "right", label: "Right view", icon: <ArrowRight className="size-3.5" aria-hidden="true" /> },
+    { view: "top", label: "Top view", icon: <ArrowUp className="size-3.5" aria-hidden="true" /> },
+    { view: "bottom", label: "Bottom view", icon: <ArrowDown className="size-3.5" aria-hidden="true" /> },
+  ];
+
+  const layerButtons: { type: StructureType; label: string; icon: React.ReactNode }[] = [
+    { type: "bone", label: "Show or hide bones", icon: <Bone className="size-3.5" aria-hidden="true" /> },
+    { type: "ligament", label: "Show or hide ligaments", icon: <Link className="size-3.5" aria-hidden="true" /> },
+    { type: "tendon", label: "Show or hide tendons", icon: <Spline className="size-3.5" aria-hidden="true" /> },
+    { type: "muscle", label: "Show or hide muscles", icon: <BicepsFlexed className="size-3.5" aria-hidden="true" /> },
+  ];
+
+  const captureScreenshot = () => {
+    const canvas = document.querySelector<HTMLCanvasElement>("#anatomy-viewer-shell canvas");
+    if (!canvas) return;
+    const link = document.createElement("a");
+    link.download = `anatomy-explorer-${new Date().toISOString().slice(0, 19).replaceAll(":", "-")}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  const toggleFullscreen = async () => {
+    const shell = document.getElementById("anatomy-viewer-shell");
+    if (!shell) return;
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      setFullscreen(false);
+    } else {
+      await shell.requestFullscreen();
+      setFullscreen(true);
+    }
+  };
+
+  const chooseViewMode = (mode: ViewMode) => {
+    if (mode === "isolated" && selectedIds.length === 0) return;
+    setViewMode(mode);
+  };
+
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center px-3">
+      <div className="scientific-panel pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border px-2 py-1.5 scrollbar-thin">
+        <div className="flex items-center gap-0.5">
+          {cameraButtons.map((button) => (
+            <ToolbarButton key={button.view} label={button.label} onClick={() => requestCameraView(button.view)}>
+              {button.icon}
+            </ToolbarButton>
+          ))}
+          <ToolbarButton label="Reset camera" onClick={resetCamera}>
+            <RotateCcw className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+        </div>
+
+        <Separator orientation="vertical" className="mx-1 h-6" />
+
+        <div className="flex items-center gap-0.5">
+          {layerButtons.map((button) => (
+            <ToolbarButton
+              key={button.type}
+              label={button.label}
+              active={layerVisibility[button.type]}
+              onClick={() => setLayerVisibility(button.type, !layerVisibility[button.type])}
+            >
+              {button.icon}
+            </ToolbarButton>
+          ))}
+        </div>
+
+        <Separator orientation="vertical" className="mx-1 h-6" />
+
+        <div className="flex items-center gap-0.5">
+          <ToolbarButton
+            label={labelMode === "off" ? "Enable selected labels" : labelMode === "selected" ? "Show all labels" : "Hide labels"}
+            active={labelMode !== "off"}
+            onClick={() => setLabelMode(nextLabelMode(labelMode))}
+          >
+            {labelMode === "all" ? <Tags className="size-3.5" aria-hidden="true" /> : <Tag className="size-3.5" aria-hidden="true" />}
+          </ToolbarButton>
+          <ToolbarButton label="Normal view" active={viewMode === "normal"} onClick={() => chooseViewMode("normal")}>
+            <Eye className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label="X-ray view" active={viewMode === "xray"} onClick={() => chooseViewMode("xray")}>
+            <ScanEye className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton
+            label={selectedIds.length > 0 ? "Isolate selected structure" : "Select a structure to isolate"}
+            active={viewMode === "isolated"}
+            disabled={selectedIds.length === 0}
+            onClick={() => chooseViewMode("isolated")}
+          >
+            <Focus className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton
+            label={selectedIds.length > 0 ? "Hide selected structures" : "Select structures to hide"}
+            disabled={selectedIds.length === 0}
+            onClick={hideSelectedStructures}
+          >
+            <EyeOff className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label="Restore hidden structures" disabled={hiddenIds.length === 0} onClick={restoreHiddenStructures}>
+            <Eye className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+        </div>
+
+        <Separator orientation="vertical" className="mx-1 h-6" />
+
+        <div className="flex items-center gap-0.5">
+          <ToolbarButton label="Download viewer screenshot" onClick={captureScreenshot}>
+            <Camera className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"} onClick={() => void toggleFullscreen()}>
+            {fullscreen ? <Minimize className="size-3.5" aria-hidden="true" /> : <Maximize className="size-3.5" aria-hidden="true" />}
+          </ToolbarButton>
+        </div>
+      </div>
+    </div>
+  );
+}
