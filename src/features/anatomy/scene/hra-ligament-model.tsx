@@ -63,7 +63,20 @@ function deformableSideFor(structureId: string): StructureSide | null {
   return parsed.side;
 }
 
-function prepareHraScene(sourceScene: THREE.Group): PreparedHraModel {
+const HRA_STRUCTURES_REPLACED_BY_UM = new Set([
+  "acl-left",
+  "acl-right",
+  "pcl-left",
+  "pcl-right",
+  "mcl-left",
+  "mcl-right",
+  "lcl-left",
+  "lcl-right",
+  "patellar-ligament-left",
+  "patellar-ligament-right",
+]);
+
+function prepareHraScene(sourceScene: THREE.Group, excludeStructuresReplacedByUm: boolean): PreparedHraModel {
   const clonedScene = sourceScene.clone(true);
   const staticRoot = new THREE.Group();
   const movingLeftRoot = new THREE.Group();
@@ -72,6 +85,7 @@ function prepareHraScene(sourceScene: THREE.Group): PreparedHraModel {
 
   for (const child of [...clonedScene.children]) {
     const anatomyId = anatomyIdFromObject(child);
+    if (excludeStructuresReplacedByUm && anatomyId && HRA_STRUCTURES_REPLACED_BY_UM.has(anatomyId)) continue;
     const structure = anatomyId ? structureById.get(anatomyId) : undefined;
     const movingSide = anatomyId ? rigidMovingSideFor(anatomyId) : null;
     const deformableSide = anatomyId ? deformableSideFor(anatomyId) : null;
@@ -151,9 +165,18 @@ function applyKneeDeformation(entry: HraMeshEntry, movementAngle: number) {
   (entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
 }
 
-export function HraKneeLigamentModel({ onReady }: { onReady: (loaded: boolean) => void }) {
+export function HraKneeLigamentModel({
+  onReady,
+  excludeStructuresReplacedByUm,
+}: {
+  onReady: (loaded: boolean) => void;
+  excludeStructuresReplacedByUm: boolean;
+}) {
   const gltf = useGLTF(HRA_LIGAMENTS_URL);
-  const prepared = useMemo(() => prepareHraScene(gltf.scene), [gltf.scene]);
+  const prepared = useMemo(
+    () => prepareHraScene(gltf.scene, excludeStructuresReplacedByUm),
+    [gltf.scene, excludeStructuresReplacedByUm],
+  );
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
   const leftPivot = kneePivotForSide("left");
@@ -236,11 +259,20 @@ class HraAssetErrorBoundary extends Component<
   }
 }
 
-export function HraKneeLigamentModelWithFallback({ onReady }: { onReady: (loaded: boolean) => void }) {
+export function HraKneeLigamentModelWithFallback({
+  onReady,
+  excludeStructuresReplacedByUm,
+}: {
+  onReady: (loaded: boolean) => void;
+  excludeStructuresReplacedByUm: boolean;
+}) {
   return (
     <HraAssetErrorBoundary fallback={null}>
       <Suspense fallback={null}>
-        <HraKneeLigamentModel onReady={onReady} />
+        <HraKneeLigamentModel
+          onReady={onReady}
+          excludeStructuresReplacedByUm={excludeStructuresReplacedByUm}
+        />
       </Suspense>
     </HraAssetErrorBoundary>
   );

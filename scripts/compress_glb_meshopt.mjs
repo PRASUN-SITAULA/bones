@@ -179,6 +179,8 @@ function compressMeshopt(inputPath, outputPath) {
       prepared = compressedView("normal", filtered, accessor.count, 4, "ATTRIBUTES", "OCTAHEDRAL");
       accessor.componentType = COMPONENT.BYTE;
       accessor.normalized = true;
+    } else if (use.name === "TEXCOORD_0" && accessor.componentType === COMPONENT.FLOAT && accessor.type === "VEC2") {
+      prepared = compressedView("texcoord", bytes, accessor.count, 8, "ATTRIBUTES");
     } else {
       continue;
     }

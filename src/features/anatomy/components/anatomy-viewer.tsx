@@ -16,7 +16,7 @@ export function AnatomyViewer() {
       <AnatomyScene />
       <div className="pointer-events-none absolute top-4 right-4 z-30 hidden flex-col items-end gap-2 sm:flex">
         <div className="rounded-full border border-border bg-panel/88 px-3 py-1.5 font-heading text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
-          BodyParts3D + HRA · CC BY 4.0
+          BodyParts3D + HRA · CC BY 4.0 + UM MRI · CC0
         </div>
         <div className="flex gap-1.5">
           {selectedCount > 0 ? (

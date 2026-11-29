@@ -21,3 +21,17 @@ Knee ligament and meniscus meshes are extracted from the HuBMAP Human Reference 
 - Visible Human bibliography: Spitzer et al. (1996), https://doi.org/10.1136/jamia.1996.96236280; Ackerman (1998), https://doi.org/10.1109/5.662875
 
 Adaptations: ACL, PCL, medial collateral, lateral collateral, patellar ligament, and meniscus meshes were extracted, exported as glTF binary, and geometrically registered to the BodyParts3D skeleton with a uniform-scale long-axis transform. This is reference anatomy fitted across datasets, not specimen-specific or clinically validated registration.
+
+## Universiti Malaya lower-extremity MRI soft tissues
+
+Achilles tendon, quadriceps tendon, patellar ligament, anterior cruciate ligament, posterior cruciate ligament, medial collateral ligament, and lateral collateral ligament meshes are derived from the Universiti Malaya lower-extremity MRI segmentation dataset, licensed under CC0 1.0 Universal.
+
+- Dataset: https://doi.org/10.22452/RD/5T6TZ7
+- License: https://creativecommons.org/publicdomain/zero/1.0/
+- Source files: right-lower-limb binary STL segmentations from the dataset's `Final Model STL files` archive
+
+Although CC0 does not legally require attribution, this provenance is retained so the origin and processing of the anatomy remain auditable.
+
+Adaptations: selected STL structures were extracted, duplicate STL vertices were welded, segmentation stair-stepping was reduced with Taubin smoothing, units and axes were converted into the viewer's normalized coordinate system, geometry was geometrically registered against the BodyParts3D femur/tibia and locally adjusted at the calcaneus for the Achilles tendon, texture coordinates for procedural fiber shading were generated, right-sided anatomy was mirrored to create left-sided geometry, meshes were exported as glTF binary, and meshopt compression was applied. These adaptations are educational visual approximations and are not specimen-specific or clinically validated registrations.
+
+<!-- /um-lower-limb-attribution -->

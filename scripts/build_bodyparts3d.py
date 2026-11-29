@@ -296,6 +296,13 @@ def build_glb(mesh_records, output_path: Path):
         accessors.append({"bufferView": view_index, "componentType": 5126, "count": len(values), "type": "VEC3"})
         return len(accessors) - 1
 
+    def add_uvs(values):
+        flat = [component for uv in values for component in uv]
+        view_index = len(buffer_views)
+        buffer_views.append(append_buffer_view(blob, flat, "f", 34962))
+        accessors.append({"bufferView": view_index, "componentType": 5126, "count": len(values), "type": "VEC2"})
+        return len(accessors) - 1
+
     def add_indices(values):
         view_index = len(buffer_views)
         buffer_views.append(append_buffer_view(blob, values, "I", 34963))
@@ -306,10 +313,13 @@ def build_glb(mesh_records, output_path: Path):
         position_accessor = add_positions(record["vertices"])
         normal_accessor = add_normals(record["normals"])
         index_accessor = add_indices(record["indices"])
+        attributes = {"POSITION": position_accessor, "NORMAL": normal_accessor}
+        if "uvs" in record:
+            attributes["TEXCOORD_0"] = add_uvs(record["uvs"])
         meshes.append({
             "name": record["nodeName"],
             "primitives": [{
-                "attributes": {"POSITION": position_accessor, "NORMAL": normal_accessor},
+                "attributes": attributes,
                 "indices": index_accessor,
                 "material": 0,
                 "mode": 4,

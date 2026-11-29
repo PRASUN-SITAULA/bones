@@ -1,4 +1,4 @@
-import { isHraKneeStructureId } from "@/features/anatomy/data/bodyparts3d-asset";
+import { isHraKneeStructureId, isUmLowerLimbStructureId } from "@/features/anatomy/data/bodyparts3d-asset";
 import type {
   AnatomicalStructure,
   AttachmentPoint,
@@ -103,9 +103,11 @@ function bilateralStructure({
     const id = `${baseId}-${side}`;
     const referenceNote = type === "bone"
       ? "Skeletal geometry derives from the BodyParts3D reference dataset; educational use only."
-      : isHraKneeStructureId(id)
-        ? "Knee soft-tissue geometry derives from the HuBMAP Human Reference Atlas Visible Human Male reference model; educational use only."
-        : "Schematic prototype geometry; proportions are illustrative rather than diagnostic.";
+      : isUmLowerLimbStructureId(id)
+        ? "Scan-derived lower-limb soft-tissue geometry derives from the CC0 Universiti Malaya MRI dataset, mirrored and approximately registered; educational use only."
+        : isHraKneeStructureId(id)
+          ? "Knee soft-tissue geometry derives from the HuBMAP Human Reference Atlas Visible Human Male reference model; educational use only."
+          : "Schematic prototype geometry; proportions are illustrative rather than diagnostic.";
     return {
     id,
     name: `${sideTitle(side)} ${name}`,

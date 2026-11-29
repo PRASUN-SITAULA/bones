@@ -1,0 +1,445 @@
+{
+  "asset": "um-lower-limb-soft-tissues.glb",
+  "sourceVersion": "Universiti Malaya lower-extremity MRI segmentation dataset, DOI 10.22452/RD/5T6TZ7",
+  "license": "CC0 1.0 Universal",
+  "attribution": "Universiti Malaya lower-extremity MRI segmentation dataset, dedicated to the public domain under CC0 1.0",
+  "generatedAt": "2026-11-29T16:25:32.067326+00:00",
+  "coordinateTransform": "right lower-limb millimeter/Z-up source geometry converted by axis permutation (source x/y/z to target x/z/-y), uniformly scaled from femur-tibia hip-to-ankle length, translated at the knee, mirrored for the left side, with a calcaneus-derived local correction for the Achilles tendon",
+  "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
+  "registration": {
+    "scale": 0.0033104832765189184,
+    "sourceJoint": [
+      -54.23945379075275,
+      24.544516479911223,
+      -335.9236008115255
+    ],
+    "targetJoint": [
+      -0.2279114468126412,
+      -0.3223555815057103,
+      -0.10170029017436935
+    ],
+    "sourceHip": [
+      -23.073749511920557,
+      14.364025019072066,
+      86.90778184077425
+    ],
+    "sourceAnkle": [
+      -54.99272766195537,
+      43.84648630518433,
+      -685.9908692904083
+    ],
+    "targetHip": [
+      -0.2929529989919355,
+      1.0789322391633065,
+      -0.10063614383820564
+    ],
+    "targetAnkle": [
+      -0.2167852993669181,
+      -1.4826333933863147,
+      -0.10797013907596983
+    ],
+    "achillesOffset": [
+      -0.007378066125139804,
+      -0.0008629284904317913,
+      0.10085397989308376
+    ]
+  },
+  "structures": [
+    {
+      "structureId": "achilles-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Tendon_Archilles .stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "Achilles tendon",
+          "nodeName": "achilles-right:UM_Tendon_Archilles_",
+          "vertexCount": 17010,
+          "triangleCount": 34040,
+          "bounds": [
+            [
+              -0.30053952141360213,
+              -1.649473300191837,
+              -0.2793005574111004
+            ],
+            [
+              -0.11784931016298314,
+              -0.7998053329326701,
+              -0.12069226793779947
+            ]
+          ],
+          "sourceRole": "tendon",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "achilles-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Tendon_Archilles .stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "Achilles tendon",
+          "nodeName": "achilles-left:UM_Tendon_Archilles_",
+          "vertexCount": 17010,
+          "triangleCount": 34040,
+          "bounds": [
+            [
+              0.11784931016298314,
+              -1.649473300191837,
+              -0.2793005574111004
+            ],
+            [
+              0.30053952141360213,
+              -0.7998053329326701,
+              -0.12069226793779947
+            ]
+          ],
+          "sourceRole": "tendon",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "quadriceps-tendon-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Tendon_Quadriceps .stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "quadriceps tendon",
+          "nodeName": "quadriceps-tendon-right:UM_Tendon_Quadriceps_",
+          "vertexCount": 5238,
+          "triangleCount": 10472,
+          "bounds": [
+            [
+              -0.31311773836155277,
+              -0.178093641627484,
+              0.02991491158722281
+            ],
+            [
+              -0.20377716628578643,
+              0.1178059770043969,
+              0.09506212644871884
+            ]
+          ],
+          "sourceRole": "tendon",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "quadriceps-tendon-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Tendon_Quadriceps .stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "quadriceps tendon",
+          "nodeName": "quadriceps-tendon-left:UM_Tendon_Quadriceps_",
+          "vertexCount": 5238,
+          "triangleCount": 10472,
+          "bounds": [
+            [
+              0.20377716628578643,
+              -0.178093641627484,
+              0.02991491158722281
+            ],
+            [
+              0.31311773836155277,
+              0.1178059770043969,
+              0.09506212644871884
+            ]
+          ],
+          "sourceRole": "tendon",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "patellar-ligament-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_Patella .stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "patellar ligament",
+          "nodeName": "patellar-ligament-right:UM_Ligament_Patella_",
+          "vertexCount": 5004,
+          "triangleCount": 10004,
+          "bounds": [
+            [
+              -0.3308887280756507,
+              -0.45191232510079893,
+              -0.0497503207523966
+            ],
+            [
+              -0.24560601673477572,
+              -0.23977398839769626,
+              0.09740175056650426
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "patellar-ligament-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_Patella .stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "patellar ligament",
+          "nodeName": "patellar-ligament-left:UM_Ligament_Patella_",
+          "vertexCount": 5004,
+          "triangleCount": 10004,
+          "bounds": [
+            [
+              0.24560601673477572,
+              -0.45191232510079893,
+              -0.0497503207523966
+            ],
+            [
+              0.3308887280756507,
+              -0.23977398839769626,
+              0.09740175056650426
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "acl-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_ACL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "anterior cruciate ligament",
+          "nodeName": "acl-right:UM_Ligament_ACL",
+          "vertexCount": 1338,
+          "triangleCount": 2672,
+          "bounds": [
+            [
+              -0.25641144885821027,
+              -0.33694678911400316,
+              -0.16013723034719923
+            ],
+            [
+              -0.21673706892070635,
+              -0.2243259846289071,
+              -0.07501233451068223
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "acl-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_ACL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "anterior cruciate ligament",
+          "nodeName": "acl-left:UM_Ligament_ACL",
+          "vertexCount": 1338,
+          "triangleCount": 2672,
+          "bounds": [
+            [
+              0.21673706892070635,
+              -0.33694678911400316,
+              -0.16013723034719923
+            ],
+            [
+              0.25641144885821027,
+              -0.2243259846289071,
+              -0.07501233451068223
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "pcl-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_PCL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "posterior cruciate ligament",
+          "nodeName": "pcl-right:UM_Ligament_PCL",
+          "vertexCount": 1368,
+          "triangleCount": 2732,
+          "bounds": [
+            [
+              -0.22612824665703976,
+              -0.36536641831028077,
+              -0.17714398928191394
+            ],
+            [
+              -0.17683353662675894,
+              -0.2750675080740929,
+              -0.09709073966546072
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "pcl-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_PCL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "posterior cruciate ligament",
+          "nodeName": "pcl-left:UM_Ligament_PCL",
+          "vertexCount": 1368,
+          "triangleCount": 2732,
+          "bounds": [
+            [
+              0.17683353662675894,
+              -0.36536641831028077,
+              -0.17714398928191394
+            ],
+            [
+              0.22612824665703976,
+              -0.2750675080740929,
+              -0.09709073966546072
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "mcl-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_MCL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "medial collateral ligament",
+          "nodeName": "mcl-right:UM_Ligament_MCL",
+          "vertexCount": 887,
+          "triangleCount": 1784,
+          "bounds": [
+            [
+              -0.13057758376622497,
+              -0.4055450568930709,
+              -0.10018900171597003
+            ],
+            [
+              -0.07708053060716569,
+              -0.2622708764159834,
+              -0.07482957561404516
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "mcl-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_MCL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "medial collateral ligament",
+          "nodeName": "mcl-left:UM_Ligament_MCL",
+          "vertexCount": 887,
+          "triangleCount": 1784,
+          "bounds": [
+            [
+              0.07708053060716569,
+              -0.4055450568930709,
+              -0.10018900171597003
+            ],
+            [
+              0.13057758376622497,
+              -0.2622708764159834,
+              -0.07482957561404516
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "lcl-right",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_LCL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "lateral collateral ligament",
+          "nodeName": "lcl-right:UM_Ligament_LCL",
+          "vertexCount": 960,
+          "triangleCount": 1916,
+          "bounds": [
+            [
+              -0.381679257094793,
+              -0.4039457352737177,
+              -0.22132795867107996
+            ],
+            [
+              -0.32793228912704575,
+              -0.24483273291830912,
+              -0.14855200767796475
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": false
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "lcl-left",
+      "elements": [
+        {
+          "elementId": "Segmentation_Ligament_LCL.stl",
+          "conceptId": "Universiti Malaya lower-extremity MRI dataset",
+          "conceptName": "lateral collateral ligament",
+          "nodeName": "lcl-left:UM_Ligament_LCL",
+          "vertexCount": 960,
+          "triangleCount": 1916,
+          "bounds": [
+            [
+              0.32793228912704575,
+              -0.4039457352737177,
+              -0.22132795867107996
+            ],
+            [
+              0.381679257094793,
+              -0.24483273291830912,
+              -0.14855200767796475
+            ]
+          ],
+          "sourceRole": "ligament",
+          "mirroredFromRight": true
+        }
+      ],
+      "elementCount": 1
+    }
+  ],
+  "structureCount": 14,
+  "meshCount": 14,
+  "triangleCount": 127240,
+  "limitations": "Right-sided scan-derived anatomy mirrored for the left and registered across datasets. The result is an educational approximation, not a specimen-specific or clinically validated registration."
+}

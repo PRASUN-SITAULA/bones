@@ -7,6 +7,7 @@ export interface RealMeshEntry {
   mesh: THREE.Mesh;
   material: THREE.MeshStandardMaterial;
   structure: AnatomicalStructure;
+  naturalBaseColor?: string;
 }
 
 export function anatomyIdFromObject(object: THREE.Object3D): string | null {
@@ -28,7 +29,8 @@ export function applyRealMeshPresentation(
   const opacity = presentation.opacity;
   const transparent = opacity < 1;
   entry.mesh.visible = presentation.visible;
-  entry.material.color.set(presentation.baseColor);
+  const baseColor = presentation.selected ? presentation.baseColor : entry.naturalBaseColor ?? presentation.baseColor;
+  entry.material.color.set(baseColor);
   entry.material.opacity = opacity;
   entry.material.transparent = transparent;
   entry.material.depthWrite = !transparent;
@@ -37,7 +39,7 @@ export function applyRealMeshPresentation(
     presentation.selected
       ? ANATOMY_SELECTION_COLOR
       : hovered || presentation.related
-        ? presentation.baseColor
+        ? baseColor
         : "#000000",
   );
   entry.material.emissiveIntensity = presentation.selected ? 0.32 : hovered || presentation.related ? 0.18 : 0;

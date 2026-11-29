@@ -216,10 +216,13 @@ Do not copy changing values into this file. Use these owners:
   script. Do not edit it by hand.
 - Knee ACL/PCL/MCL/LCL, patellar ligament, and meniscus meshes come from
   the HuBMAP Human Reference Atlas Visible Human Male model via
-  `scripts/build_hra_ligaments.py`. Other soft tissues, joint volumes,
-  attachment markers, and movement remain schematic prototype geometry.
-  Do not describe the cross-dataset registration or motion as clinically
-  validated.
+  `scripts/build_hra_ligaments.py`. Lower-limb Achilles, quadriceps tendon,
+  patellar ligament, and ACL/PCL/MCL/LCL meshes come from the CC0 Universiti
+  Malaya MRI dataset via `scripts/build_um_lower_limb.py`; the UM meshes
+  supersede overlapping HRA meshes at runtime, while HRA remains the fallback
+  and meniscus source. Other soft tissues, joint volumes, attachment markers,
+  and movement remain schematic prototype geometry. Do not describe the
+  cross-dataset registration or motion as clinically validated.
 - The anatomy canvas uses `frameloop="demand"`. Preserve explicit invalidation for store, camera, and shadow updates when changing scene code.
 - Knee playback keeps the per-frame angle in `movementRuntime` and synchronizes Zustand at low frequency for UI. Do not make heavy model components subscribe to per-frame angle changes.
 - HRA ligament deformation mutates vertices dynamically and must refit its existing BVH after deformation; do not rebuild bounds trees every frame.
