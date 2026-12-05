@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { anchorForStructure } from "@/features/anatomy/data/bodyparts3d-asset";
-import { KNEE_TOUR } from "@/features/anatomy/data/mock-movements";
+import { JOINT_MOVEMENTS, KNEE_TOUR } from "@/features/anatomy/data/mock-movements";
+import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
 import { regionById } from "@/features/anatomy/data/mock-regions";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { movementRuntime } from "@/features/anatomy/stores/movement-runtime";
@@ -33,6 +34,14 @@ function writeStoredStringArray(key: string, value: string[]) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(key, JSON.stringify(value));
 }
+
+const initialJointAngles = (): Record<JointId, number> => ({
+  knee: 0,
+  shoulder: 0,
+  elbow: 0,
+  hip: 0,
+  ankle: 0,
+});
 
 const initialLayerVisibility: Record<StructureType, boolean> = {
   bone: true,
@@ -82,6 +91,8 @@ interface AnatomyViewerState {
   mobileDetailsOpen: boolean;
   learningMode: boolean;
   learningStepIndex: number;
+  activeJoint: JointId;
+  jointAngles: Record<JointId, number>;
   movementAngle: number;
   movementPlaying: boolean;
   selectStructure: (id: string, options?: SelectOptions) => void;
@@ -120,6 +131,7 @@ interface AnatomyViewerState {
   setLearningStep: (index: number) => void;
   nextLearningStep: () => void;
   previousLearningStep: () => void;
+  setActiveJoint: (joint: JointId) => void;
   setMovementAngle: (angle: number) => void;
   setMovementPlaying: (playing: boolean) => void;
   resetMovement: () => void;
@@ -172,6 +184,8 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   mobileDetailsOpen: false,
   learningMode: false,
   learningStepIndex: 0,
+  activeJoint: "knee",
+  jointAngles: initialJointAngles(),
   movementAngle: 0,
   movementPlaying: false,
 
@@ -393,20 +407,49 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   nextLearningStep: () => get().setLearningStep(get().learningStepIndex + 1),
   previousLearningStep: () => get().setLearningStep(get().learningStepIndex - 1),
 
+  setActiveJoint: (joint) => {
+    set((state) => {
+      const jointAngles = state.movementPlaying
+        ? { ...state.jointAngles, [state.activeJoint]: movementRuntime.angles[state.activeJoint] }
+        : state.jointAngles;
+      const movementAngle = jointAngles[joint];
+      movementRuntime.angle = movementAngle;
+      return { activeJoint: joint, jointAngles, movementAngle, movementPlaying: false };
+    });
+  },
+
   setMovementAngle: (angle) => {
-    const clampedAngle = Math.max(0, Math.min(135, angle));
+    const state = get();
+    const movement = JOINT_MOVEMENTS[state.activeJoint];
+    const clampedAngle = Math.max(movement.minAngle, Math.min(movement.maxAngle, angle));
     movementRuntime.angle = clampedAngle;
-    set({ movementAngle: clampedAngle, movementPlaying: false });
+    movementRuntime.angles[state.activeJoint] = clampedAngle;
+    set({
+      jointAngles: { ...state.jointAngles, [state.activeJoint]: clampedAngle },
+      movementAngle: clampedAngle,
+      movementPlaying: false,
+    });
   },
 
   setMovementPlaying: (playing) =>
-    set((state) => ({
-      movementPlaying: playing,
-      movementAngle: !playing && state.movementPlaying ? movementRuntime.angle : state.movementAngle,
-    })),
+    set((state) => {
+      if (playing) {
+        movementRuntime.angles = { ...state.jointAngles };
+        movementRuntime.angle = state.jointAngles[state.activeJoint];
+        return { movementPlaying: true };
+      }
+      const angle = movementRuntime.angles[state.activeJoint];
+      return {
+        movementPlaying: false,
+        jointAngles: { ...state.jointAngles, [state.activeJoint]: angle },
+        movementAngle: angle,
+      };
+    }),
 
   resetMovement: () => {
+    const jointAngles = initialJointAngles();
     movementRuntime.angle = 0;
-    set({ movementAngle: 0, movementPlaying: false });
+    movementRuntime.angles = { ...jointAngles };
+    set({ jointAngles, movementAngle: 0, movementPlaying: false });
   },
 }));

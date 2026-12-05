@@ -151,7 +151,7 @@ function AnatomyContactShadows() {
   const shadowVersion = useAnatomyViewerStore((state) => state.movementPlaying
     ? "playing"
     : [
-      state.movementAngle,
+      Object.values(state.jointAngles).join(","),
       state.hiddenIds.join(","),
       state.isolatedId ?? "",
       Object.entries(state.layerVisibility).map(([type, visible]) => `${type}:${visible}`).join(","),

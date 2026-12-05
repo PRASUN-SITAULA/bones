@@ -1,3 +1,5 @@
+import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
+
 export interface MovementDefinition {
   id: string;
   label: string;
@@ -8,19 +10,76 @@ export interface MovementDefinition {
   presets: { label: string; angle: number }[];
 }
 
-export const KNEE_FLEXION_MOVEMENT: MovementDefinition = {
-  id: "left-knee-flexion",
-  label: "Left knee flexion",
-  joint: "Knee joint",
-  minAngle: 0,
-  maxAngle: 135,
-  neutralAngle: 0,
-  presets: [
-    { label: "Neutral", angle: 0 },
-    { label: "Flexion", angle: 90 },
-    { label: "Extension", angle: 5 },
-  ],
+export const JOINT_MOVEMENTS: Record<JointId, MovementDefinition> = {
+  knee: {
+    id: "left-knee-flexion",
+    label: "Left knee flexion",
+    joint: "Knee joint",
+    minAngle: 0,
+    maxAngle: 135,
+    neutralAngle: 0,
+    presets: [
+      { label: "Neutral 0°", angle: 0 },
+      { label: "Flexion 90°", angle: 90 },
+      { label: "Deep 125°", angle: 125 },
+    ],
+  },
+  shoulder: {
+    id: "left-shoulder-abduction",
+    label: "Left shoulder abduction",
+    joint: "Shoulder joint",
+    minAngle: 0,
+    maxAngle: 140,
+    neutralAngle: 0,
+    presets: [
+      { label: "Neutral 0°", angle: 0 },
+      { label: "Abduct 90°", angle: 90 },
+      { label: "Overhead 135°", angle: 135 },
+    ],
+  },
+  elbow: {
+    id: "left-elbow-flexion",
+    label: "Left elbow flexion",
+    joint: "Elbow joint",
+    minAngle: 0,
+    maxAngle: 135,
+    neutralAngle: 0,
+    presets: [
+      { label: "Neutral 0°", angle: 0 },
+      { label: "Mid 70°", angle: 70 },
+      { label: "Flexed 125°", angle: 125 },
+    ],
+  },
+  hip: {
+    id: "left-hip-flexion",
+    label: "Left hip flexion",
+    joint: "Hip joint",
+    minAngle: 0,
+    maxAngle: 115,
+    neutralAngle: 0,
+    presets: [
+      { label: "Neutral 0°", angle: 0 },
+      { label: "Step 45°", angle: 45 },
+      { label: "Flexed 95°", angle: 95 },
+    ],
+  },
+  ankle: {
+    id: "left-ankle-flexion",
+    label: "Left ankle flexion",
+    joint: "Ankle joint",
+    minAngle: -25,
+    maxAngle: 45,
+    neutralAngle: 0,
+    presets: [
+      { label: "Dorsiflex -20°", angle: -20 },
+      { label: "Neutral 0°", angle: 0 },
+      { label: "Plantar 40°", angle: 40 },
+    ],
+  },
 };
+
+export const JOINT_MOVEMENT_LIST: MovementDefinition[] = Object.values(JOINT_MOVEMENTS);
+export const KNEE_FLEXION_MOVEMENT = JOINT_MOVEMENTS.knee;
 
 export interface LearningStep {
   structureId: string;

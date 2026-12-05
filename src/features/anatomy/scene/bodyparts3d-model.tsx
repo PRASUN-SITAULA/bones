@@ -1,44 +1,36 @@
-import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
+import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { BODYPARTS3D_SKELETON_URL } from "@/features/anatomy/data/bodyparts3d-asset";
 import { structureById } from "@/features/anatomy/data/mock-structures";
-import { kneePivotForSide } from "@/features/anatomy/scene/dynamic-connectors";
+import {
+  applyJointGroupTransforms,
+  createSegmentRoots,
+  segmentForStructureId,
+  segmentRootFor,
+  type KinematicSegmentRoots,
+} from "@/features/anatomy/scene/joint-kinematics";
 import { anatomyIdFromObject, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
-import { resolveMovementAngle } from "@/features/anatomy/stores/movement-runtime";
+import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
-import { KNEE_MOVING_BASE_IDS, parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
-import type { StructureSide } from "@/features/anatomy/types/anatomy";
 
 interface PreparedBodyPartsModel {
-  staticRoot: THREE.Group;
-  movingLeftRoot: THREE.Group;
-  movingRightRoot: THREE.Group;
+  roots: KinematicSegmentRoots;
   entries: RealMeshEntry[];
-}
-
-function movingSideFor(structureId: string): StructureSide | null {
-  const parsed = parseSidedId(structureId);
-  if (!parsed.side || !KNEE_MOVING_BASE_IDS.has(parsed.baseId)) return null;
-  return parsed.side;
 }
 
 function prepareBodyPartsScene(sourceScene: THREE.Group): PreparedBodyPartsModel {
   const clonedScene = sourceScene.clone(true);
-  const staticRoot = new THREE.Group();
-  const movingLeftRoot = new THREE.Group();
-  const movingRightRoot = new THREE.Group();
+  const roots = createSegmentRoots();
   const entries: RealMeshEntry[] = [];
 
   for (const child of [...clonedScene.children]) {
     const anatomyId = anatomyIdFromObject(child);
     const structure = anatomyId ? structureById.get(anatomyId) : undefined;
-    const movingSide = anatomyId ? movingSideFor(anatomyId) : null;
-    if (movingSide === "left") movingLeftRoot.add(child);
-    else if (movingSide === "right") movingRightRoot.add(child);
-    else staticRoot.add(child);
+    const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
+    segmentRootFor(roots, segment).add(child);
 
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
@@ -53,7 +45,7 @@ function prepareBodyPartsScene(sourceScene: THREE.Group): PreparedBodyPartsModel
     });
   }
 
-  return { staticRoot, movingLeftRoot, movingRightRoot, entries };
+  return { roots, entries };
 }
 
 export function BodyParts3DModel() {
@@ -61,16 +53,11 @@ export function BodyParts3DModel() {
   const prepared = useMemo(() => prepareBodyPartsScene(gltf.scene), [gltf.scene]);
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
-  const leftPivot = kneePivotForSide("left");
-  const rightPivot = kneePivotForSide("right");
-  const movingLeftRef = useRef<THREE.Group>(null);
 
   useRealMeshPresentation(prepared.entries);
 
   useFrame(() => {
-    if (movingLeftRef.current) {
-      movingLeftRef.current.rotation.x = (resolveMovementAngle(useAnatomyViewerStore.getState()) * Math.PI) / 180;
-    }
+    applyJointGroupTransforms(prepared.roots, resolveJointAngles(useAnatomyViewerStore.getState()));
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
@@ -104,17 +91,9 @@ export function BodyParts3DModel() {
   return (
     <Bvh firstHitOnly>
       <group name="bodyparts3d-real-skeleton">
-      <primitive object={prepared.staticRoot} {...interactionProps} />
-      <group ref={movingLeftRef} position={leftPivot}>
-        <group position={[-leftPivot[0], -leftPivot[1], -leftPivot[2]]}>
-          <primitive object={prepared.movingLeftRoot} {...interactionProps} />
-        </group>
-      </group>
-      <group position={rightPivot}>
-        <group position={[-rightPivot[0], -rightPivot[1], -rightPivot[2]]}>
-          <primitive object={prepared.movingRightRoot} {...interactionProps} />
-        </group>
-      </group>
+        <primitive object={prepared.roots.staticRoot} {...interactionProps} />
+        <primitive object={prepared.roots.shoulderPivot} {...interactionProps} />
+        <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>
     </Bvh>
   );

@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -6,15 +6,27 @@ import { UM_LOWER_LIMB_URL } from "@/features/anatomy/data/bodyparts3d-asset";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { createConnectiveTissueMaterial, LIGAMENT_NATURAL_BASE_COLOR, TENDON_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/connective-tissue-material";
 import {
+  applyJointGroupTransforms,
+  createSegmentRoots,
+  LEFT_JOINT_PIVOTS,
+  rotatePointAroundX,
+  segmentForStructureId,
+  segmentRootFor,
+  smoothstep,
+  transformKneePoint,
+  transformPatellaPoint,
+  type JointId,
+  type KinematicSegmentRoots,
+} from "@/features/anatomy/scene/joint-kinematics";
+import {
   anatomyIdFromObject,
   type RealMeshEntry,
 } from "@/features/anatomy/scene/real-mesh-utils";
-import { resolveMovementAngle } from "@/features/anatomy/stores/movement-runtime";
+import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
-import { kneePivotForSide } from "@/features/anatomy/scene/dynamic-connectors";
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
-import type { StructureSide } from "@/features/anatomy/types/anatomy";
+import type { Vec3 } from "@/features/anatomy/types/anatomy";
 
 function ensureFloatNormals(mesh: THREE.Mesh) {
   const normal = mesh.geometry.getAttribute("normal");
@@ -28,14 +40,14 @@ function ensureFloatNormals(mesh: THREE.Mesh) {
   mesh.geometry.setAttribute("normal", new THREE.BufferAttribute(values, 3));
 }
 
+type UmDeformationKind = "knee-ligament" | "quadriceps-tendon" | "patellar-ligament" | "achilles";
+
 interface DeformationData {
+  kind: UmDeformationKind;
   attribute: THREE.BufferAttribute;
   basePositions: Float32Array;
-  centerX: number;
   minY: number;
   maxY: number;
-  pivot: [number, number, number];
-  side: StructureSide;
   lastAngle: number;
 }
 
@@ -44,47 +56,31 @@ interface UmMeshEntry extends RealMeshEntry {
 }
 
 interface PreparedUmModel {
-  staticRoot: THREE.Group;
-  movingLeftRoot: THREE.Group;
-  movingRightRoot: THREE.Group;
+  roots: KinematicSegmentRoots;
   entries: UmMeshEntry[];
 }
 
-const RIGID_MOVING_BASE_IDS = new Set(["achilles"]);
-const DEFORMABLE_BASE_IDS = new Set(["acl", "pcl", "mcl", "lcl", "quadriceps-tendon", "patellar-ligament"]);
-
-function rigidMovingSideFor(structureId: string): StructureSide | null {
+function deformationKindFor(structureId: string): UmDeformationKind | null {
   const parsed = parseSidedId(structureId);
-  if (!parsed.side || !RIGID_MOVING_BASE_IDS.has(parsed.baseId)) return null;
-  return parsed.side;
-}
-
-function deformableSideFor(structureId: string): StructureSide | null {
-  const parsed = parseSidedId(structureId);
-  if (!parsed.side || !DEFORMABLE_BASE_IDS.has(parsed.baseId)) return null;
-  return parsed.side;
-}
-
-function smoothstep(edge0: number, edge1: number, value: number) {
-  const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
+  if (parsed.side !== "left") return null;
+  if (["acl", "pcl", "mcl", "lcl"].includes(parsed.baseId)) return "knee-ligament";
+  if (parsed.baseId === "quadriceps-tendon") return "quadriceps-tendon";
+  if (parsed.baseId === "patellar-ligament") return "patellar-ligament";
+  if (parsed.baseId === "achilles") return "achilles";
+  return null;
 }
 
 function prepareUmScene(sourceScene: THREE.Group): PreparedUmModel {
   const clonedScene = sourceScene.clone(true);
-  const staticRoot = new THREE.Group();
-  const movingLeftRoot = new THREE.Group();
-  const movingRightRoot = new THREE.Group();
+  const roots = createSegmentRoots();
   const entries: UmMeshEntry[] = [];
 
   for (const child of [...clonedScene.children]) {
     const anatomyId = anatomyIdFromObject(child);
     const structure = anatomyId ? structureById.get(anatomyId) : undefined;
-    const movingSide = anatomyId ? rigidMovingSideFor(anatomyId) : null;
-    const deformableSide = anatomyId ? deformableSideFor(anatomyId) : null;
-    if (movingSide === "left") movingLeftRoot.add(child);
-    else if (movingSide === "right") movingRightRoot.add(child);
-    else staticRoot.add(child);
+    const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
+    const deformationKind = anatomyId ? deformationKindFor(anatomyId) : null;
+    segmentRootFor(roots, segment).add(child);
 
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh) || !structure) return;
@@ -100,68 +96,75 @@ function prepareUmScene(sourceScene: THREE.Group): PreparedUmModel {
         naturalBaseColor: structure.type === "ligament" ? LIGAMENT_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
       };
 
-      if (deformableSide) {
+      if (deformationKind) {
         object.geometry = object.geometry.clone();
-        const attribute = object.geometry.getAttribute("position") as THREE.BufferAttribute;
-        const basePositions = new Float32Array(attribute.array as ArrayLike<number>);
-        let minY = Number.POSITIVE_INFINITY;
-        let maxY = Number.NEGATIVE_INFINITY;
-        let xTotal = 0;
-        let xCount = 0;
-        for (let index = 0; index < basePositions.length; index += 3) {
-          minY = Math.min(minY, basePositions[index + 1]);
-          maxY = Math.max(maxY, basePositions[index + 1]);
-          xTotal += basePositions[index];
-          xCount += 1;
+        const attribute = object.geometry.getAttribute("position");
+        if (attribute instanceof THREE.BufferAttribute && attribute.array instanceof Float32Array) {
+          const basePositions = new Float32Array(attribute.array);
+          let minY = Number.POSITIVE_INFINITY;
+          let maxY = Number.NEGATIVE_INFINITY;
+          for (let index = 1; index < basePositions.length; index += 3) {
+            minY = Math.min(minY, basePositions[index]);
+            maxY = Math.max(maxY, basePositions[index]);
+          }
+          entry.deformation = {
+            kind: deformationKind,
+            attribute,
+            basePositions,
+            minY,
+            maxY,
+            lastAngle: Number.NaN,
+          };
         }
-        entry.deformation = {
-          attribute,
-          basePositions,
-          centerX: xTotal / Math.max(xCount, 1),
-          minY,
-          maxY,
-          pivot: kneePivotForSide(deformableSide),
-          side: deformableSide,
-          lastAngle: Number.NaN,
-        };
       }
       entries.push(entry);
     });
   }
 
-  return { staticRoot, movingLeftRoot, movingRightRoot, entries };
+  return { roots, entries };
 }
 
-function applyAttachmentAwareKneeDeformation(entry: UmMeshEntry, movementAngle: number) {
+function longitudinalFor(deformation: DeformationData, y: number) {
+  return Math.max(0, Math.min(1, (deformation.maxY - y) / Math.max(deformation.maxY - deformation.minY, 0.0001)));
+}
+
+function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+function applyUmDeformation(entry: UmMeshEntry, angles: Record<JointId, number>) {
   const deformation = entry.deformation;
   if (!deformation) return;
-  const angle = deformation.side === "left" ? movementAngle : 0;
+  const angle = deformation.kind === "achilles" ? angles.ankle : angles.knee;
   if (Math.abs(angle - deformation.lastAngle) < 0.01) return;
   deformation.lastAngle = angle;
 
-  const positions = deformation.attribute.array as Float32Array;
+  const positions = deformation.attribute.array;
+  if (!(positions instanceof Float32Array)) return;
   const base = deformation.basePositions;
-  const angleScale = (angle * Math.PI) / 180;
-  const yRange = Math.max(deformation.maxY - deformation.minY, 0.0001);
-  const [, pivotY, pivotZ] = deformation.pivot;
 
   for (let index = 0; index < base.length; index += 3) {
-    const x = base[index];
-    const y = base[index + 1];
-    const z = base[index + 2];
-    const longitudinal = Math.max(0, Math.min(1, (deformation.maxY - y) / yRange));
-    const attachmentWeight = smoothstep(0.08, 0.92, longitudinal);
-    const theta = angleScale * attachmentWeight;
-    const cosine = Math.cos(theta);
-    const sine = Math.sin(theta);
-    const relativeY = y - pivotY;
-    const relativeZ = z - pivotZ;
-    const tension = Math.sin(longitudinal * Math.PI) * Math.min(angle / 120, 1);
-    const crossSectionScale = 1 - tension * 0.045;
-
-    positions[index] = deformation.centerX + (x - deformation.centerX) * crossSectionScale;
-    positions[index + 1] = pivotY + relativeY * cosine - relativeZ * sine;
-    positions[index + 2] = pivotZ + relativeY * sine + relativeZ * cosine;
+    const point: Vec3 = [base[index], base[index + 1], base[index + 2]];
+    const longitudinal = longitudinalFor(deformation, point[1]);
+    let transformed: Vec3 = point;
+    if (deformation.kind === "knee-ligament") {
+      transformed = transformKneePoint(point, smoothstep(0.08, 0.92, longitudinal), angle);
+    } else if (deformation.kind === "quadriceps-tendon") {
+      transformed = transformPatellaPoint(point, smoothstep(0.08, 0.92, longitudinal), angle);
+    } else if (deformation.kind === "patellar-ligament") {
+      const patellaPosition = transformPatellaPoint(point, 1, angle);
+      const tibiaPosition = transformKneePoint(point, 1, angle);
+      transformed = lerpVec3(patellaPosition, tibiaPosition, smoothstep(0.08, 0.92, longitudinal));
+    } else {
+      transformed = rotatePointAroundX(
+        point,
+        LEFT_JOINT_PIVOTS.ankle,
+        (angle * Math.PI / 180) * smoothstep(0.08, 0.92, longitudinal),
+      );
+    }
+    positions[index] = transformed[0];
+    positions[index + 1] = transformed[1];
+    positions[index + 2] = transformed[2];
   }
   deformation.attribute.needsUpdate = true;
   entry.mesh.geometry.computeVertexNormals();
@@ -173,9 +176,6 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
   const prepared = useMemo(() => prepareUmScene(gltf.scene), [gltf.scene]);
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
-  const leftPivot = kneePivotForSide("left");
-  const rightPivot = kneePivotForSide("right");
-  const movingLeftRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
     onReady(true);
@@ -184,9 +184,9 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
   useRealMeshPresentation(prepared.entries);
 
   useFrame(() => {
-    const angle = resolveMovementAngle(useAnatomyViewerStore.getState());
-    if (movingLeftRef.current) movingLeftRef.current.rotation.x = (angle * Math.PI) / 180;
-    for (const entry of prepared.entries) applyAttachmentAwareKneeDeformation(entry, angle);
+    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
+    applyJointGroupTransforms(prepared.roots, angles);
+    for (const entry of prepared.entries) applyUmDeformation(entry, angles);
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
@@ -220,17 +220,9 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
   return (
     <Bvh firstHitOnly>
       <group name="um-real-lower-limb-soft-tissues">
-        <primitive object={prepared.staticRoot} {...interactionProps} />
-        <group ref={movingLeftRef} position={leftPivot}>
-          <group position={[-leftPivot[0], -leftPivot[1], -leftPivot[2]]}>
-            <primitive object={prepared.movingLeftRoot} {...interactionProps} />
-          </group>
-        </group>
-        <group position={rightPivot}>
-          <group position={[-rightPivot[0], -rightPivot[1], -rightPivot[2]]}>
-            <primitive object={prepared.movingRightRoot} {...interactionProps} />
-          </group>
-        </group>
+        <primitive object={prepared.roots.staticRoot} {...interactionProps} />
+        <primitive object={prepared.roots.shoulderPivot} {...interactionProps} />
+        <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>
     </Bvh>
   );

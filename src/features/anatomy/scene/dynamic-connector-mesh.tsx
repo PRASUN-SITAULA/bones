@@ -4,10 +4,11 @@ import * as THREE from "three";
 import { STRUCTURE_TYPE_COLORS } from "@/features/anatomy/data/mock-structures";
 import { connectorSpecFor } from "@/features/anatomy/scene/dynamic-connectors";
 import { useStructureVisualState } from "@/features/anatomy/scene/use-structure-visual-state";
+import { transformKneePoint, transformPatellaPoint } from "@/features/anatomy/scene/joint-kinematics";
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
-import { resolveMovementAngle } from "@/features/anatomy/stores/movement-runtime";
+import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
-import type { AnatomicalStructure, Vec3 } from "@/features/anatomy/types/anatomy";
+import type { AnatomicalStructure } from "@/features/anatomy/types/anatomy";
 
 const LOCAL_Y = new THREE.Vector3(0, 1, 0);
 const TEMP_FROM = new THREE.Vector3();
@@ -16,49 +17,43 @@ const TEMP_DIRECTION = new THREE.Vector3();
 const TEMP_INITIAL_FROM = new THREE.Vector3();
 const TEMP_INITIAL_TO = new THREE.Vector3();
 
-function rotateAroundX(point: Vec3, pivot: Vec3, angleRadians: number): Vec3 {
-  const relativeY = point[1] - pivot[1];
-  const relativeZ = point[2] - pivot[2];
-  const cosine = Math.cos(angleRadians);
-  const sine = Math.sin(angleRadians);
-  return [
-    point[0],
-    pivot[1] + relativeY * cosine - relativeZ * sine,
-    pivot[2] + relativeY * sine + relativeZ * cosine,
-  ];
-}
-
-function connectorEndpoints(structureId: string, pivot: Vec3, angleDegrees: number) {
+function connectorEndpoints(structureId: string, angleDegrees: number) {
   const connector = connectorSpecFor(structureId);
   if (!connector) return null;
-  const angleRadians = (angleDegrees * Math.PI) / 180;
-  const insertion = rotateAroundX(connector.insertion, pivot, angleRadians);
-  const originIsBelowKnee = connector.origin[1] < pivot[1] - 0.12;
-  const origin = originIsBelowKnee ? rotateAroundX(connector.origin, pivot, angleRadians) : connector.origin;
+  const { baseId, side } = parseSidedId(structureId);
+  if (side !== "left") return { origin: connector.origin, insertion: connector.insertion, radius: connector.radius };
+
+  let origin = connector.origin;
+  let insertion = connector.insertion;
+  if (["acl", "pcl", "mcl", "lcl", "hamstring-tendons"].includes(baseId)) {
+    insertion = transformKneePoint(insertion, 1, angleDegrees);
+  } else if (baseId === "quadriceps-tendon") {
+    insertion = transformPatellaPoint(insertion, 1, angleDegrees);
+  } else if (baseId === "patellar-ligament" || baseId === "patellar-tendon") {
+    origin = transformPatellaPoint(origin, 1, angleDegrees);
+    insertion = transformKneePoint(insertion, 1, angleDegrees);
+  }
   return { origin, insertion, radius: connector.radius };
 }
 
 export function DynamicConnectorMesh({
   structure,
-  pivot,
 }: {
   structure: AnatomicalStructure;
-  pivot: Vec3;
 }) {
   const state = useStructureVisualState(structure);
   const connector = connectorSpecFor(structure.id);
   const groupRef = useRef<THREE.Group>(null);
   const meshRef = useRef<THREE.Mesh>(null);
   const side = parseSidedId(structure.id).side;
-  const initial = useMemo(() => connectorEndpoints(structure.id, pivot, 0), [structure.id, pivot]);
+  const initial = useMemo(() => connectorEndpoints(structure.id, 0), [structure.id]);
 
   useFrame(() => {
     const group = groupRef.current;
     const mesh = meshRef.current;
     const endpoints = connectorEndpoints(
       structure.id,
-      pivot,
-      side === "left" ? resolveMovementAngle(useAnatomyViewerStore.getState()) : 0,
+      side === "left" ? resolveJointAngles(useAnatomyViewerStore.getState()).knee : 0,
     );
     if (!group || !mesh || !endpoints || !initial) return;
 

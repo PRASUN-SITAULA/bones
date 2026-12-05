@@ -1,19 +1,29 @@
-import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { HRA_LIGAMENTS_URL } from "@/features/anatomy/data/bodyparts3d-asset";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import {
+  applyJointGroupTransforms,
+  computeKneeKinematics,
+  createSegmentRoots,
+  segmentForStructureId,
+  segmentRootFor,
+  smoothstep,
+  transformKneePoint,
+  transformPatellaPoint,
+  type JointId,
+  type KinematicSegmentRoots,
+} from "@/features/anatomy/scene/joint-kinematics";
+import {
   anatomyIdFromObject,
   type RealMeshEntry,
 } from "@/features/anatomy/scene/real-mesh-utils";
-import { resolveMovementAngle } from "@/features/anatomy/stores/movement-runtime";
+import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
-import { kneePivotForSide } from "@/features/anatomy/scene/dynamic-connectors";
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
-import type { StructureSide } from "@/features/anatomy/types/anatomy";
 
 function ensureFloatNormals(mesh: THREE.Mesh) {
   const normal = mesh.geometry.getAttribute("normal");
@@ -32,8 +42,6 @@ interface DeformationData {
   basePositions: Float32Array;
   minY: number;
   maxY: number;
-  pivot: [number, number, number];
-  side: StructureSide;
   lastAngle: number;
 }
 
@@ -42,25 +50,8 @@ interface HraMeshEntry extends RealMeshEntry {
 }
 
 interface PreparedHraModel {
-  staticRoot: THREE.Group;
-  movingLeftRoot: THREE.Group;
-  movingRightRoot: THREE.Group;
+  roots: KinematicSegmentRoots;
   entries: HraMeshEntry[];
-}
-
-const RIGID_MOVING_BASE_IDS = new Set(["patellar-ligament", "meniscus"]);
-const DEFORMABLE_BASE_IDS = new Set(["acl", "pcl", "mcl", "lcl"]);
-
-function rigidMovingSideFor(structureId: string): StructureSide | null {
-  const parsed = parseSidedId(structureId);
-  if (!parsed.side || !RIGID_MOVING_BASE_IDS.has(parsed.baseId)) return null;
-  return parsed.side;
-}
-
-function deformableSideFor(structureId: string): StructureSide | null {
-  const parsed = parseSidedId(structureId);
-  if (!parsed.side || !DEFORMABLE_BASE_IDS.has(parsed.baseId)) return null;
-  return parsed.side;
 }
 
 const HRA_STRUCTURES_REPLACED_BY_UM = new Set([
@@ -76,22 +67,23 @@ const HRA_STRUCTURES_REPLACED_BY_UM = new Set([
   "patellar-ligament-right",
 ]);
 
+function isDeformableKneeLigament(structureId: string) {
+  const parsed = parseSidedId(structureId);
+  return parsed.side === "left" && ["acl", "pcl", "mcl", "lcl", "patellar-ligament"].includes(parsed.baseId);
+}
+
 function prepareHraScene(sourceScene: THREE.Group, excludeStructuresReplacedByUm: boolean): PreparedHraModel {
   const clonedScene = sourceScene.clone(true);
-  const staticRoot = new THREE.Group();
-  const movingLeftRoot = new THREE.Group();
-  const movingRightRoot = new THREE.Group();
+  const roots = createSegmentRoots();
   const entries: HraMeshEntry[] = [];
 
   for (const child of [...clonedScene.children]) {
     const anatomyId = anatomyIdFromObject(child);
     if (excludeStructuresReplacedByUm && anatomyId && HRA_STRUCTURES_REPLACED_BY_UM.has(anatomyId)) continue;
     const structure = anatomyId ? structureById.get(anatomyId) : undefined;
-    const movingSide = anatomyId ? rigidMovingSideFor(anatomyId) : null;
-    const deformableSide = anatomyId ? deformableSideFor(anatomyId) : null;
-    if (movingSide === "left") movingLeftRoot.add(child);
-    else if (movingSide === "right") movingRightRoot.add(child);
-    else staticRoot.add(child);
+    const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
+    const deformable = anatomyId ? isDeformableKneeLigament(anatomyId) : false;
+    segmentRootFor(roots, segment).add(child);
 
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh) || !structure) return;
@@ -105,64 +97,72 @@ function prepareHraScene(sourceScene: THREE.Group, excludeStructuresReplacedByUm
       object.material = material;
       const entry: HraMeshEntry = { mesh: object, material, structure };
 
-      if (deformableSide) {
+      if (deformable) {
         object.geometry = object.geometry.clone();
-        const attribute = object.geometry.getAttribute("position") as THREE.BufferAttribute;
-        const basePositions = new Float32Array(attribute.array as ArrayLike<number>);
-        let minY = Number.POSITIVE_INFINITY;
-        let maxY = Number.NEGATIVE_INFINITY;
-        for (let index = 1; index < basePositions.length; index += 3) {
-          minY = Math.min(minY, basePositions[index]);
-          maxY = Math.max(maxY, basePositions[index]);
+        const attribute = object.geometry.getAttribute("position");
+        if (attribute instanceof THREE.BufferAttribute && attribute.array instanceof Float32Array) {
+          const basePositions = new Float32Array(attribute.array);
+          let minY = Number.POSITIVE_INFINITY;
+          let maxY = Number.NEGATIVE_INFINITY;
+          for (let index = 1; index < basePositions.length; index += 3) {
+            minY = Math.min(minY, basePositions[index]);
+            maxY = Math.max(maxY, basePositions[index]);
+          }
+          entry.deformation = {
+            attribute,
+            basePositions,
+            minY,
+            maxY,
+            lastAngle: Number.NaN,
+          };
         }
-        entry.deformation = {
-          attribute,
-          basePositions,
-          minY,
-          maxY,
-          pivot: kneePivotForSide(deformableSide),
-          side: deformableSide,
-          lastAngle: Number.NaN,
-        };
       }
       entries.push(entry);
     });
   }
 
-  return { staticRoot, movingLeftRoot, movingRightRoot, entries };
+  return { roots, entries };
 }
 
-function applyKneeDeformation(entry: HraMeshEntry, movementAngle: number) {
+function applyKneeDeformation(entry: HraMeshEntry, angles: Record<JointId, number>) {
+  const kneeAngle = angles.knee;
   const deformation = entry.deformation;
   if (!deformation) return;
-  const angle = deformation.side === "left" ? movementAngle : 0;
-  if (Math.abs(angle - deformation.lastAngle) < 0.01) return;
-  deformation.lastAngle = angle;
+  if (Math.abs(kneeAngle - deformation.lastAngle) < 0.01) return;
+  deformation.lastAngle = kneeAngle;
 
-  const positions = deformation.attribute.array as Float32Array;
+  const positions = deformation.attribute.array;
+  if (!(positions instanceof Float32Array)) return;
   const base = deformation.basePositions;
-  const angleScale = (angle * Math.PI) / 180;
   const yRange = Math.max(deformation.maxY - deformation.minY, 0.0001);
-  const [, pivotY, pivotZ] = deformation.pivot;
 
   for (let index = 0; index < base.length; index += 3) {
-    const x = base[index];
-    const y = base[index + 1];
-    const z = base[index + 2];
-    const linear = Math.max(0, Math.min(1, (deformation.maxY - y) / yRange));
-    const weight = linear * linear * (3 - 2 * linear);
-    const theta = angleScale * weight;
-    const cosine = Math.cos(theta);
-    const sine = Math.sin(theta);
-    const relativeY = y - pivotY;
-    const relativeZ = z - pivotZ;
-    positions[index] = x;
-    positions[index + 1] = pivotY + relativeY * cosine - relativeZ * sine;
-    positions[index + 2] = pivotZ + relativeY * sine + relativeZ * cosine;
+    const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
+    const longitudinal = Math.max(0, Math.min(1, (deformation.maxY - point[1]) / yRange));
+    let transformed = transformKneePoint(point, smoothstep(0.08, 0.92, longitudinal), kneeAngle);
+    if (entry.structure.id === "patellar-ligament-left") {
+      const weight = smoothstep(0.08, 0.92, longitudinal);
+      const patellaPosition = transformPatellaPoint(point, 1, kneeAngle);
+      const tibiaPosition = transformKneePoint(point, 1, kneeAngle);
+      transformed = [
+        patellaPosition[0] + (tibiaPosition[0] - patellaPosition[0]) * weight,
+        patellaPosition[1] + (tibiaPosition[1] - patellaPosition[1]) * weight,
+        patellaPosition[2] + (tibiaPosition[2] - patellaPosition[2]) * weight,
+      ];
+    }
+    positions[index] = transformed[0];
+    positions[index + 1] = transformed[1];
+    positions[index + 2] = transformed[2];
   }
   deformation.attribute.needsUpdate = true;
   entry.mesh.geometry.computeVertexNormals();
   (entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
+}
+
+function applyMeniscusGlide(entries: HraMeshEntry[], rollbackZ: number) {
+  for (const entry of entries) {
+    if (entry.structure.id === "meniscus-left") entry.mesh.position.z = rollbackZ;
+  }
 }
 
 export function HraKneeLigamentModel({
@@ -179,9 +179,6 @@ export function HraKneeLigamentModel({
   );
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
-  const leftPivot = kneePivotForSide("left");
-  const rightPivot = kneePivotForSide("right");
-  const movingLeftRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
     onReady(true);
@@ -190,9 +187,11 @@ export function HraKneeLigamentModel({
   useRealMeshPresentation(prepared.entries);
 
   useFrame(() => {
-    const angle = resolveMovementAngle(useAnatomyViewerStore.getState());
-    if (movingLeftRef.current) movingLeftRef.current.rotation.x = (angle * Math.PI) / 180;
-    for (const entry of prepared.entries) applyKneeDeformation(entry, angle);
+    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
+    applyJointGroupTransforms(prepared.roots, angles);
+    const meniscusRollbackZ = computeKneeKinematics(angles.knee).meniscusRollbackZ;
+    for (const entry of prepared.entries) applyKneeDeformation(entry, angles);
+    applyMeniscusGlide(prepared.entries, meniscusRollbackZ);
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
@@ -226,17 +225,9 @@ export function HraKneeLigamentModel({
   return (
     <Bvh firstHitOnly>
       <group name="hra-real-knee-ligaments">
-      <primitive object={prepared.staticRoot} {...interactionProps} />
-      <group ref={movingLeftRef} position={leftPivot}>
-        <group position={[-leftPivot[0], -leftPivot[1], -leftPivot[2]]}>
-          <primitive object={prepared.movingLeftRoot} {...interactionProps} />
-        </group>
-      </group>
-      <group position={rightPivot}>
-        <group position={[-rightPivot[0], -rightPivot[1], -rightPivot[2]]}>
-          <primitive object={prepared.movingRightRoot} {...interactionProps} />
-        </group>
-      </group>
+        <primitive object={prepared.roots.staticRoot} {...interactionProps} />
+        <primitive object={prepared.roots.shoulderPivot} {...interactionProps} />
+        <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>
     </Bvh>
   );

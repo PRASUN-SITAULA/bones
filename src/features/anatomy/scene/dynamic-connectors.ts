@@ -10,8 +10,8 @@ export interface ConnectorSpec {
 const sx = (side: StructureSide, x: number) => (side === "left" ? x : -x);
 const p = (side: StructureSide, x: number, y: number, z: number): Vec3 => [sx(side, x), y, z];
 
-export const LEFT_KNEE_PIVOT: Vec3 = [0.24, -0.35, -0.04];
-export const RIGHT_KNEE_PIVOT: Vec3 = [-0.24, -0.35, -0.04];
+export const LEFT_KNEE_PIVOT: Vec3 = [0.234, -0.282, -0.106];
+export const RIGHT_KNEE_PIVOT: Vec3 = [-0.234, -0.282, -0.106];
 
 export function kneePivotForSide(side: StructureSide): Vec3 {
   return side === "left" ? LEFT_KNEE_PIVOT : RIGHT_KNEE_PIVOT;

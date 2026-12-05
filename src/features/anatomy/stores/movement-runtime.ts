@@ -1,7 +1,34 @@
+import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
+
+const initialAngles = (): Record<JointId, number> => ({
+  knee: 0,
+  shoulder: 0,
+  elbow: 0,
+  hip: 0,
+  ankle: 0,
+});
+
 export const movementRuntime = {
   angle: 0,
+  angles: initialAngles(),
 };
 
-export function resolveMovementAngle(state: { movementAngle: number; movementPlaying: boolean }) {
+export function resolveJointAngles(state: {
+  activeJoint: JointId;
+  jointAngles: Record<JointId, number>;
+  movementPlaying: boolean;
+}): Record<JointId, number> {
+  return state.movementPlaying ? movementRuntime.angles : state.jointAngles;
+}
+
+export function resolveMovementAngle(state: {
+  activeJoint?: JointId;
+  jointAngles?: Record<JointId, number>;
+  movementAngle: number;
+  movementPlaying: boolean;
+}) {
+  if (state.activeJoint && state.jointAngles) {
+    return state.movementPlaying ? movementRuntime.angles[state.activeJoint] : state.jointAngles[state.activeJoint];
+  }
   return state.movementPlaying ? movementRuntime.angle : state.movementAngle;
 }
