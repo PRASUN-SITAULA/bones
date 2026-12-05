@@ -50,7 +50,7 @@ interface PreparedUmModel {
   entries: UmMeshEntry[];
 }
 
-const RIGID_MOVING_BASE_IDS = new Set(["patellar-ligament"]);
+const RIGID_MOVING_BASE_IDS = new Set(["patellar-ligament", "achilles"]);
 const DEFORMABLE_BASE_IDS = new Set(["acl", "pcl", "mcl", "lcl", "quadriceps-tendon"]);
 
 function rigidMovingSideFor(structureId: string): StructureSide | null {

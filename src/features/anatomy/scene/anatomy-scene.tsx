@@ -6,6 +6,7 @@ import { AnatomyLabels, HoverTooltip } from "@/features/anatomy/scene/anatomy-la
 import { AttachmentMarkers } from "@/features/anatomy/scene/attachment-markers";
 import { SkeletonModel } from "@/features/anatomy/scene/skeleton-model";
 import {
+  BODYPARTS3D_MUSCLES_URL,
   BODYPARTS3D_SKELETON_URL,
   HRA_LIGAMENTS_URL,
   UM_LOWER_LIMB_URL,
@@ -145,6 +146,7 @@ function AnatomyContactShadows() {
   useGLTF(BODYPARTS3D_SKELETON_URL);
   useGLTF(HRA_LIGAMENTS_URL);
   useGLTF(UM_LOWER_LIMB_URL);
+  useGLTF(BODYPARTS3D_MUSCLES_URL);
   const movementPlaying = useAnatomyViewerStore((state) => state.movementPlaying);
   const shadowVersion = useAnatomyViewerStore((state) => state.movementPlaying
     ? "playing"

@@ -4,11 +4,13 @@ import * as THREE from "three";
 import { ANATOMICAL_STRUCTURES } from "@/features/anatomy/data/mock-structures";
 import { kneePivotForSide } from "@/features/anatomy/scene/dynamic-connectors";
 import {
+  isBodyParts3DMuscleStructure,
   isHraKneeStructure,
   isRealBoneStructure,
   isUmLowerLimbStructure,
 } from "@/features/anatomy/data/bodyparts3d-asset";
 import { BodyParts3DModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-model";
+import { BodyParts3DMuscleModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-muscle-model";
 import { DynamicConnectorMesh } from "@/features/anatomy/scene/dynamic-connector-mesh";
 import { HraKneeLigamentModelWithFallback } from "@/features/anatomy/scene/hra-ligament-model";
 import { UmLowerLimbModelWithFallback } from "@/features/anatomy/scene/um-lower-limb-model";
@@ -24,11 +26,25 @@ function isMovingStructure(structure: AnatomicalStructure, side: StructureSide) 
   return parsed.side === side && KNEE_MOVING_BASE_IDS.has(parsed.baseId);
 }
 
-function MovingLowerLeg({ side }: { side: StructureSide }) {
+function MovingLowerLeg({
+  side,
+  excludeBodyPartsMuscles,
+  excludeHraKnee,
+  excludeUmLowerLimb,
+}: {
+  side: StructureSide;
+  excludeBodyPartsMuscles: boolean;
+  excludeHraKnee: boolean;
+  excludeUmLowerLimb: boolean;
+}) {
   const pivot = kneePivotForSide(side);
   const groupRef = useRef<THREE.Group>(null);
   const movingStructures = ANATOMICAL_STRUCTURES.filter(
-    (structure) => isMovingStructure(structure, side) && !isRealBoneStructure(structure),
+    (structure) => isMovingStructure(structure, side)
+      && !isRealBoneStructure(structure)
+      && !(excludeBodyPartsMuscles && isBodyParts3DMuscleStructure(structure))
+      && !(excludeHraKnee && isHraKneeStructure(structure))
+      && !(excludeUmLowerLimb && isUmLowerLimbStructure(structure)),
   );
 
   useFrame(() => {
@@ -96,8 +112,10 @@ function ProceduralBoneFallback() {
 export function SkeletonModel() {
   const [hraKneeLoaded, setHraKneeLoaded] = useState(false);
   const [umLowerLimbLoaded, setUmLowerLimbLoaded] = useState(false);
+  const [bp3dMusclesLoaded, setBp3dMusclesLoaded] = useState(false);
   const dynamicConnectorStructures = ANATOMICAL_STRUCTURES.filter((structure) => {
     if (!connectorSpecFor(structure.id)) return false;
+    if (bp3dMusclesLoaded && isBodyParts3DMuscleStructure(structure)) return false;
     if (umLowerLimbLoaded && isUmLowerLimbStructure(structure)) return false;
     if (!hraKneeLoaded) return true;
     const parsed = parseSidedId(structure.id);
@@ -110,6 +128,7 @@ export function SkeletonModel() {
       && !isRealBoneStructure(structure)
       && !(hraKneeLoaded && isHraKneeStructure(structure))
       && !(umLowerLimbLoaded && isUmLowerLimbStructure(structure))
+      && !(bp3dMusclesLoaded && isBodyParts3DMuscleStructure(structure))
       && !(parsed.side && KNEE_MOVING_BASE_IDS.has(parsed.baseId));
   });
 
@@ -122,11 +141,22 @@ export function SkeletonModel() {
         excludeStructuresReplacedByUm={umLowerLimbLoaded}
       />
       <UmLowerLimbModelWithFallback onReady={setUmLowerLimbLoaded} />
+      <BodyParts3DMuscleModelWithFallback onReady={setBp3dMusclesLoaded} />
       {staticStructures.map((structure) => (
         <StructureMesh key={structure.id} structure={structure} />
       ))}
-      <MovingLowerLeg side="left" />
-      <MovingLowerLeg side="right" />
+      <MovingLowerLeg
+        side="left"
+        excludeBodyPartsMuscles={bp3dMusclesLoaded}
+        excludeHraKnee={hraKneeLoaded}
+        excludeUmLowerLimb={umLowerLimbLoaded}
+      />
+      <MovingLowerLeg
+        side="right"
+        excludeBodyPartsMuscles={bp3dMusclesLoaded}
+        excludeHraKnee={hraKneeLoaded}
+        excludeUmLowerLimb={umLowerLimbLoaded}
+      />
       {dynamicConnectorStructures.map((structure) => {
         const parsed = parseSidedId(structure.id);
         const side = parsed.side ?? "left";

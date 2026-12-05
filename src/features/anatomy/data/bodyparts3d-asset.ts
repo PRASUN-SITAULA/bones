@@ -1,4 +1,5 @@
 import { BODYPARTS3D_CENTERS } from "@/features/anatomy/data/bodyparts3d-generated";
+import { BODYPARTS3D_MUSCLE_CENTERS } from "@/features/anatomy/data/bodyparts3d-muscles-generated";
 import { HRA_LIGAMENT_CENTERS } from "@/features/anatomy/data/hra-ligaments-generated";
 import { UM_LOWER_LIMB_CENTERS } from "@/features/anatomy/data/um-lower-limb-generated";
 import type { AnatomicalStructure, Vec3 } from "@/features/anatomy/types/anatomy";
@@ -9,6 +10,8 @@ export const HRA_LIGAMENTS_URL = "/assets/anatomy/hra-knee-ligaments.glb";
 export const HRA_LIGAMENTS_MANIFEST_URL = "/assets/anatomy/hra-ligaments-manifest.json";
 export const UM_LOWER_LIMB_URL = "/assets/anatomy/um-lower-limb-soft-tissues.glb";
 export const UM_LOWER_LIMB_MANIFEST_URL = "/assets/anatomy/um-lower-limb-manifest.json";
+export const BODYPARTS3D_MUSCLES_URL = "/assets/anatomy/bodyparts3d-muscles.glb";
+export const BODYPARTS3D_MUSCLES_MANIFEST_URL = "/assets/anatomy/bodyparts3d-muscles-manifest.json";
 export const BODYPARTS3D_ATTRIBUTION =
   "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International";
 export const HRA_ATTRIBUTION =
@@ -69,6 +72,24 @@ export const HRA_KNEE_STRUCTURE_IDS = new Set([
   "meniscus-right",
 ]);
 
+export const BODYPARTS3D_MUSCLE_STRUCTURE_IDS = new Set([
+  "deltoid-left",
+  "deltoid-right",
+  "biceps-muscle-left",
+  "biceps-muscle-right",
+  "quadriceps-muscle-left",
+  "quadriceps-muscle-right",
+  "hamstrings-left",
+  "hamstrings-right",
+  "gastrocnemius-left",
+  "gastrocnemius-right",
+  "biceps-tendon-left",
+  "biceps-tendon-right",
+  "rotator-cuff-left",
+  "rotator-cuff-right",
+  "hamstring-tendons-left",
+  "hamstring-tendons-right",
+]);
 
 export const UM_LOWER_LIMB_STRUCTURE_IDS = new Set([
   "achilles-left",
@@ -103,6 +124,14 @@ export function isHraKneeStructure(structure: AnatomicalStructure): boolean {
   return isHraKneeStructureId(structure.id);
 }
 
+export function isBodyParts3DMuscleStructureId(id: string): boolean {
+  return BODYPARTS3D_MUSCLE_STRUCTURE_IDS.has(id);
+}
+
+export function isBodyParts3DMuscleStructure(structure: AnatomicalStructure): boolean {
+  return isBodyParts3DMuscleStructureId(structure.id);
+}
+
 export function isUmLowerLimbStructureId(id: string): boolean {
   return UM_LOWER_LIMB_STRUCTURE_IDS.has(id);
 }
@@ -113,6 +142,7 @@ export function isUmLowerLimbStructure(structure: AnatomicalStructure): boolean 
 
 export function anchorForStructure(structure: AnatomicalStructure): Vec3 {
   if (isRealBoneStructure(structure)) return BODYPARTS3D_CENTERS[structure.id] ?? structure.anchor;
+  if (isBodyParts3DMuscleStructure(structure)) return BODYPARTS3D_MUSCLE_CENTERS[structure.id] ?? structure.anchor;
   if (isUmLowerLimbStructure(structure)) return UM_LOWER_LIMB_CENTERS[structure.id] ?? structure.anchor;
   if (isHraKneeStructure(structure)) return HRA_LIGAMENT_CENTERS[structure.id] ?? structure.anchor;
   return structure.anchor;

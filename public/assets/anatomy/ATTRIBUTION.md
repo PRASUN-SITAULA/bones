@@ -35,3 +35,15 @@ Although CC0 does not legally require attribution, this provenance is retained s
 Adaptations: selected STL structures were extracted, duplicate STL vertices were welded, segmentation stair-stepping was reduced with Taubin smoothing, units and axes were converted into the viewer's normalized coordinate system, geometry was geometrically registered against the BodyParts3D femur/tibia and locally adjusted at the calcaneus for the Achilles tendon, texture coordinates for procedural fiber shading were generated, right-sided anatomy was mirrored to create left-sided geometry, meshes were exported as glTF binary, and meshopt compression was applied. These adaptations are educational visual approximations and are not specimen-specific or clinically validated registrations.
 
 <!-- /um-lower-limb-attribution -->
+
+## BodyParts3D muscles and upper/posterior tendon extractions
+
+Deltoid, biceps brachii, rotator cuff, quadriceps, hamstring, and gastrocnemius meshes, together with selected long-head biceps, rotator-cuff, and distal hamstring tendon continuations, are extracted from BodyParts3D 4.0 (`isa_BP3D_4.0_obj_99.zip`), licensed under CC BY 4.0 by The Database Center for Life Science.
+
+- License: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- Dataset: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+- License terms: https://creativecommons.org/licenses/by/4.0/
+
+Adaptations: muscle and myotendinous geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, geometry was split into muscle and tendon portions with exact triangle-plane clipping and closed caps, clipped laterally for rotator-cuff insertions, distally tapered for quadriceps convergence into the Universiti Malaya quadriceps tendon, assigned fiber-aligned texture coordinates for procedural shading, exported as glTF binary, and meshopt-compressed. The quadriceps taper and cross-dataset tendon continuity are educational visual adaptations, not clinically validated anatomy.
+
+<!-- /bodyparts3d-muscle-attribution -->

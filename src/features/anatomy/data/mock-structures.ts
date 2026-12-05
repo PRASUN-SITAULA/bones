@@ -1,4 +1,4 @@
-import { isHraKneeStructureId, isUmLowerLimbStructureId } from "@/features/anatomy/data/bodyparts3d-asset";
+import { isBodyParts3DMuscleStructureId, isHraKneeStructureId, isUmLowerLimbStructureId } from "@/features/anatomy/data/bodyparts3d-asset";
 import type {
   AnatomicalStructure,
   AttachmentPoint,
@@ -103,11 +103,13 @@ function bilateralStructure({
     const id = `${baseId}-${side}`;
     const referenceNote = type === "bone"
       ? "Skeletal geometry derives from the BodyParts3D reference dataset; educational use only."
-      : isUmLowerLimbStructureId(id)
-        ? "Scan-derived lower-limb soft-tissue geometry derives from the CC0 Universiti Malaya MRI dataset, mirrored and approximately registered; educational use only."
-        : isHraKneeStructureId(id)
-          ? "Knee soft-tissue geometry derives from the HuBMAP Human Reference Atlas Visible Human Male reference model; educational use only."
-          : "Schematic prototype geometry; proportions are illustrative rather than diagnostic.";
+      : isBodyParts3DMuscleStructureId(id)
+        ? "Musculotendinous geometry derives from the BodyParts3D reference dataset; educational use only."
+        : isUmLowerLimbStructureId(id)
+          ? "Scan-derived lower-limb soft-tissue geometry derives from the CC0 Universiti Malaya MRI dataset, mirrored and approximately registered; educational use only."
+          : isHraKneeStructureId(id)
+            ? "Knee soft-tissue geometry derives from the HuBMAP Human Reference Atlas Visible Human Male reference model; educational use only."
+            : "Schematic prototype geometry; proportions are illustrative rather than diagnostic.";
     return {
     id,
     name: `${sideTitle(side)} ${name}`,
@@ -1016,7 +1018,7 @@ const muscleSeeds = [
         bone: "scapula",
         landmark: "Acromion and lateral scapular spine",
         description: "Broad scapular origin forming the shoulder cap.",
-        position: sidedPosition(side, 0.62, 2.55, -0.05),
+        position: sidedPosition(side, 0.48, 2.71, -0.14),
       }),
       sidedAttachment({
         side,
@@ -1024,7 +1026,7 @@ const muscleSeeds = [
         bone: "humerus",
         landmark: "Deltoid tuberosity",
         description: "Insertion midway along the lateral humeral shaft.",
-        position: sidedPosition(side, 0.79, 2.05, 0.02),
+        position: sidedPosition(side, 0.63, 2.28, -0.10),
       }),
     ],
   }),
@@ -1050,7 +1052,7 @@ const muscleSeeds = [
         bone: "scapula",
         landmark: "Supraglenoid tubercle and coracoid process",
         description: "Schematic combined origin of the long and short heads.",
-        position: sidedPosition(side, 0.56, 2.56, 0.02),
+        position: sidedPosition(side, 0.50, 2.68, -0.05),
       }),
       sidedAttachment({
         side,
@@ -1058,7 +1060,7 @@ const muscleSeeds = [
         bone: "radius",
         landmark: "Radial tuberosity",
         description: "Insertion on the proximal radius, enabling flexion and supination.",
-        position: sidedPosition(side, 0.78, 1.44, 0.03),
+        position: sidedPosition(side, 0.71, 1.66, -0.05),
       }),
     ],
   }),
@@ -1084,7 +1086,7 @@ const muscleSeeds = [
         bone: "femur",
         landmark: "Anterior and lateral femoral shaft",
         description: "Schematic femoral origin of the vastus components.",
-        position: sidedPosition(side, 0.31, 0.34, 0.08),
+        position: sidedPosition(side, 0.32, 0.96, 0.02),
       }),
       sidedAttachment({
         side,
@@ -1092,7 +1094,7 @@ const muscleSeeds = [
         bone: "patella",
         landmark: "Base of the patella",
         description: "Convergent quadriceps insertion continuing through the patellar tendon.",
-        position: sidedPosition(side, 0.3, -0.31, 0.15),
+        position: sidedPosition(side, 0.26, -0.24, 0.04),
       }),
     ],
   }),
@@ -1119,7 +1121,7 @@ const muscleSeeds = [
         structureName: "Pelvis",
         landmark: "Ischial tuberosity",
         description: "Shared proximal hamstring origin from the posterior pelvis.",
-        position: sidedPosition(side, 0.24, 0.45, -0.17),
+        position: sidedPosition(side, 0.20, 0.89, -0.17),
       },
       sidedAttachment({
         side,
@@ -1127,7 +1129,7 @@ const muscleSeeds = [
         bone: "tibia",
         landmark: "Posteromedial proximal tibia",
         description: "Schematic distal insertion representing the medial hamstring tendons.",
-        position: sidedPosition(side, 0.24, -0.61, -0.08),
+        position: sidedPosition(side, 0.16, -0.56, -0.10),
       }),
     ],
   }),
@@ -1153,7 +1155,7 @@ const muscleSeeds = [
         bone: "femur",
         landmark: "Posterior femoral condyles",
         description: "Proximal origin above the knee joint.",
-        position: sidedPosition(side, 0.3, -0.4, -0.14),
+        position: sidedPosition(side, 0.24, -0.16, -0.17),
       }),
       sidedAttachment({
         side,
@@ -1161,7 +1163,7 @@ const muscleSeeds = [
         bone: "calcaneus",
         landmark: "Calcaneal tuberosity",
         description: "Insertion through the Achilles tendon onto the heel bone.",
-        position: sidedPosition(side, 0.33, -1.56, -0.12),
+        position: sidedPosition(side, 0.22, -1.61, -0.25),
       }),
     ],
   }),

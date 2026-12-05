@@ -1,0 +1,1325 @@
+{
+  "asset": "bodyparts3d-muscles.glb",
+  "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
+  "license": "CC BY 4.0",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "generatedAt": "2026-12-05T08:33:20.920065+00:00",
+  "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
+  "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
+  "skeletonTransform": {
+    "scale": 3.152190019170354,
+    "centerX": 1.0500000000024379e-05,
+    "centerZ": 0.1090215,
+    "sourceMinY": -0.0704799,
+    "targetBoundsY": [
+      -1.72,
+      3.66
+    ]
+  },
+  "structures": [
+    {
+      "structureId": "deltoid-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1468M",
+          "conceptId": "FMA34681",
+          "conceptName": "clavicular part of left deltoid",
+          "nodeName": "deltoid-left:FJ1468M",
+          "vertexCount": 1053,
+          "triangleCount": 2206,
+          "bounds": [
+            [
+              0.2791090891524293,
+              2.2969299919103543,
+              -0.10684757854680403
+            ],
+            [
+              0.6418126815182469,
+              2.7746128674154313,
+              0.038801883040977515
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1467M",
+          "conceptId": "FMA34683",
+          "conceptName": "acromial part of left deltoid",
+          "nodeName": "deltoid-left:FJ1467M",
+          "vertexCount": 656,
+          "triangleCount": 1300,
+          "bounds": [
+            [
+              0.4620338281549042,
+              2.300838707534126,
+              -0.21493018514311904
+            ],
+            [
+              0.7162327356808398,
+              2.75516385499715,
+              -0.017918624163973818
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1513M",
+          "conceptId": "FMA34685",
+          "conceptName": "spinal part of left deltoid",
+          "nodeName": "deltoid-left:FJ1513M",
+          "vertexCount": 982,
+          "triangleCount": 1900,
+          "bounds": [
+            [
+              0.26107572527175765,
+              2.2461797326017123,
+              -0.3350663881099392
+            ],
+            [
+              0.6908355406963843,
+              2.7255963126173315,
+              -0.09383596858567264
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "biceps-muscle-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1478M",
+          "conceptId": "FMA37687",
+          "conceptName": "long head of left biceps brachii",
+          "nodeName": "biceps-muscle-left:FJ1478M",
+          "vertexCount": 582,
+          "triangleCount": 1156,
+          "bounds": [
+            [
+              0.5508373253749714,
+              1.6356698740688367,
+              -0.1071429387516003
+            ],
+            [
+              0.7245292998112962,
+              2.45,
+              0.0008558195902048195
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1512M",
+          "conceptId": "FMA37685",
+          "conceptName": "short head of left biceps brachii",
+          "nodeName": "biceps-muscle-left:FJ1512M",
+          "vertexCount": 932,
+          "triangleCount": 1856,
+          "bounds": [
+            [
+              0.42625962362733977,
+              1.859941889552769,
+              -0.10422211947983705
+            ],
+            [
+              0.6694605401763901,
+              2.687517857185754,
+              0.00025375129654324854
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "biceps-tendon-left",
+      "sourceRole": "tendon",
+      "elements": [
+        {
+          "elementId": "FJ1478M",
+          "conceptId": "FMA37687",
+          "conceptName": "long head of left biceps brachii",
+          "nodeName": "biceps-tendon-left:FJ1478M",
+          "vertexCount": 221,
+          "triangleCount": 438,
+          "bounds": [
+            [
+              0.42635734151793403,
+              2.43,
+              -0.12990994638406012
+            ],
+            [
+              0.5941185337194347,
+              2.7242723928092802,
+              -0.04102764441351362
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "rotator-cuff-left",
+      "sourceRole": "tendon",
+      "elements": [
+        {
+          "elementId": "FJ1506M",
+          "conceptId": "FMA32545",
+          "conceptName": "left supraspinatus",
+          "nodeName": "rotator-cuff-left:FJ1506M",
+          "vertexCount": 291,
+          "triangleCount": 570,
+          "bounds": [
+            [
+              0.42999999999999994,
+              2.6547350809863817,
+              -0.20610387005659864
+            ],
+            [
+              0.5939750457873177,
+              2.733571353365832,
+              -0.05396612356620025
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1500M",
+          "conceptId": "FMA32548",
+          "conceptName": "left infraspinatus muscle",
+          "nodeName": "rotator-cuff-left:FJ1500M",
+          "vertexCount": 230,
+          "triangleCount": 456,
+          "bounds": [
+            [
+              0.43,
+              2.523051257738748,
+              -0.29025240085568177
+            ],
+            [
+              0.5958884251289541,
+              2.6976679090474827,
+              -0.10066361216719563
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1508M",
+          "conceptId": "FMA32554",
+          "conceptName": "left teres minor",
+          "nodeName": "rotator-cuff-left:FJ1508M",
+          "vertexCount": 169,
+          "triangleCount": 334,
+          "bounds": [
+            [
+              0.43,
+              2.4640272038513427,
+              -0.2903472423548607
+            ],
+            [
+              0.6006324711078054,
+              2.6533481173779476,
+              -0.09050221242139811
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1504M",
+          "conceptId": "FMA13415",
+          "conceptName": "left subscapularis",
+          "nodeName": "rotator-cuff-left:FJ1504M",
+          "vertexCount": 254,
+          "triangleCount": 504,
+          "bounds": [
+            [
+              0.43,
+              2.564032356910767,
+              -0.1304752500646604
+            ],
+            [
+              0.5235992514193203,
+              2.67818737472901,
+              -0.028579330808807986
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "quadriceps-muscle-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1433M",
+          "conceptId": "FMA38929",
+          "conceptName": "left rectus femoris",
+          "nodeName": "quadriceps-muscle-left:FJ1433M",
+          "vertexCount": 2842,
+          "triangleCount": 5688,
+          "bounds": [
+            [
+              0.20508256926324936,
+              -0.16799291358924867,
+              -0.07918837200459186
+            ],
+            [
+              0.48681949827564064,
+              1.2480513717914967,
+              0.1369453192878465
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1442M",
+          "conceptId": "FMA38931",
+          "conceptName": "left vastus lateralis",
+          "nodeName": "quadriceps-muscle-left:FJ1442M",
+          "vertexCount": 3350,
+          "triangleCount": 6688,
+          "bounds": [
+            [
+              0.2623290149123363,
+              -0.16791672188867585,
+              -0.16239547106462401
+            ],
+            [
+              0.5031604513350199,
+              0.9866181881715652,
+              0.08835431014233538
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1443M",
+          "conceptId": "FMA38933",
+          "conceptName": "left vastus medialis",
+          "nodeName": "quadriceps-muscle-left:FJ1443M",
+          "vertexCount": 2280,
+          "triangleCount": 4552,
+          "bounds": [
+            [
+              0.1101022147415974,
+              -0.16503329285411422,
+              -0.06269548338628872
+            ],
+            [
+              0.33284132021920715,
+              0.8290465134932774,
+              0.11940338183116345
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1441M",
+          "conceptId": "FMA38935",
+          "conceptName": "left vastus intermedius",
+          "nodeName": "quadriceps-muscle-left:FJ1441M",
+          "vertexCount": 2132,
+          "triangleCount": 4260,
+          "bounds": [
+            [
+              0.24266388611982412,
+              -0.164595173475392,
+              -0.10326795156103417
+            ],
+            [
+              0.4195107847962961,
+              0.9285453914483897,
+              0.08232732282568177
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "hamstrings-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1395M",
+          "conceptId": "FMA45889",
+          "conceptName": "long head of left biceps femoris",
+          "nodeName": "hamstrings-left:FJ1395M",
+          "vertexCount": 2253,
+          "triangleCount": 4502,
+          "bounds": [
+            [
+              0.15345554495125494,
+              -0.2,
+              -0.2859414610189811
+            ],
+            [
+              0.3991665504125706,
+              0.9128128110627103,
+              -0.12485257271730316
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1444M",
+          "conceptId": "FMA45892",
+          "conceptName": "short head of left biceps femoris",
+          "nodeName": "hamstrings-left:FJ1444M",
+          "vertexCount": 697,
+          "triangleCount": 1390,
+          "bounds": [
+            [
+              0.2542578534792941,
+              -0.2,
+              -0.1753043445277753
+            ],
+            [
+              0.36358298284495844,
+              0.5404351475280589,
+              -0.06790699914498306
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1436M",
+          "conceptId": "FMA22359",
+          "conceptName": "left semitendinosus",
+          "nodeName": "hamstrings-left:FJ1436M",
+          "vertexCount": 935,
+          "triangleCount": 1866,
+          "bounds": [
+            [
+              0.08802090676743289,
+              -0.2,
+              -0.26554426984293356
+            ],
+            [
+              0.19830238279199539,
+              0.9095030115425813,
+              -0.17676845750612505
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1435M",
+          "conceptId": "FMA22449",
+          "conceptName": "left semimembranosus",
+          "nodeName": "hamstrings-left:FJ1435M",
+          "vertexCount": 1993,
+          "triangleCount": 3982,
+          "bounds": [
+            [
+              0.041496690288366125,
+              -0.20000000000000004,
+              -0.22598649163535908
+            ],
+            [
+              0.22376955639487647,
+              0.8802979710149683,
+              -0.07208932486241829
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "hamstring-tendons-left",
+      "sourceRole": "tendon",
+      "elements": [
+        {
+          "elementId": "FJ1395M",
+          "conceptId": "FMA45889",
+          "conceptName": "long head of left biceps femoris",
+          "nodeName": "hamstring-tendons-left:FJ1395M",
+          "vertexCount": 509,
+          "triangleCount": 1014,
+          "bounds": [
+            [
+              0.28149833805465146,
+              -0.4642150944318204,
+              -0.20195401405874522
+            ],
+            [
+              0.3913428147849897,
+              -0.18,
+              -0.11610682150911505
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1444M",
+          "conceptId": "FMA45892",
+          "conceptName": "short head of left biceps femoris",
+          "nodeName": "hamstring-tendons-left:FJ1444M",
+          "vertexCount": 319,
+          "triangleCount": 634,
+          "bounds": [
+            [
+              0.30861680385780255,
+              -0.46331672027635706,
+              -0.1832673820575586
+            ],
+            [
+              0.37006237996557073,
+              -0.18,
+              -0.10005360994303303
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1436M",
+          "conceptId": "FMA22359",
+          "conceptName": "left semitendinosus",
+          "nodeName": "hamstring-tendons-left:FJ1436M",
+          "vertexCount": 529,
+          "triangleCount": 1054,
+          "bounds": [
+            [
+              0.08487334670416553,
+              -0.605370163490269,
+              -0.20787842030152565
+            ],
+            [
+              0.215241621517013,
+              -0.18,
+              -0.0328931028500426
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1435M",
+          "conceptId": "FMA22449",
+          "conceptName": "left semimembranosus",
+          "nodeName": "hamstring-tendons-left:FJ1435M",
+          "vertexCount": 510,
+          "triangleCount": 1016,
+          "bounds": [
+            [
+              0.07292361897514432,
+              -0.5019751786714622,
+              -0.20100570095243592
+            ],
+            [
+              0.21151163506732876,
+              -0.18,
+              -0.01742057814094493
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "gastrocnemius-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1397M",
+          "conceptId": "FMA45958",
+          "conceptName": "medial head of left gastrocnemius",
+          "nodeName": "gastrocnemius-left:FJ1397M",
+          "vertexCount": 1929,
+          "triangleCount": 3842,
+          "bounds": [
+            [
+              0.06855761116493979,
+              -1.1106410060431233,
+              -0.3005931554470868
+            ],
+            [
+              0.2339722498299252,
+              -0.13576635100432718,
+              -0.05146927385201545
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1394M",
+          "conceptId": "FMA45961",
+          "conceptName": "lateral head of left gastrocnemius",
+          "nodeName": "gastrocnemius-left:FJ1394M",
+          "vertexCount": 1528,
+          "triangleCount": 3052,
+          "bounds": [
+            [
+              0.1927769089073917,
+              -1.0792199759320331,
+              -0.325345065612718
+            ],
+            [
+              0.36874791672757673,
+              -0.163634862963812,
+              -0.08943046781488016
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "deltoid-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1468",
+          "conceptId": "FMA34680",
+          "conceptName": "clavicular part of right deltoid",
+          "nodeName": "deltoid-right:FJ1468",
+          "vertexCount": 1053,
+          "triangleCount": 2206,
+          "bounds": [
+            [
+              -0.6418788775086496,
+              2.2969299919103543,
+              -0.10684757854680403
+            ],
+            [
+              -0.2791752851428321,
+              2.7746128674154313,
+              0.038801883040977515
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1467",
+          "conceptId": "FMA34682",
+          "conceptName": "acromial part of right deltoid",
+          "nodeName": "deltoid-right:FJ1467",
+          "vertexCount": 656,
+          "triangleCount": 1300,
+          "bounds": [
+            [
+              -0.7162989316712426,
+              2.300838707534126,
+              -0.21493018514311904
+            ],
+            [
+              -0.46210002414530693,
+              2.75516385499715,
+              -0.017915471973954687
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1513",
+          "conceptId": "FMA34684",
+          "conceptName": "spinal part of right deltoid",
+          "nodeName": "deltoid-right:FJ1513",
+          "vertexCount": 982,
+          "triangleCount": 1900,
+          "bounds": [
+            [
+              -0.690901736686787,
+              2.2461797326017123,
+              -0.3350663881099392
+            ],
+            [
+              -0.2611419212621604,
+              2.7255963126173315,
+              -0.09383596858567264
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "biceps-muscle-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1478",
+          "conceptId": "FMA37686",
+          "conceptName": "long head of right biceps brachii",
+          "nodeName": "biceps-muscle-right:FJ1478",
+          "vertexCount": 582,
+          "triangleCount": 1156,
+          "bounds": [
+            [
+              -0.7245954958016989,
+              1.6356698740688367,
+              -0.1071429387516003
+            ],
+            [
+              -0.5509035213653741,
+              2.45,
+              0.0008526674001856023
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1512",
+          "conceptId": "FMA37684",
+          "conceptName": "short head of right biceps brachii",
+          "nodeName": "biceps-muscle-right:FJ1512",
+          "vertexCount": 932,
+          "triangleCount": 1856,
+          "bounds": [
+            [
+              -0.6695267361667928,
+              1.859941889552769,
+              -0.10422211947983705
+            ],
+            [
+              -0.42632581961774246,
+              2.687517857185754,
+              0.00025059910652407505
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "biceps-tendon-right",
+      "sourceRole": "tendon",
+      "elements": [
+        {
+          "elementId": "FJ1478",
+          "conceptId": "FMA37686",
+          "conceptName": "long head of right biceps brachii",
+          "nodeName": "biceps-tendon-right:FJ1478",
+          "vertexCount": 221,
+          "triangleCount": 438,
+          "bounds": [
+            [
+              -0.5941849512015946,
+              2.43,
+              -0.12990994638406012
+            ],
+            [
+              -0.4264235375083368,
+              2.7242723928092802,
+              -0.04102764441351362
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "rotator-cuff-right",
+      "sourceRole": "tendon",
+      "elements": [
+        {
+          "elementId": "FJ1506",
+          "conceptId": "FMA32544",
+          "conceptName": "right supraspinatus",
+          "nodeName": "rotator-cuff-right:FJ1506",
+          "vertexCount": 291,
+          "triangleCount": 570,
+          "bounds": [
+            [
+              -0.5940412417777204,
+              2.6547350809863817,
+              -0.20616584954785644
+            ],
+            [
+              -0.42999999999999994,
+              2.7335398314656407,
+              -0.05396612356620025
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1500",
+          "conceptId": "FMA32547",
+          "conceptName": "right infraspinatus muscle",
+          "nodeName": "rotator-cuff-right:FJ1500",
+          "vertexCount": 230,
+          "triangleCount": 456,
+          "bounds": [
+            [
+              -0.5959546211193568,
+              2.5229703752476644,
+              -0.29029924550462916
+            ],
+            [
+              -0.43,
+              2.6976363871472904,
+              -0.10066361216719563
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1508",
+          "conceptId": "FMA32553",
+          "conceptName": "right teres minor",
+          "nodeName": "rotator-cuff-right:FJ1508",
+          "vertexCount": 169,
+          "triangleCount": 334,
+          "bounds": [
+            [
+              -0.600695514908189,
+              2.4639779264379054,
+              -0.29037010637685506
+            ],
+            [
+              -0.43,
+              2.6533481173779476,
+              -0.09050221242139811
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1504",
+          "conceptId": "FMA13414",
+          "conceptName": "right subscapularis",
+          "nodeName": "rotator-cuff-right:FJ1504",
+          "vertexCount": 254,
+          "triangleCount": 504,
+          "bounds": [
+            [
+              -0.523665447409723,
+              2.563982953372899,
+              -0.13057303858961322
+            ],
+            [
+              -0.43,
+              2.67818737472901,
+              -0.02858027646581372
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "quadriceps-muscle-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1433",
+          "conceptId": "FMA38928",
+          "conceptName": "right rectus femoris",
+          "nodeName": "quadriceps-muscle-right:FJ1433",
+          "vertexCount": 2842,
+          "triangleCount": 5688,
+          "bounds": [
+            [
+              -0.48688569426604333,
+              -0.16799291358924867,
+              -0.07918837200459186
+            ],
+            [
+              -0.20514151343318018,
+              1.2480513717914967,
+              0.1369453192878465
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1442",
+          "conceptId": "FMA38930",
+          "conceptName": "right vastus lateralis",
+          "nodeName": "quadriceps-muscle-right:FJ1442",
+          "vertexCount": 3350,
+          "triangleCount": 6688,
+          "bounds": [
+            [
+              -0.5032234951354033,
+              -0.16791672188867585,
+              -0.16239547106462401
+            ],
+            [
+              -0.2623703722491302,
+              0.9866181881715652,
+              0.08835431014233538
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1443",
+          "conceptId": "FMA38932",
+          "conceptName": "right vastus medialis",
+          "nodeName": "quadriceps-muscle-right:FJ1443",
+          "vertexCount": 2280,
+          "triangleCount": 4552,
+          "bounds": [
+            [
+              -0.3329075162096099,
+              -0.16503329285411422,
+              -0.06269548338628872
+            ],
+            [
+              -0.11016809551299821,
+              0.8290465134932774,
+              0.11940338183116345
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1441",
+          "conceptId": "FMA38934",
+          "conceptName": "right vastus intermedius",
+          "nodeName": "quadriceps-muscle-right:FJ1441",
+          "vertexCount": 2132,
+          "triangleCount": 4260,
+          "bounds": [
+            [
+              -0.4195738285966796,
+              -0.164595173475392,
+              -0.10326795156103417
+            ],
+            [
+              -0.24272792032791946,
+              0.9285453914483897,
+              0.08232732282568177
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "distal tendon-attachment taper",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "hamstrings-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1395",
+          "conceptId": "FMA45888",
+          "conceptName": "long head of right biceps femoris",
+          "nodeName": "hamstrings-right:FJ1395",
+          "vertexCount": 2253,
+          "triangleCount": 4502,
+          "bounds": [
+            [
+              -0.39923274640297335,
+              -0.2,
+              -0.2859411457999792
+            ],
+            [
+              -0.1535220561606596,
+              0.9128128110627103,
+              -0.12485257271730316
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1444",
+          "conceptId": "FMA45891",
+          "conceptName": "short head of right biceps femoris",
+          "nodeName": "hamstrings-right:FJ1444",
+          "vertexCount": 697,
+          "triangleCount": 1390,
+          "bounds": [
+            [
+              -0.3636487985542886,
+              -0.2,
+              -0.17530464708492083
+            ],
+            [
+              -0.25432404946969683,
+              0.5404351475280589,
+              -0.06790699914498306
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1436",
+          "conceptId": "FMA22358",
+          "conceptName": "right semitendinosus",
+          "nodeName": "hamstrings-right:FJ1436",
+          "vertexCount": 935,
+          "triangleCount": 1866,
+          "bounds": [
+            [
+              -0.1983685787823981,
+              -0.2,
+              -0.26554426984293356
+            ],
+            [
+              -0.08808725467787218,
+              0.9095030115425813,
+              -0.17676845750612505
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1435",
+          "conceptId": "FMA22448",
+          "conceptName": "right semimembranosus",
+          "nodeName": "hamstrings-right:FJ1435",
+          "vertexCount": 1993,
+          "triangleCount": 3982,
+          "bounds": [
+            [
+              -0.22383606760428115,
+              -0.20000000000000004,
+              -0.22598617641635718
+            ],
+            [
+              -0.04156288627876886,
+              0.8802979710149683,
+              -0.07208932486241829
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "hamstring-tendons-right",
+      "sourceRole": "tendon",
+      "elements": [
+        {
+          "elementId": "FJ1395",
+          "conceptId": "FMA45888",
+          "conceptName": "long head of right biceps femoris",
+          "nodeName": "hamstring-tendons-right:FJ1395",
+          "vertexCount": 509,
+          "triangleCount": 1014,
+          "bounds": [
+            [
+              -0.39140585858537336,
+              -0.4642150944318204,
+              -0.20195399587870463
+            ],
+            [
+              -0.2815645340450542,
+              -0.18,
+              -0.11610682150911505
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1444",
+          "conceptId": "FMA45891",
+          "conceptName": "short head of right biceps femoris",
+          "nodeName": "hamstring-tendons-right:FJ1444",
+          "vertexCount": 319,
+          "triangleCount": 634,
+          "bounds": [
+            [
+              -0.3701285759559735,
+              -0.46331672027635706,
+              -0.1832673820575586
+            ],
+            [
+              -0.3086829998482053,
+              -0.18,
+              -0.10005355479496522
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1436",
+          "conceptId": "FMA22358",
+          "conceptName": "right semitendinosus",
+          "nodeName": "hamstring-tendons-right:FJ1436",
+          "vertexCount": 529,
+          "triangleCount": 1054,
+          "bounds": [
+            [
+              -0.21530781750741576,
+              -0.605370163490269,
+              -0.207878302509096
+            ],
+            [
+              -0.08493985791357019,
+              -0.18,
+              -0.0328931028500426
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1435",
+          "conceptId": "FMA22448",
+          "conceptName": "right semimembranosus",
+          "nodeName": "hamstring-tendons-right:FJ1435",
+          "vertexCount": 510,
+          "triangleCount": 1016,
+          "bounds": [
+            [
+              -0.21157783105773148,
+              -0.5019751786714622,
+              -0.20100570095243592
+            ],
+            [
+              -0.07298981496554706,
+              -0.18,
+              -0.01742057814094493
+            ]
+          ],
+          "sourceRole": "tendon",
+          "processing": [
+            "triangle-plane clip with closed centroid cap",
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "gastrocnemius-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1397",
+          "conceptId": "FMA45957",
+          "conceptName": "medial head of right gastrocnemius",
+          "nodeName": "gastrocnemius-right:FJ1397",
+          "vertexCount": 1929,
+          "triangleCount": 3842,
+          "bounds": [
+            [
+              -0.234038130601326,
+              -1.1106410060431233,
+              -0.3005931554470868
+            ],
+            [
+              -0.06862380715534251,
+              -0.13576635100432718,
+              -0.05146927385201545
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1394",
+          "conceptId": "FMA45960",
+          "conceptName": "lateral head of right gastrocnemius",
+          "nodeName": "gastrocnemius-right:FJ1394",
+          "vertexCount": 1528,
+          "triangleCount": 3052,
+          "bounds": [
+            [
+              -0.3688141127179794,
+              -1.0792199759320331,
+              -0.325345065612718
+            ],
+            [
+              -0.1928431048977944,
+              -0.163634862963812,
+              -0.08943046781488016
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    }
+  ],
+  "structureCount": 16,
+  "meshCount": 48,
+  "triangleCount": 108520,
+  "limitations": "Myotendinous clipping, distal quadriceps tapering, and cross-dataset tendon continuity are educational visual adaptations rather than clinically validated anatomy."
+}

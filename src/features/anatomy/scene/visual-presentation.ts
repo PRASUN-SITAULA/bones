@@ -32,7 +32,7 @@ export function getStructureOpacity(
   const typeOpacity = structure.type === "joint"
     ? 0.32
     : structure.type === "muscle"
-      ? 0.78
+      ? 1
       : structure.type === "bone"
         ? 1
         : 0.94;
