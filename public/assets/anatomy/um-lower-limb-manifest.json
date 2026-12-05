@@ -3,7 +3,7 @@
   "sourceVersion": "Universiti Malaya lower-extremity MRI segmentation dataset, DOI 10.22452/RD/5T6TZ7",
   "license": "CC0 1.0 Universal",
   "attribution": "Universiti Malaya lower-extremity MRI segmentation dataset, dedicated to the public domain under CC0 1.0",
-  "generatedAt": "2026-11-29T16:25:32.067326+00:00",
+  "generatedAt": "2026-12-05T08:56:51.491754+00:00",
   "coordinateTransform": "right lower-limb millimeter/Z-up source geometry converted by axis permutation (source x/y/z to target x/z/-y), uniformly scaled from femur-tibia hip-to-ankle length, translated at the knee, mirrored for the left side, with a calcaneus-derived local correction for the Achilles tendon",
   "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
   "registration": {
@@ -57,14 +57,14 @@
           "triangleCount": 34040,
           "bounds": [
             [
-              -0.30053952141360213,
-              -1.649473300191837,
-              -0.2793005574111004
+              -0.300537109375,
+              -1.6494140625,
+              -0.279296875
             ],
             [
-              -0.11784931016298314,
-              -0.7998053329326701,
-              -0.12069226793779947
+              -0.1177978515625,
+              -0.7998046875,
+              -0.1207275390625
             ]
           ],
           "sourceRole": "tendon",
@@ -85,14 +85,14 @@
           "triangleCount": 34040,
           "bounds": [
             [
-              0.11784931016298314,
-              -1.649473300191837,
-              -0.2793005574111004
+              0.1177978515625,
+              -1.6494140625,
+              -0.279296875
             ],
             [
-              0.30053952141360213,
-              -0.7998053329326701,
-              -0.12069226793779947
+              0.300537109375,
+              -0.7998046875,
+              -0.1207275390625
             ]
           ],
           "sourceRole": "tendon",
@@ -113,18 +113,19 @@
           "triangleCount": 10472,
           "bounds": [
             [
-              -0.31311773836155277,
-              -0.178093641627484,
-              0.02991491158722281
+              -0.3062586685850386,
+              -0.252,
+              -0.006554196212011004
             ],
             [
-              -0.20377716628578643,
-              0.1178059770043969,
-              0.09506212644871884
+              -0.21097972446287605,
+              -0.01999999999999999,
+              0.04187746815089699
             ]
           ],
           "sourceRole": "tendon",
-          "mirroredFromRight": false
+          "mirroredFromRight": false,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -141,18 +142,19 @@
           "triangleCount": 10472,
           "bounds": [
             [
-              0.20377716628578643,
-              -0.178093641627484,
-              0.02991491158722281
+              0.21097972446287605,
+              -0.252,
+              -0.006554196212011004
             ],
             [
-              0.31311773836155277,
-              0.1178059770043969,
-              0.09506212644871884
+              0.3062586685850386,
+              -0.01999999999999999,
+              0.04187746815089699
             ]
           ],
           "sourceRole": "tendon",
-          "mirroredFromRight": true
+          "mirroredFromRight": true,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -169,18 +171,19 @@
           "triangleCount": 10004,
           "bounds": [
             [
-              -0.3308887280756507,
-              -0.45191232510079893,
-              -0.0497503207523966
+              -0.3060000080046107,
+              -0.465,
+              -0.012988945668386489
             ],
             [
-              -0.24560601673477572,
-              -0.23977398839769626,
-              0.09740175056650426
+              -0.19629530860166394,
+              -0.342,
+              0.03122218155485814
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": false
+          "mirroredFromRight": false,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -197,18 +200,19 @@
           "triangleCount": 10004,
           "bounds": [
             [
-              0.24560601673477572,
-              -0.45191232510079893,
-              -0.0497503207523966
+              0.19629530860166394,
+              -0.465,
+              -0.012988945668386489
             ],
             [
-              0.3308887280756507,
-              -0.23977398839769626,
-              0.09740175056650426
+              0.3060000080046107,
+              -0.342,
+              0.03122218155485814
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": true
+          "mirroredFromRight": true,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -225,18 +229,19 @@
           "triangleCount": 2672,
           "bounds": [
             [
-              -0.25641144885821027,
-              -0.33694678911400316,
-              -0.16013723034719923
+              -0.26478673849127987,
+              -0.342,
+              -0.1346116588839679
             ],
             [
-              -0.21673706892070635,
-              -0.2243259846289071,
-              -0.07501233451068223
+              -0.21743855316676633,
+              -0.288,
+              -0.03940240563874079
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": false
+          "mirroredFromRight": false,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -253,18 +258,19 @@
           "triangleCount": 2672,
           "bounds": [
             [
-              0.21673706892070635,
-              -0.33694678911400316,
-              -0.16013723034719923
+              0.21743855316676633,
+              -0.342,
+              -0.1346116588839679
             ],
             [
-              0.25641144885821027,
-              -0.2243259846289071,
-              -0.07501233451068223
+              0.26478673849127987,
+              -0.288,
+              -0.03940240563874079
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": true
+          "mirroredFromRight": true,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -281,18 +287,19 @@
           "triangleCount": 2732,
           "bounds": [
             [
-              -0.22612824665703976,
-              -0.36536641831028077,
-              -0.17714398928191394
+              -0.2444235145434392,
+              -0.36,
+              -0.15002992356346762
             ],
             [
-              -0.17683353662675894,
-              -0.2750675080740929,
-              -0.09709073966546072
+              -0.1936182410672455,
+              -0.285,
+              -0.08621457359793477
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": false
+          "mirroredFromRight": false,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -309,18 +316,19 @@
           "triangleCount": 2732,
           "bounds": [
             [
-              0.17683353662675894,
-              -0.36536641831028077,
-              -0.17714398928191394
+              0.1936182410672455,
+              -0.36,
+              -0.15002992356346762
             ],
             [
-              0.22612824665703976,
-              -0.2750675080740929,
-              -0.09709073966546072
+              0.2444235145434392,
+              -0.285,
+              -0.08621457359793477
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": true
+          "mirroredFromRight": true,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -337,18 +345,19 @@
           "triangleCount": 1784,
           "bounds": [
             [
-              -0.13057758376622497,
-              -0.4055450568930709,
-              -0.10018900171597003
+              -0.13635542737023307,
+              -0.435,
+              -0.10242657104512298
             ],
             [
-              -0.07708053060716569,
-              -0.2622708764159834,
-              -0.07482957561404516
+              -0.10934171747378824,
+              -0.265,
+              -0.0792030354563455
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": false
+          "mirroredFromRight": false,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -365,18 +374,19 @@
           "triangleCount": 1784,
           "bounds": [
             [
-              0.07708053060716569,
-              -0.4055450568930709,
-              -0.10018900171597003
+              0.10934171747378824,
+              -0.435,
+              -0.10242657104512298
             ],
             [
-              0.13057758376622497,
-              -0.2622708764159834,
-              -0.07482957561404516
+              0.13635542737023307,
+              -0.265,
+              -0.0792030354563455
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": true
+          "mirroredFromRight": true,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -393,18 +403,19 @@
           "triangleCount": 1916,
           "bounds": [
             [
-              -0.381679257094793,
-              -0.4039457352737177,
-              -0.22132795867107996
+              -0.35850655473530135,
+              -0.402,
+              -0.14567545926443398
             ],
             [
-              -0.32793228912704575,
-              -0.24483273291830912,
-              -0.14855200767796475
+              -0.3363980025883214,
+              -0.262,
+              -0.0965155833393908
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": false
+          "mirroredFromRight": false,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -421,18 +432,19 @@
           "triangleCount": 1916,
           "bounds": [
             [
-              0.32793228912704575,
-              -0.4039457352737177,
-              -0.22132795867107996
+              0.3363980025883214,
+              -0.402,
+              -0.14567545926443398
             ],
             [
-              0.381679257094793,
-              -0.24483273291830912,
-              -0.14855200767796475
+              0.35850655473530135,
+              -0.262,
+              -0.0965155833393908
             ]
           ],
           "sourceRole": "ligament",
-          "mirroredFromRight": true
+          "mirroredFromRight": true,
+          "kneeLandmarkAlignment": "smooth two-endpoint centerline transform to BodyParts3D femur/patella/tibia/fibula attachment targets; right side aligned and mirrored to the left"
         }
       ],
       "elementCount": 1
@@ -441,5 +453,166 @@
   "structureCount": 14,
   "meshCount": 14,
   "triangleCount": 127240,
-  "limitations": "Right-sided scan-derived anatomy mirrored for the left and registered across datasets. The result is an educational approximation, not a specimen-specific or clinically validated registration."
+  "limitations": "Right-sided scan-derived anatomy mirrored for the left and registered across datasets. The result is an educational approximation, not a specimen-specific or clinically validated registration.",
+  "kneeLandmarkAlignment": {
+    "description": "ACL, PCL, MCL, LCL, patellar ligament, and quadriceps tendon centerlines were smoothly aligned to BodyParts3D knee attachment landmarks. Achilles meshes were left geometrically unchanged. Right-sided aligned meshes were mirrored to the left with reversed winding for symmetry.",
+    "targets": {
+      "quadriceps-tendon": {
+        "sourceProximalCentroidRight": [
+          -0.2571258544921875,
+          0.10622431157709478,
+          0.07659962413075207
+        ],
+        "sourceDistalCentroidRight": [
+          -0.2671770161439798,
+          -0.16672089600478202,
+          0.06778435576994365
+        ],
+        "targetProximalLeft": [
+          0.262,
+          -0.02,
+          0.036
+        ],
+        "targetDistalLeft": [
+          0.264,
+          -0.252,
+          0.016
+        ],
+        "crossSectionScale": {
+          "x": 0.92,
+          "z": 0.65
+        }
+      },
+      "patellar-ligament": {
+        "sourceProximalCentroidRight": [
+          -0.3176787240164621,
+          -0.24944468906947545,
+          0.06560788835797991
+        ],
+        "sourceDistalCentroidRight": [
+          -0.29805147765112705,
+          -0.44384345382940577,
+          -0.02895868019979508
+        ],
+        "targetProximalLeft": [
+          0.258,
+          -0.342,
+          0.01
+        ],
+        "targetDistalLeft": [
+          0.278,
+          -0.465,
+          0.008
+        ],
+        "crossSectionScale": {
+          "x": 0.9,
+          "z": 0.52
+        }
+      },
+      "mcl": {
+        "sourceProximalCentroidRight": [
+          -0.0828463397448576,
+          -0.2673463459256329,
+          -0.08714120599287975
+        ],
+        "sourceDistalCentroidRight": [
+          -0.1257148354740466,
+          -0.3986443988347458,
+          -0.08357988777807203
+        ],
+        "targetProximalLeft": [
+          0.118,
+          -0.265,
+          -0.09
+        ],
+        "targetDistalLeft": [
+          0.132,
+          -0.435,
+          -0.088
+        ],
+        "crossSectionScale": {
+          "x": 0.9,
+          "z": 0.9
+        }
+      },
+      "lcl": {
+        "sourceProximalCentroidRight": [
+          -0.33582763671875,
+          -0.25107588334517045,
+          -0.15720325816761363
+        ],
+        "sourceDistalCentroidRight": [
+          -0.3784517560686384,
+          -0.39759717668805805,
+          -0.21401214599609375
+        ],
+        "targetProximalLeft": [
+          0.348,
+          -0.262,
+          -0.105
+        ],
+        "targetDistalLeft": [
+          0.344,
+          -0.402,
+          -0.138
+        ],
+        "crossSectionScale": {
+          "x": 0.9,
+          "z": 0.9
+        }
+      },
+      "acl": {
+        "sourceProximalCentroidRight": [
+          -0.22078895568847656,
+          -0.22859764099121094,
+          -0.12709999084472656
+        ],
+        "sourceDistalCentroidRight": [
+          -0.23973301478794642,
+          -0.3321867443266369,
+          -0.08983260866195436
+        ],
+        "targetProximalLeft": [
+          0.256,
+          -0.288,
+          -0.118
+        ],
+        "targetDistalLeft": [
+          0.232,
+          -0.342,
+          -0.052
+        ],
+        "crossSectionScale": {
+          "x": 0.95,
+          "z": 0.95
+        }
+      },
+      "pcl": {
+        "sourceProximalCentroidRight": [
+          -0.1933697291782924,
+          -0.2790124075753348,
+          -0.11786869594029017
+        ],
+        "sourceDistalCentroidRight": [
+          -0.21292995876736112,
+          -0.361962890625,
+          -0.17471923828125
+        ],
+        "targetProximalLeft": [
+          0.208,
+          -0.285,
+          -0.112
+        ],
+        "targetDistalLeft": [
+          0.236,
+          -0.36,
+          -0.145
+        ],
+        "crossSectionScale": {
+          "x": 0.95,
+          "z": 0.95
+        }
+      }
+    }
+  }
 }

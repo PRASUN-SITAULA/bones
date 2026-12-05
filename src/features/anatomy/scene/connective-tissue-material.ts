@@ -35,19 +35,23 @@ function createFiberTexture() {
   return texture;
 }
 
-export function createConnectiveTissueMaterial() {
+export const TENDON_NATURAL_BASE_COLOR = "#ece6d8";
+export const LIGAMENT_NATURAL_BASE_COLOR = "#cde3db";
+
+export function createConnectiveTissueMaterial(role: "tendon" | "ligament" = "tendon") {
   fiberTexture ??= createFiberTexture();
+  const ligament = role === "ligament";
   return new THREE.MeshPhysicalMaterial({
-    color: "#e9e5da",
+    color: ligament ? LIGAMENT_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
     map: fiberTexture,
     bumpMap: fiberTexture,
-    bumpScale: 0.006,
+    bumpScale: ligament ? 0.008 : 0.006,
     roughness: 0.68,
     metalness: 0,
     clearcoat: 0.09,
     clearcoatRoughness: 0.58,
     sheen: 0.28,
-    sheenColor: new THREE.Color("#fffaf0"),
+    sheenColor: new THREE.Color(ligament ? "#e6faf2" : "#fffaf0"),
     sheenRoughness: 0.72,
   });
 }

@@ -4,7 +4,7 @@ import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { BODYPARTS3D_MUSCLES_URL } from "@/features/anatomy/data/bodyparts3d-asset";
 import { structureById } from "@/features/anatomy/data/mock-structures";
-import { createConnectiveTissueMaterial } from "@/features/anatomy/scene/connective-tissue-material";
+import { createConnectiveTissueMaterial, TENDON_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/connective-tissue-material";
 import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/muscle-tissue-material";
 import {
   anatomyIdFromObject,
@@ -52,7 +52,7 @@ interface PreparedBodyPartsMuscleModel {
   entries: BodyPartsMuscleMeshEntry[];
 }
 
-const RIGID_MOVING_BASE_IDS = new Set(["gastrocnemius"]);
+const RIGID_MOVING_BASE_IDS = new Set(["gastrocnemius", "soleus", "tibialis-anterior"]);
 const DEFORMABLE_BASE_IDS = new Set(["hamstring-tendons"]);
 
 function rigidMovingSideFor(structureId: string): StructureSide | null {
@@ -99,7 +99,7 @@ function prepareBodyPartsMuscleScene(sourceScene: THREE.Group): PreparedBodyPart
         mesh: object,
         material,
         structure,
-        naturalBaseColor: structure.type === "muscle" ? MUSCLE_NATURAL_BASE_COLOR : "#e9e5da",
+        naturalBaseColor: structure.type === "muscle" ? MUSCLE_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
       };
 
       if (deformableSide) {

@@ -7,7 +7,9 @@ const require = createRequire(import.meta.url);
 const typesPackagePath = require.resolve("@types/three/package.json");
 const meshoptRequire = createRequire(typesPackagePath);
 const encoderPath = meshoptRequire.resolve("meshoptimizer/encoder");
+const simplifierPath = meshoptRequire.resolve("meshoptimizer/simplifier");
 const { MeshoptEncoder } = await import(pathToFileURL(encoderPath).href);
+const { MeshoptSimplifier } = await import(pathToFileURL(simplifierPath).href);
 
 const COMPONENT = {
   BYTE: 5120,
@@ -87,6 +89,193 @@ function accessorBytes(json, binary, accessorIndex) {
   };
 }
 
+const ACCESSOR_COMPONENTS = {
+  SCALAR: 1,
+  VEC2: 2,
+  VEC3: 3,
+  VEC4: 4,
+};
+const COMPONENT_ARRAYS = {
+  5120: Int8Array,
+  5121: Uint8Array,
+  5122: Int16Array,
+  5123: Uint16Array,
+  5125: Uint32Array,
+  5126: Float32Array,
+};
+
+function typedAccessorValues(json, binary, accessorIndex) {
+  const { accessor, bytes } = accessorBytes(json, binary, accessorIndex);
+  const ArrayType = COMPONENT_ARRAYS[accessor.componentType];
+  if (!ArrayType) throw new Error(`Unsupported accessor component type ${accessor.componentType}`);
+  const componentCount = ACCESSOR_COMPONENTS[accessor.type];
+  if (!componentCount) throw new Error(`Unsupported accessor type ${accessor.type}`);
+  const valueCount = accessor.count * componentCount;
+  const byteLength = valueCount * ArrayType.BYTES_PER_ELEMENT;
+  return {
+    accessor,
+    componentCount,
+    ArrayType,
+    values: new ArrayType(bytes.buffer, bytes.byteOffset, byteLength / ArrayType.BYTES_PER_ELEMENT),
+  };
+}
+
+function compactAttribute(values, componentCount, ArrayType, remap, vertexCount) {
+  const compacted = new ArrayType(vertexCount * componentCount);
+  for (const [sourceIndex, targetIndex] of remap) {
+    for (let component = 0; component < componentCount; component += 1) {
+      compacted[targetIndex * componentCount + component] = values[sourceIndex * componentCount + component];
+    }
+  }
+  return compacted;
+}
+
+function simplifyPrimitiveIndices(json, binary, primitive, maxTriangles) {
+  if (primitive.indices === undefined || primitive.mode !== undefined && primitive.mode !== 4) return null;
+  const indexData = typedAccessorValues(json, binary, primitive.indices);
+  const positionAccessorIndex = primitive.attributes?.POSITION;
+  if (positionAccessorIndex === undefined) return null;
+  const positionData = typedAccessorValues(json, binary, positionAccessorIndex);
+  if (!(positionData.values instanceof Float32Array) || positionData.componentCount !== 3) {
+    throw new Error("--max-triangles requires float VEC3 positions");
+  }
+  const triangleCount = indexData.accessor.count / 3;
+  if (triangleCount <= maxTriangles) return null;
+
+  const sourceIndices = indexData.values instanceof Uint32Array
+    ? indexData.values
+    : new Uint32Array(indexData.values);
+  const targetIndexCount = Math.floor(maxTriangles) * 3;
+  const [simplifiedIndices] = MeshoptSimplifier.simplify(
+    sourceIndices,
+    positionData.values,
+    3,
+    targetIndexCount,
+    0.02,
+  );
+
+  const remap = new Map();
+  const compactedIndices = new Uint32Array(simplifiedIndices.length);
+  for (let index = 0; index < simplifiedIndices.length; index += 1) {
+    const sourceIndex = simplifiedIndices[index];
+    let targetIndex = remap.get(sourceIndex);
+    if (targetIndex === undefined) {
+      targetIndex = remap.size;
+      remap.set(sourceIndex, targetIndex);
+    }
+    compactedIndices[index] = targetIndex;
+  }
+
+  const replacements = new Map();
+  for (const accessorIndex of Object.values(primitive.attributes ?? {})) {
+    const attribute = typedAccessorValues(json, binary, accessorIndex);
+    const compacted = compactAttribute(
+      attribute.values,
+      attribute.componentCount,
+      attribute.ArrayType,
+      remap,
+      remap.size,
+    );
+    const replacement = {
+      bytes: new Uint8Array(compacted.buffer, compacted.byteOffset, compacted.byteLength),
+      count: remap.size,
+      componentType: attribute.accessor.componentType,
+    };
+    if (accessorIndex === positionAccessorIndex) {
+      const minimum = [Infinity, Infinity, Infinity];
+      const maximum = [-Infinity, -Infinity, -Infinity];
+      for (let index = 0; index < compacted.length; index += 3) {
+        for (let axis = 0; axis < 3; axis += 1) {
+          minimum[axis] = Math.min(minimum[axis], compacted[index + axis]);
+          maximum[axis] = Math.max(maximum[axis], compacted[index + axis]);
+        }
+      }
+      replacement.min = minimum;
+      replacement.max = maximum;
+    }
+    replacements.set(accessorIndex, replacement);
+  }
+  replacements.set(primitive.indices, {
+    bytes: new Uint8Array(compactedIndices.buffer, compactedIndices.byteOffset, compactedIndices.byteLength),
+    count: compactedIndices.length,
+    componentType: COMPONENT.UNSIGNED_INT,
+  });
+  return replacements;
+}
+
+function rebuildAccessorsWithReplacements(json, binary, replacements) {
+  const bufferViewUse = new Map();
+  for (const accessor of json.accessors) {
+    if (bufferViewUse.has(accessor.bufferView)) {
+      throw new Error("--max-triangles requires one accessor per buffer view");
+    }
+    bufferViewUse.set(accessor.bufferView, accessor);
+  }
+
+  const rebuilt = new Uint8Array(binary.byteLength);
+  let length = 0;
+  const newBufferViews = [];
+  for (let accessorIndex = 0; accessorIndex < json.accessors.length; accessorIndex += 1) {
+    const { accessor, bufferView, bytes } = accessorBytes(json, binary, accessorIndex);
+    const replacement = replacements.get(accessorIndex);
+    const outputBytes = replacement?.bytes ?? bytes;
+    while (length % 4) length += 1;
+    if (rebuilt.byteLength < length + outputBytes.byteLength) {
+      throw new Error("Internal error: rebuilt binary buffer is too small");
+    }
+    rebuilt.set(outputBytes, length);
+    newBufferViews.push({
+      buffer: 0,
+      byteOffset: length,
+      byteLength: outputBytes.byteLength,
+      ...(bufferView.target ? { target: bufferView.target } : {}),
+    });
+    accessor.bufferView = newBufferViews.length - 1;
+    accessor.byteOffset = 0;
+    if (replacement) {
+      accessor.count = replacement.count;
+      accessor.componentType = replacement.componentType;
+      if (replacement.min) accessor.min = replacement.min;
+      if (replacement.max) accessor.max = replacement.max;
+    }
+    length += outputBytes.byteLength;
+  }
+
+  json.bufferViews = newBufferViews;
+  json.buffers = [{ byteLength: align4(length) }];
+  return new Uint8Array(rebuilt.buffer, rebuilt.byteOffset, align4(length));
+}
+
+function simplifyMeshes(json, binary, maxTriangles) {
+  const replacements = new Map();
+  const accessorUseCount = new Map();
+  for (const mesh of json.meshes) {
+    for (const primitive of mesh.primitives) {
+      for (const accessorIndex of Object.values(primitive.attributes ?? {})) {
+        accessorUseCount.set(accessorIndex, (accessorUseCount.get(accessorIndex) ?? 0) + 1);
+      }
+      if (primitive.indices !== undefined) accessorUseCount.set(primitive.indices, (accessorUseCount.get(primitive.indices) ?? 0) + 1);
+    }
+  }
+
+  let simplifiedMeshCount = 0;
+  for (const mesh of json.meshes) {
+    for (const primitive of mesh.primitives) {
+      const primitiveReplacements = simplifyPrimitiveIndices(json, binary, primitive, maxTriangles);
+      if (!primitiveReplacements) continue;
+      for (const [accessorIndex] of primitiveReplacements) {
+        if ((accessorUseCount.get(accessorIndex) ?? 0) !== 1) {
+          throw new Error("--max-triangles does not support shared mesh accessors");
+        }
+      }
+      for (const [accessorIndex, replacement] of primitiveReplacements) replacements.set(accessorIndex, replacement);
+      simplifiedMeshCount += 1;
+    }
+  }
+  if (simplifiedMeshCount === 0) return { binary, simplifiedMeshCount };
+  return { binary: rebuildAccessorsWithReplacements(json, binary, replacements), simplifiedMeshCount };
+}
+
 function floatVector3(bytes) {
   return new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
 }
@@ -120,8 +309,13 @@ function compressedView(kind, data, count, stride, mode, filter) {
   };
 }
 
-function compressMeshopt(inputPath, outputPath) {
-  const { json, binary } = parseGlb(readFileSync(inputPath));
+function compressMeshopt(inputPath, outputPath, maxTriangles = null) {
+  const parsed = parseGlb(readFileSync(inputPath));
+  const json = parsed.json;
+  const simplified = maxTriangles === null
+    ? { binary: parsed.binary, simplifiedMeshCount: 0 }
+    : simplifyMeshes(json, parsed.binary, maxTriangles);
+  const binary = simplified.binary;
   if (!json.accessors || !json.bufferViews || !json.meshes) throw new Error("GLB has no mesh accessors");
 
   const compressedChunks = [];
@@ -243,14 +437,29 @@ function compressMeshopt(inputPath, outputPath) {
     inputBytes: readFileSync(inputPath).byteLength,
     outputBytes: output.byteLength,
     compressedViews: compressedByBufferView.size,
+    simplifiedMeshes: simplified.simplifiedMeshCount,
   };
 }
 
 await MeshoptEncoder.ready;
-const [inputPath, outputPath] = process.argv.slice(2);
+const positional = [];
+let maxTriangles = null;
+for (let index = 0; index < process.argv.slice(2).length; index += 1) {
+  const argument = process.argv.slice(2)[index];
+  if (argument === "--max-triangles") {
+    const rawValue = process.argv.slice(2)[index + 1];
+    maxTriangles = Number.parseInt(rawValue ?? "", 10);
+    if (!Number.isFinite(maxTriangles) || maxTriangles <= 0) throw new Error("--max-triangles requires a positive integer");
+    index += 1;
+  } else {
+    positional.push(argument);
+  }
+}
+const [inputPath, outputPath] = positional;
 if (!inputPath || !outputPath) {
-  console.error("Usage: node scripts/compress_glb_meshopt.mjs <input.glb> <output.glb>");
+  console.error("Usage: node scripts/compress_glb_meshopt.mjs [--max-triangles N] <input.glb> <output.glb>");
   process.exit(1);
 }
-const result = compressMeshopt(inputPath, outputPath);
+if (maxTriangles !== null) await MeshoptSimplifier.ready;
+const result = compressMeshopt(inputPath, outputPath, maxTriangles);
 console.log(JSON.stringify(result));

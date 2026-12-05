@@ -369,6 +369,8 @@ export const KNEE_MOVING_BASE_IDS = new Set([
   "cfl",
   "ptfl",
   "gastrocnemius",
+  "soleus",
+  "tibialis-anterior",
   "ankle-joint",
   "meniscus",
 ]);

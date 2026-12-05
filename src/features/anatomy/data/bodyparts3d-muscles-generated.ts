@@ -35,6 +35,76 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     -0.3927,
     -0.1126
   ],
+  "pectoralis-major-left": [
+    0.3137,
+    2.3489,
+    0.1297
+  ],
+  "trapezius-left": [
+    0.2511,
+    2.5374,
+    -0.2237
+  ],
+  "serratus-anterior-left": [
+    0.3185,
+    2.3266,
+    -0.1036
+  ],
+  "external-oblique-left": [
+    0.2274,
+    1.6626,
+    0.0595
+  ],
+  "erector-spinae-left": [
+    0.1576,
+    1.9703,
+    -0.2393
+  ],
+  "sternocleidomastoid-left": [
+    0.0981,
+    2.9231,
+    -0.0376
+  ],
+  "triceps-brachii-left": [
+    0.5716,
+    2.1746,
+    -0.2008
+  ],
+  "forearm-flexors-left": [
+    0.7644,
+    1.2178,
+    0.0574
+  ],
+  "forearm-extensors-left": [
+    0.8088,
+    1.3795,
+    -0.0161
+  ],
+  "gluteus-maximus-left": [
+    0.2267,
+    1.0244,
+    -0.252
+  ],
+  "gluteus-medius-left": [
+    0.3299,
+    1.2354,
+    -0.1558
+  ],
+  "hip-adductors-left": [
+    0.1958,
+    0.2086,
+    -0.042
+  ],
+  "soleus-left": [
+    0.2386,
+    -0.8815,
+    -0.1493
+  ],
+  "tibialis-anterior-left": [
+    0.2896,
+    -0.9991,
+    0.0069
+  ],
   "gastrocnemius-left": [
     0.2187,
     -0.6232,
@@ -74,6 +144,76 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     -0.2322,
     -0.3927,
     -0.1126
+  ],
+  "pectoralis-major-right": [
+    -0.3138,
+    2.3489,
+    0.1297
+  ],
+  "trapezius-right": [
+    -0.2512,
+    2.5374,
+    -0.2237
+  ],
+  "serratus-anterior-right": [
+    -0.3186,
+    2.3266,
+    -0.1036
+  ],
+  "external-oblique-right": [
+    -0.2274,
+    1.6626,
+    0.0595
+  ],
+  "erector-spinae-right": [
+    -0.1577,
+    1.9703,
+    -0.2393
+  ],
+  "sternocleidomastoid-right": [
+    -0.0026,
+    2.9234,
+    -0.0376
+  ],
+  "triceps-brachii-right": [
+    -0.5717,
+    2.1746,
+    -0.2008
+  ],
+  "forearm-flexors-right": [
+    -0.7645,
+    1.2178,
+    0.0574
+  ],
+  "forearm-extensors-right": [
+    -0.8089,
+    1.3795,
+    -0.0161
+  ],
+  "gluteus-maximus-right": [
+    -0.2268,
+    1.0244,
+    -0.252
+  ],
+  "gluteus-medius-right": [
+    -0.33,
+    1.2354,
+    -0.1558
+  ],
+  "hip-adductors-right": [
+    -0.1959,
+    0.2086,
+    -0.042
+  ],
+  "soleus-right": [
+    -0.2386,
+    -0.8815,
+    -0.1493
+  ],
+  "tibialis-anterior-right": [
+    -0.2896,
+    -0.9991,
+    0.0069
   ],
   "gastrocnemius-right": [
     -0.2187,

@@ -40,12 +40,12 @@ TOES = ["big toe", "second toe", "third toe", "fourth toe", "little toe"]
 CARPALS = ["scaphoid", "lunate", "triquetral", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"]
 
 
-def write_compressed_glb(mesh_records, output_path: Path):
+def write_compressed_glb(mesh_records, output_path: Path, compression_args=None):
     uncompressed_path = output_path.with_name(f"{output_path.stem}.uncompressed.glb")
     try:
         build_glb(mesh_records, uncompressed_path)
         subprocess.run(
-            ["node", str(COMPRESS_SCRIPT), str(uncompressed_path), str(output_path)],
+            ["node", str(COMPRESS_SCRIPT), str(uncompressed_path), str(output_path), *(compression_args or [])],
             cwd=ROOT,
             check=True,
         )

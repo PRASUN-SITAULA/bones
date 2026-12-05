@@ -4,7 +4,7 @@ import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { UM_LOWER_LIMB_URL } from "@/features/anatomy/data/bodyparts3d-asset";
 import { structureById } from "@/features/anatomy/data/mock-structures";
-import { createConnectiveTissueMaterial } from "@/features/anatomy/scene/connective-tissue-material";
+import { createConnectiveTissueMaterial, LIGAMENT_NATURAL_BASE_COLOR, TENDON_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/connective-tissue-material";
 import {
   anatomyIdFromObject,
   type RealMeshEntry,
@@ -50,8 +50,8 @@ interface PreparedUmModel {
   entries: UmMeshEntry[];
 }
 
-const RIGID_MOVING_BASE_IDS = new Set(["patellar-ligament", "achilles"]);
-const DEFORMABLE_BASE_IDS = new Set(["acl", "pcl", "mcl", "lcl", "quadriceps-tendon"]);
+const RIGID_MOVING_BASE_IDS = new Set(["achilles"]);
+const DEFORMABLE_BASE_IDS = new Set(["acl", "pcl", "mcl", "lcl", "quadriceps-tendon", "patellar-ligament"]);
 
 function rigidMovingSideFor(structureId: string): StructureSide | null {
   const parsed = parseSidedId(structureId);
@@ -91,13 +91,13 @@ function prepareUmScene(sourceScene: THREE.Group): PreparedUmModel {
       object.castShadow = true;
       object.receiveShadow = true;
       ensureFloatNormals(object);
-      const material = createConnectiveTissueMaterial();
+      const material = createConnectiveTissueMaterial(structure.type === "ligament" ? "ligament" : "tendon");
       object.material = material;
       const entry: UmMeshEntry = {
         mesh: object,
         material,
         structure,
-        naturalBaseColor: "#e9e5da",
+        naturalBaseColor: structure.type === "ligament" ? LIGAMENT_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
       };
 
       if (deformableSide) {

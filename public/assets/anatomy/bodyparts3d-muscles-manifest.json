@@ -3,9 +3,9 @@
   "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
   "license": "CC BY 4.0",
   "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
-  "generatedAt": "2026-12-05T08:33:20.920065+00:00",
+  "generatedAt": "2026-12-05T09:00:22.828346+00:00",
   "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
-  "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
+  "geometryCompression": "EXT_meshopt_compression; meshes above 8,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
   "skeletonTransform": {
     "scale": 3.152190019170354,
     "centerX": 1.0500000000024379e-05,
@@ -30,14 +30,14 @@
           "triangleCount": 2206,
           "bounds": [
             [
-              0.2791090891524293,
-              2.2969299919103543,
-              -0.10684757854680403
+              0.279296875,
+              2.296875,
+              -0.10693359375
             ],
             [
-              0.6418126815182469,
-              2.7746128674154313,
-              0.038801883040977515
+              0.6416015625,
+              2.7744140625,
+              0.03857421875
             ]
           ],
           "sourceRole": "muscle",
@@ -54,14 +54,14 @@
           "triangleCount": 1300,
           "bounds": [
             [
-              0.4620338281549042,
-              2.300838707534126,
-              -0.21493018514311904
+              0.4619140625,
+              2.30078125,
+              -0.21484375
             ],
             [
-              0.7162327356808398,
-              2.75516385499715,
-              -0.017918624163973818
+              0.71630859375,
+              2.75537109375,
+              -0.01806640625
             ]
           ],
           "sourceRole": "muscle",
@@ -78,14 +78,14 @@
           "triangleCount": 1900,
           "bounds": [
             [
-              0.26107572527175765,
-              2.2461797326017123,
-              -0.3350663881099392
+              0.26123046875,
+              2.24609375,
+              -0.3349609375
             ],
             [
-              0.6908355406963843,
-              2.7255963126173315,
-              -0.09383596858567264
+              0.69091796875,
+              2.7255859375,
+              -0.09375
             ]
           ],
           "sourceRole": "muscle",
@@ -109,14 +109,14 @@
           "triangleCount": 1156,
           "bounds": [
             [
-              0.5508373253749714,
-              1.6356698740688367,
-              -0.1071429387516003
+              0.55078125,
+              1.6357421875,
+              -0.10693359375
             ],
             [
-              0.7245292998112962,
-              2.45,
-              0.0008558195902048195
+              0.724609375,
+              2.4501953125,
+              0.0009765625
             ]
           ],
           "sourceRole": "muscle",
@@ -134,14 +134,14 @@
           "triangleCount": 1856,
           "bounds": [
             [
-              0.42625962362733977,
-              1.859941889552769,
-              -0.10422211947983705
+              0.42626953125,
+              1.85986328125,
+              -0.10400390625
             ],
             [
-              0.6694605401763901,
-              2.687517857185754,
-              0.00025375129654324854
+              0.66943359375,
+              2.6875,
+              0.00048828125
             ]
           ],
           "sourceRole": "muscle",
@@ -165,14 +165,14 @@
           "triangleCount": 438,
           "bounds": [
             [
-              0.42635734151793403,
-              2.43,
-              -0.12990994638406012
+              0.42626953125,
+              2.43017578125,
+              -0.1298828125
             ],
             [
-              0.5941185337194347,
-              2.7242723928092802,
-              -0.04102764441351362
+              0.59423828125,
+              2.72412109375,
+              -0.041015625
             ]
           ],
           "sourceRole": "tendon",
@@ -197,14 +197,14 @@
           "triangleCount": 570,
           "bounds": [
             [
-              0.42999999999999994,
-              2.6547350809863817,
-              -0.20610387005659864
+              0.43017578125,
+              2.65478515625,
+              -0.2060546875
             ],
             [
-              0.5939750457873177,
-              2.733571353365832,
-              -0.05396612356620025
+              0.59375,
+              2.7333984375,
+              -0.05419921875
             ]
           ],
           "sourceRole": "tendon",
@@ -222,14 +222,14 @@
           "triangleCount": 456,
           "bounds": [
             [
-              0.43,
-              2.523051257738748,
-              -0.29025240085568177
+              0.43017578125,
+              2.52294921875,
+              -0.2900390625
             ],
             [
-              0.5958884251289541,
-              2.6976679090474827,
-              -0.10066361216719563
+              0.595703125,
+              2.69775390625,
+              -0.1005859375
             ]
           ],
           "sourceRole": "tendon",
@@ -247,14 +247,14 @@
           "triangleCount": 334,
           "bounds": [
             [
-              0.43,
-              2.4640272038513427,
-              -0.2903472423548607
+              0.43017578125,
+              2.4638671875,
+              -0.29052734375
             ],
             [
-              0.6006324711078054,
-              2.6533481173779476,
-              -0.09050221242139811
+              0.6005859375,
+              2.6533203125,
+              -0.09033203125
             ]
           ],
           "sourceRole": "tendon",
@@ -272,14 +272,14 @@
           "triangleCount": 504,
           "bounds": [
             [
-              0.43,
-              2.564032356910767,
-              -0.1304752500646604
+              0.43017578125,
+              2.56396484375,
+              -0.13037109375
             ],
             [
-              0.5235992514193203,
-              2.67818737472901,
-              -0.028579330808807986
+              0.5234375,
+              2.67822265625,
+              -0.02880859375
             ]
           ],
           "sourceRole": "tendon",
@@ -304,14 +304,14 @@
           "triangleCount": 5688,
           "bounds": [
             [
-              0.20508256926324936,
-              -0.16799291358924867,
-              -0.07918837200459186
+              0.205535888671875,
+              -0.16796875,
+              -0.0791015625
             ],
             [
-              0.48681949827564064,
-              1.2480513717914967,
-              0.1369453192878465
+              0.48681640625,
+              1.248046875,
+              0.136962890625
             ]
           ],
           "sourceRole": "muscle",
@@ -329,14 +329,14 @@
           "triangleCount": 6688,
           "bounds": [
             [
-              0.2623290149123363,
-              -0.16791672188867585,
-              -0.16239547106462401
+              0.26385498046875,
+              -0.16790771484375,
+              -0.162353515625
             ],
             [
-              0.5031604513350199,
-              0.9866181881715652,
-              0.08835431014233538
+              0.503173828125,
+              0.986572265625,
+              0.08837890625
             ]
           ],
           "sourceRole": "muscle",
@@ -354,14 +354,14 @@
           "triangleCount": 4552,
           "bounds": [
             [
-              0.1101022147415974,
-              -0.16503329285411422,
-              -0.06269548338628872
+              0.110107421875,
+              -0.1650390625,
+              -0.062744140625
             ],
             [
-              0.33284132021920715,
-              0.8290465134932774,
-              0.11940338183116345
+              0.3328857421875,
+              0.8291015625,
+              0.119415283203125
             ]
           ],
           "sourceRole": "muscle",
@@ -379,14 +379,14 @@
           "triangleCount": 4260,
           "bounds": [
             [
-              0.24266388611982412,
-              -0.164595173475392,
-              -0.10326795156103417
+              0.2427978515625,
+              -0.16461181640625,
+              -0.103271484375
             ],
             [
-              0.4195107847962961,
-              0.9285453914483897,
-              0.08232732282568177
+              0.4195556640625,
+              0.9285888671875,
+              0.08233642578125
             ]
           ],
           "sourceRole": "muscle",
@@ -411,14 +411,14 @@
           "triangleCount": 4502,
           "bounds": [
             [
-              0.15345554495125494,
-              -0.2,
-              -0.2859414610189811
+              0.1534423828125,
+              -0.20001220703125,
+              -0.28594970703125
             ],
             [
-              0.3991665504125706,
-              0.9128128110627103,
-              -0.12485257271730316
+              0.399169921875,
+              0.912841796875,
+              -0.1248779296875
             ]
           ],
           "sourceRole": "muscle",
@@ -436,14 +436,14 @@
           "triangleCount": 1390,
           "bounds": [
             [
-              0.2542578534792941,
-              -0.2,
-              -0.1753043445277753
+              0.2542724609375,
+              -0.20001220703125,
+              -0.17529296875
             ],
             [
-              0.36358298284495844,
-              0.5404351475280589,
-              -0.06790699914498306
+              0.36358642578125,
+              0.5404052734375,
+              -0.06793212890625
             ]
           ],
           "sourceRole": "muscle",
@@ -461,14 +461,14 @@
           "triangleCount": 1866,
           "bounds": [
             [
-              0.08802090676743289,
-              -0.2,
-              -0.26554426984293356
+              0.0880126953125,
+              -0.20001220703125,
+              -0.26556396484375
             ],
             [
-              0.19830238279199539,
-              0.9095030115425813,
-              -0.17676845750612505
+              0.19830322265625,
+              0.9095458984375,
+              -0.1767578125
             ]
           ],
           "sourceRole": "muscle",
@@ -486,14 +486,14 @@
           "triangleCount": 3982,
           "bounds": [
             [
-              0.041496690288366125,
-              -0.20000000000000004,
-              -0.22598649163535908
+              0.04150390625,
+              -0.20001220703125,
+              -0.225982666015625
             ],
             [
-              0.22376955639487647,
-              0.8802979710149683,
-              -0.07208932486241829
+              0.2237548828125,
+              0.8802490234375,
+              -0.07208251953125
             ]
           ],
           "sourceRole": "muscle",
@@ -518,14 +518,14 @@
           "triangleCount": 1014,
           "bounds": [
             [
-              0.28149833805465146,
-              -0.4642150944318204,
-              -0.20195401405874522
+              0.281494140625,
+              -0.4642333984375,
+              -0.20196533203125
             ],
             [
-              0.3913428147849897,
-              -0.18,
-              -0.11610682150911505
+              0.391357421875,
+              -0.17999267578125,
+              -0.1160888671875
             ]
           ],
           "sourceRole": "tendon",
@@ -543,14 +543,14 @@
           "triangleCount": 634,
           "bounds": [
             [
-              0.30861680385780255,
-              -0.46331672027635706,
-              -0.1832673820575586
+              0.30859375,
+              -0.46331787109375,
+              -0.18328857421875
             ],
             [
-              0.37006237996557073,
-              -0.18,
-              -0.10005360994303303
+              0.37005615234375,
+              -0.17999267578125,
+              -0.10003662109375
             ]
           ],
           "sourceRole": "tendon",
@@ -568,14 +568,14 @@
           "triangleCount": 1054,
           "bounds": [
             [
-              0.08487334670416553,
-              -0.605370163490269,
-              -0.20787842030152565
+              0.08489990234375,
+              -0.6053466796875,
+              -0.2078857421875
             ],
             [
-              0.215241621517013,
-              -0.18,
-              -0.0328931028500426
+              0.2152099609375,
+              -0.17999267578125,
+              -0.0328369140625
             ]
           ],
           "sourceRole": "tendon",
@@ -593,14 +593,14 @@
           "triangleCount": 1016,
           "bounds": [
             [
-              0.07292361897514432,
-              -0.5019751786714622,
-              -0.20100570095243592
+              0.07293701171875,
+              -0.501953125,
+              -0.201019287109375
             ],
             [
-              0.21151163506732876,
-              -0.18,
-              -0.01742057814094493
+              0.21148681640625,
+              -0.17999267578125,
+              -0.01739501953125
             ]
           ],
           "sourceRole": "tendon",
@@ -611,6 +611,944 @@
         }
       ],
       "elementCount": 4
+    },
+    {
+      "structureId": "pectoralis-major-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1447M",
+          "conceptId": "FMA34691",
+          "conceptName": "clavicular part of left pectoralis major",
+          "nodeName": "pectoralis-major-left:FJ1447M",
+          "vertexCount": 949,
+          "triangleCount": 1846,
+          "bounds": [
+            [
+              0.0830078125,
+              2.3935546875,
+              -0.0849609375
+            ],
+            [
+              0.6123046875,
+              2.71337890625,
+              0.11376953125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1464M",
+          "conceptId": "FMA79980",
+          "conceptName": "sternocostal part of left pectoralis major",
+          "nodeName": "pectoralis-major-left:FJ1464M",
+          "vertexCount": 3565,
+          "triangleCount": 7114,
+          "bounds": [
+            [
+              0.01513671875,
+              2.09765625,
+              -0.08837890625
+            ],
+            [
+              0.59228515625,
+              2.6435546875,
+              0.34765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1446M",
+          "conceptId": "FMA45875",
+          "conceptName": "abdominal part of left pectoralis major",
+          "nodeName": "pectoralis-major-left:FJ1446M",
+          "vertexCount": 774,
+          "triangleCount": 1536,
+          "bounds": [
+            [
+              0.1513671875,
+              1.984619140625,
+              -0.0859375
+            ],
+            [
+              0.5703125,
+              2.5302734375,
+              0.32958984375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "trapezius-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1521M",
+          "conceptId": "FMA33587",
+          "conceptName": "descending part of left trapezius",
+          "nodeName": "trapezius-left:FJ1521M",
+          "vertexCount": 3561,
+          "triangleCount": 7108,
+          "bounds": [
+            [
+              -0.01123046875,
+              2.72802734375,
+              -0.31982421875
+            ],
+            [
+              0.41259765625,
+              3.25,
+              -0.0263671875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1554M",
+          "conceptId": "FMA33585",
+          "conceptName": "transverse part of left trapezius",
+          "nodeName": "trapezius-left:FJ1554M",
+          "vertexCount": 2260,
+          "triangleCount": 4460,
+          "bounds": [
+            [
+              -0.01220703125,
+              2.611328125,
+              -0.37744140625
+            ],
+            [
+              0.5146484375,
+              2.85888671875,
+              -0.1240234375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1520M",
+          "conceptId": "FMA33583",
+          "conceptName": "ascending part of left trapezius",
+          "nodeName": "trapezius-left:FJ1520M",
+          "vertexCount": 3997,
+          "triangleCount": 7996,
+          "bounds": [
+            [
+              -0.01025390625,
+              1.82470703125,
+              -0.4208984375
+            ],
+            [
+              0.46826171875,
+              2.7353515625,
+              -0.19580078125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "serratus-anterior-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1459M",
+          "conceptId": "FMA13399",
+          "conceptName": "left serratus anterior",
+          "nodeName": "serratus-anterior-left:FJ1459M",
+          "vertexCount": 3997,
+          "triangleCount": 7990,
+          "bounds": [
+            [
+              0.18212890625,
+              1.900634765625,
+              -0.35986328125
+            ],
+            [
+              0.455078125,
+              2.75244140625,
+              0.15283203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "external-oblique-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1452M",
+          "conceptId": "FMA13337",
+          "conceptName": "left external oblique",
+          "nodeName": "external-oblique-left:FJ1452M",
+          "vertexCount": 4002,
+          "triangleCount": 7998,
+          "bounds": [
+            [
+              0.0107421875,
+              1.004150390625,
+              -0.22705078125
+            ],
+            [
+              0.44384765625,
+              2.31884765625,
+              0.345703125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "erector-spinae-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1527M",
+          "conceptId": "FMA22741",
+          "conceptName": "left iliocostalis lumborum",
+          "nodeName": "erector-spinae-left:FJ1527M",
+          "vertexCount": 4014,
+          "triangleCount": 8000,
+          "bounds": [
+            [
+              0.016357421875,
+              1.11865234375,
+              -0.37255859375
+            ],
+            [
+              0.322265625,
+              2.4072265625,
+              -0.2314453125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1528M",
+          "conceptId": "FMA22743",
+          "conceptName": "left iliocostalis thoracis",
+          "nodeName": "erector-spinae-left:FJ1528M",
+          "vertexCount": 4000,
+          "triangleCount": 8000,
+          "bounds": [
+            [
+              0.1318359375,
+              1.832763671875,
+              -0.345703125
+            ],
+            [
+              0.2900390625,
+              2.79248046875,
+              -0.10595703125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1535M",
+          "conceptId": "FMA22753",
+          "conceptName": "left longissimus thoracis",
+          "nodeName": "erector-spinae-left:FJ1535M",
+          "vertexCount": 3967,
+          "triangleCount": 7986,
+          "bounds": [
+            [
+              -0.002197265625,
+              1.178466796875,
+              -0.3544921875
+            ],
+            [
+              0.216796875,
+              2.82177734375,
+              -0.12109375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1544M",
+          "conceptId": "FMA22780",
+          "conceptName": "left spinalis thoracis",
+          "nodeName": "erector-spinae-left:FJ1544M",
+          "vertexCount": 3727,
+          "triangleCount": 7422,
+          "bounds": [
+            [
+              -0.00732421875,
+              1.5732421875,
+              -0.3525390625
+            ],
+            [
+              0.0380859375,
+              2.70947265625,
+              -0.205322265625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "sternocleidomastoid-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1573",
+          "conceptId": "FMA13409",
+          "conceptName": "left sternocleidomastoid",
+          "nodeName": "sternocleidomastoid-left:FJ1573",
+          "vertexCount": 4002,
+          "triangleCount": 8000,
+          "bounds": [
+            [
+              0.001953125,
+              2.6064453125,
+              -0.2255859375
+            ],
+            [
+              0.1943359375,
+              3.23974609375,
+              0.150390625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "triceps-brachii-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1479M",
+          "conceptId": "FMA37700",
+          "conceptName": "long head of left triceps brachii",
+          "nodeName": "triceps-brachii-left:FJ1479M",
+          "vertexCount": 798,
+          "triangleCount": 1588,
+          "bounds": [
+            [
+              0.42431640625,
+              1.765380859375,
+              -0.28466796875
+            ],
+            [
+              0.682373046875,
+              2.6025390625,
+              -0.1416015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1477M",
+          "conceptId": "FMA37698",
+          "conceptName": "lateral head of left triceps brachii",
+          "nodeName": "triceps-brachii-left:FJ1477M",
+          "vertexCount": 1309,
+          "triangleCount": 2606,
+          "bounds": [
+            [
+              0.5498046875,
+              1.767822265625,
+              -0.2802734375
+            ],
+            [
+              0.71875,
+              2.5751953125,
+              -0.126953125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1480M",
+          "conceptId": "FMA37696",
+          "conceptName": "medial head of left triceps brachii",
+          "nodeName": "triceps-brachii-left:FJ1480M",
+          "vertexCount": 420,
+          "triangleCount": 832,
+          "bounds": [
+            [
+              0.52734375,
+              1.746826171875,
+              -0.19775390625
+            ],
+            [
+              0.71533203125,
+              2.46142578125,
+              -0.1171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "forearm-flexors-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1496M",
+          "conceptId": "FMA38461",
+          "conceptName": "left flexor carpi radialis",
+          "nodeName": "forearm-flexors-left:FJ1496M",
+          "vertexCount": 586,
+          "triangleCount": 1148,
+          "bounds": [
+            [
+              0.5810546875,
+              0.9630126953125,
+              -0.120361328125
+            ],
+            [
+              0.857666015625,
+              1.83544921875,
+              0.08642578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1475M",
+          "conceptId": "FMA38471",
+          "conceptName": "left flexor digitorum superficialis",
+          "nodeName": "forearm-flexors-left:FJ1475M",
+          "vertexCount": 3996,
+          "triangleCount": 7998,
+          "bounds": [
+            [
+              0.5615234375,
+              0.6324462890625,
+              -0.130615234375
+            ],
+            [
+              0.964111328125,
+              1.82177734375,
+              0.1854248046875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1499M",
+          "conceptId": "FMA38471",
+          "conceptName": "left flexor digitorum superficialis",
+          "nodeName": "forearm-flexors-left:FJ1499M",
+          "vertexCount": 435,
+          "triangleCount": 866,
+          "bounds": [
+            [
+              0.7119140625,
+              1.06591796875,
+              -0.08740234375
+            ],
+            [
+              0.80029296875,
+              1.630615234375,
+              0.076416015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1497M",
+          "conceptId": "FMA38480",
+          "conceptName": "left flexor digitorum profundus",
+          "nodeName": "forearm-flexors-left:FJ1497M",
+          "vertexCount": 2425,
+          "triangleCount": 4838,
+          "bounds": [
+            [
+              0.642578125,
+              0.60009765625,
+              -0.126953125
+            ],
+            [
+              0.967529296875,
+              1.7138671875,
+              0.245361328125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "forearm-extensors-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1487M",
+          "conceptId": "FMA38487",
+          "conceptName": "left brachioradialis",
+          "nodeName": "forearm-extensors-left:FJ1487M",
+          "vertexCount": 2439,
+          "triangleCount": 4874,
+          "bounds": [
+            [
+              0.65625,
+              1.054443359375,
+              -0.16748046875
+            ],
+            [
+              0.884521484375,
+              2.11962890625,
+              0.043701171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1490M",
+          "conceptId": "FMA38496",
+          "conceptName": "left extensor carpi radialis longus",
+          "nodeName": "forearm-extensors-left:FJ1490M",
+          "vertexCount": 1251,
+          "triangleCount": 2474,
+          "bounds": [
+            [
+              0.693603515625,
+              0.9581298828125,
+              -0.176025390625
+            ],
+            [
+              0.8758544921875,
+              1.974609375,
+              0.0377197265625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1489M",
+          "conceptId": "FMA38499",
+          "conceptName": "left extensor carpi radialis brevis",
+          "nodeName": "forearm-extensors-left:FJ1489M",
+          "vertexCount": 1055,
+          "triangleCount": 2098,
+          "bounds": [
+            [
+              0.7197265625,
+              0.948486328125,
+              -0.185302734375
+            ],
+            [
+              0.859375,
+              1.90234375,
+              0.021240234375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1492M",
+          "conceptId": "FMA38502",
+          "conceptName": "left extensor digitorum",
+          "nodeName": "forearm-extensors-left:FJ1492M",
+          "vertexCount": 2131,
+          "triangleCount": 4294,
+          "bounds": [
+            [
+              0.7012939453125,
+              0.6392822265625,
+              -0.200927734375
+            ],
+            [
+              0.9615478515625,
+              1.84326171875,
+              0.168701171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1472M",
+          "conceptId": "FMA38508",
+          "conceptName": "left extensor carpi ulnaris",
+          "nodeName": "forearm-extensors-left:FJ1472M",
+          "vertexCount": 1189,
+          "triangleCount": 2186,
+          "bounds": [
+            [
+              0.69189453125,
+              0.9329833984375,
+              -0.18701171875
+            ],
+            [
+              0.7484130859375,
+              1.83984375,
+              0.0560302734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1517M",
+          "conceptId": "FMA38508",
+          "conceptName": "left extensor carpi ulnaris",
+          "nodeName": "forearm-extensors-left:FJ1517M",
+          "vertexCount": 600,
+          "triangleCount": 1208,
+          "bounds": [
+            [
+              0.6943359375,
+              0.9505615234375,
+              -0.1357421875
+            ],
+            [
+              0.74755859375,
+              1.52685546875,
+              0.0474853515625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 6
+    },
+    {
+      "structureId": "gluteus-maximus-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1418M",
+          "conceptId": "FMA22329",
+          "conceptName": "left gluteus maximus",
+          "nodeName": "gluteus-maximus-left:FJ1418M",
+          "vertexCount": 1200,
+          "triangleCount": 2376,
+          "bounds": [
+            [
+              -0.0048828125,
+              0.6070556640625,
+              -0.40625
+            ],
+            [
+              0.458251953125,
+              1.441650390625,
+              -0.0977783203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "gluteus-medius-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1419M",
+          "conceptId": "FMA22331",
+          "conceptName": "left gluteus medius",
+          "nodeName": "gluteus-medius-left:FJ1419M",
+          "vertexCount": 1684,
+          "triangleCount": 3356,
+          "bounds": [
+            [
+              0.187744140625,
+              0.9884033203125,
+              -0.290283203125
+            ],
+            [
+              0.471923828125,
+              1.49951171875,
+              -0.022216796875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1420M",
+          "conceptId": "FMA22333",
+          "conceptName": "left gluteus minimus",
+          "nodeName": "gluteus-medius-left:FJ1420M",
+          "vertexCount": 2106,
+          "triangleCount": 4208,
+          "bounds": [
+            [
+              0.21337890625,
+              0.97119140625,
+              -0.197509765625
+            ],
+            [
+              0.45751953125,
+              1.412353515625,
+              -0.021240234375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "hip-adductors-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1402M",
+          "conceptId": "FMA22457",
+          "conceptName": "left adductor longus",
+          "nodeName": "hip-adductors-left:FJ1402M",
+          "vertexCount": 1308,
+          "triangleCount": 2616,
+          "bounds": [
+            [
+              0.0537109375,
+              0.11041259765625,
+              -0.06195068359375
+            ],
+            [
+              0.296630859375,
+              1.02294921875,
+              0.088134765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1401M",
+          "conceptId": "FMA22454",
+          "conceptName": "left adductor brevis",
+          "nodeName": "hip-adductors-left:FJ1401M",
+          "vertexCount": 734,
+          "triangleCount": 1464,
+          "bounds": [
+            [
+              0.07275390625,
+              0.39892578125,
+              -0.0924072265625
+            ],
+            [
+              0.310302734375,
+              1.019287109375,
+              0.05517578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1403M",
+          "conceptId": "FMA22460",
+          "conceptName": "left adductor magnus",
+          "nodeName": "hip-adductors-left:FJ1403M",
+          "vertexCount": 2988,
+          "triangleCount": 5972,
+          "bounds": [
+            [
+              0.0430908203125,
+              -0.30010986328125,
+              -0.1719970703125
+            ],
+            [
+              0.3536376953125,
+              0.9525146484375,
+              0.01263427734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1421M",
+          "conceptId": "FMA43884",
+          "conceptName": "left gracilis",
+          "nodeName": "hip-adductors-left:FJ1421M",
+          "vertexCount": 1586,
+          "triangleCount": 3172,
+          "bounds": [
+            [
+              0.03802490234375,
+              -0.605712890625,
+              -0.137664794921875
+            ],
+            [
+              0.221923828125,
+              1.016357421875,
+              0.07421875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "soleus-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1437M",
+          "conceptId": "FMA22559",
+          "conceptName": "left soleus",
+          "nodeName": "soleus-left:FJ1437M",
+          "vertexCount": 2211,
+          "triangleCount": 4418,
+          "bounds": [
+            [
+              0.1121826171875,
+              -1.3955078125,
+              -0.2421875
+            ],
+            [
+              0.36492919921875,
+              -0.367431640625,
+              -0.056396484375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "tibialis-anterior-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1439M",
+          "conceptId": "FMA22545",
+          "conceptName": "left tibialis anterior",
+          "nodeName": "tibialis-anterior-left:FJ1439M",
+          "vertexCount": 1301,
+          "triangleCount": 2510,
+          "bounds": [
+            [
+              0.211181640625,
+              -1.6201171875,
+              -0.114013671875
+            ],
+            [
+              0.3680419921875,
+              -0.3779296875,
+              0.1279296875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
     },
     {
       "structureId": "gastrocnemius-left",
@@ -625,14 +1563,14 @@
           "triangleCount": 3842,
           "bounds": [
             [
-              0.06855761116493979,
-              -1.1106410060431233,
-              -0.3005931554470868
+              0.068603515625,
+              -1.110595703125,
+              -0.300537109375
             ],
             [
-              0.2339722498299252,
-              -0.13576635100432718,
-              -0.05146927385201545
+              0.23394775390625,
+              -0.135772705078125,
+              -0.051483154296875
             ]
           ],
           "sourceRole": "muscle",
@@ -649,14 +1587,14 @@
           "triangleCount": 3052,
           "bounds": [
             [
-              0.1927769089073917,
-              -1.0792199759320331,
-              -0.325345065612718
+              0.1927490234375,
+              -1.0791015625,
+              -0.3253173828125
             ],
             [
-              0.36874791672757673,
-              -0.163634862963812,
-              -0.08943046781488016
+              0.3687744140625,
+              -0.16363525390625,
+              -0.08941650390625
             ]
           ],
           "sourceRole": "muscle",
@@ -680,14 +1618,14 @@
           "triangleCount": 2206,
           "bounds": [
             [
-              -0.6418788775086496,
-              2.2969299919103543,
-              -0.10684757854680403
+              -0.64208984375,
+              2.296875,
+              -0.10693359375
             ],
             [
-              -0.2791752851428321,
-              2.7746128674154313,
-              0.038801883040977515
+              -0.279296875,
+              2.7744140625,
+              0.03857421875
             ]
           ],
           "sourceRole": "muscle",
@@ -704,14 +1642,14 @@
           "triangleCount": 1300,
           "bounds": [
             [
-              -0.7162989316712426,
-              2.300838707534126,
-              -0.21493018514311904
+              -0.71630859375,
+              2.30078125,
+              -0.21484375
             ],
             [
-              -0.46210002414530693,
-              2.75516385499715,
-              -0.017915471973954687
+              -0.4619140625,
+              2.75537109375,
+              -0.01806640625
             ]
           ],
           "sourceRole": "muscle",
@@ -728,14 +1666,14 @@
           "triangleCount": 1900,
           "bounds": [
             [
-              -0.690901736686787,
-              2.2461797326017123,
-              -0.3350663881099392
+              -0.69091796875,
+              2.24609375,
+              -0.3349609375
             ],
             [
-              -0.2611419212621604,
-              2.7255963126173315,
-              -0.09383596858567264
+              -0.26123046875,
+              2.7255859375,
+              -0.09375
             ]
           ],
           "sourceRole": "muscle",
@@ -759,14 +1697,14 @@
           "triangleCount": 1156,
           "bounds": [
             [
-              -0.7245954958016989,
-              1.6356698740688367,
-              -0.1071429387516003
+              -0.724609375,
+              1.6357421875,
+              -0.10693359375
             ],
             [
-              -0.5509035213653741,
-              2.45,
-              0.0008526674001856023
+              -0.55078125,
+              2.4501953125,
+              0.0009765625
             ]
           ],
           "sourceRole": "muscle",
@@ -784,14 +1722,14 @@
           "triangleCount": 1856,
           "bounds": [
             [
-              -0.6695267361667928,
-              1.859941889552769,
-              -0.10422211947983705
+              -0.66943359375,
+              1.85986328125,
+              -0.10400390625
             ],
             [
-              -0.42632581961774246,
-              2.687517857185754,
-              0.00025059910652407505
+              -0.42626953125,
+              2.6875,
+              0.00048828125
             ]
           ],
           "sourceRole": "muscle",
@@ -815,14 +1753,14 @@
           "triangleCount": 438,
           "bounds": [
             [
-              -0.5941849512015946,
-              2.43,
-              -0.12990994638406012
+              -0.59423828125,
+              2.43017578125,
+              -0.1298828125
             ],
             [
-              -0.4264235375083368,
-              2.7242723928092802,
-              -0.04102764441351362
+              -0.42626953125,
+              2.72412109375,
+              -0.041015625
             ]
           ],
           "sourceRole": "tendon",
@@ -847,14 +1785,14 @@
           "triangleCount": 570,
           "bounds": [
             [
-              -0.5940412417777204,
-              2.6547350809863817,
-              -0.20616584954785644
+              -0.59423828125,
+              2.65478515625,
+              -0.2060546875
             ],
             [
-              -0.42999999999999994,
-              2.7335398314656407,
-              -0.05396612356620025
+              -0.43017578125,
+              2.7333984375,
+              -0.05419921875
             ]
           ],
           "sourceRole": "tendon",
@@ -872,14 +1810,14 @@
           "triangleCount": 456,
           "bounds": [
             [
-              -0.5959546211193568,
-              2.5229703752476644,
-              -0.29029924550462916
+              -0.59619140625,
+              2.52294921875,
+              -0.29052734375
             ],
             [
-              -0.43,
-              2.6976363871472904,
-              -0.10066361216719563
+              -0.43017578125,
+              2.69775390625,
+              -0.1005859375
             ]
           ],
           "sourceRole": "tendon",
@@ -897,14 +1835,14 @@
           "triangleCount": 334,
           "bounds": [
             [
-              -0.600695514908189,
-              2.4639779264379054,
-              -0.29037010637685506
+              -0.6005859375,
+              2.4638671875,
+              -0.29052734375
             ],
             [
-              -0.43,
-              2.6533481173779476,
-              -0.09050221242139811
+              -0.43017578125,
+              2.6533203125,
+              -0.09033203125
             ]
           ],
           "sourceRole": "tendon",
@@ -922,14 +1860,14 @@
           "triangleCount": 504,
           "bounds": [
             [
-              -0.523665447409723,
-              2.563982953372899,
-              -0.13057303858961322
+              -0.5234375,
+              2.56396484375,
+              -0.13037109375
             ],
             [
-              -0.43,
-              2.67818737472901,
-              -0.02858027646581372
+              -0.43017578125,
+              2.67822265625,
+              -0.02880859375
             ]
           ],
           "sourceRole": "tendon",
@@ -954,14 +1892,14 @@
           "triangleCount": 5688,
           "bounds": [
             [
-              -0.48688569426604333,
-              -0.16799291358924867,
-              -0.07918837200459186
+              -0.4869384765625,
+              -0.16796875,
+              -0.0791015625
             ],
             [
-              -0.20514151343318018,
-              1.2480513717914967,
-              0.1369453192878465
+              -0.20556640625,
+              1.248046875,
+              0.136962890625
             ]
           ],
           "sourceRole": "muscle",
@@ -979,14 +1917,14 @@
           "triangleCount": 6688,
           "bounds": [
             [
-              -0.5032234951354033,
-              -0.16791672188867585,
-              -0.16239547106462401
+              -0.503173828125,
+              -0.16790771484375,
+              -0.162353515625
             ],
             [
-              -0.2623703722491302,
-              0.9866181881715652,
-              0.08835431014233538
+              -0.26385498046875,
+              0.986572265625,
+              0.08837890625
             ]
           ],
           "sourceRole": "muscle",
@@ -1004,14 +1942,14 @@
           "triangleCount": 4552,
           "bounds": [
             [
-              -0.3329075162096099,
-              -0.16503329285411422,
-              -0.06269548338628872
+              -0.3328857421875,
+              -0.1650390625,
+              -0.062744140625
             ],
             [
-              -0.11016809551299821,
-              0.8290465134932774,
-              0.11940338183116345
+              -0.11016845703125,
+              0.8291015625,
+              0.119415283203125
             ]
           ],
           "sourceRole": "muscle",
@@ -1029,14 +1967,14 @@
           "triangleCount": 4260,
           "bounds": [
             [
-              -0.4195738285966796,
-              -0.164595173475392,
-              -0.10326795156103417
+              -0.4195556640625,
+              -0.16461181640625,
+              -0.103271484375
             ],
             [
-              -0.24272792032791946,
-              0.9285453914483897,
-              0.08232732282568177
+              -0.24285888671875,
+              0.9285888671875,
+              0.08233642578125
             ]
           ],
           "sourceRole": "muscle",
@@ -1061,14 +1999,14 @@
           "triangleCount": 4502,
           "bounds": [
             [
-              -0.39923274640297335,
-              -0.2,
-              -0.2859411457999792
+              -0.39923095703125,
+              -0.20001220703125,
+              -0.28594970703125
             ],
             [
-              -0.1535220561606596,
-              0.9128128110627103,
-              -0.12485257271730316
+              -0.153564453125,
+              0.912841796875,
+              -0.1248779296875
             ]
           ],
           "sourceRole": "muscle",
@@ -1086,14 +2024,14 @@
           "triangleCount": 1390,
           "bounds": [
             [
-              -0.3636487985542886,
-              -0.2,
-              -0.17530464708492083
+              -0.3636474609375,
+              -0.20001220703125,
+              -0.17529296875
             ],
             [
-              -0.25432404946969683,
-              0.5404351475280589,
-              -0.06790699914498306
+              -0.25433349609375,
+              0.5404052734375,
+              -0.06793212890625
             ]
           ],
           "sourceRole": "muscle",
@@ -1111,14 +2049,14 @@
           "triangleCount": 1866,
           "bounds": [
             [
-              -0.1983685787823981,
-              -0.2,
-              -0.26554426984293356
+              -0.1983642578125,
+              -0.20001220703125,
+              -0.26556396484375
             ],
             [
-              -0.08808725467787218,
-              0.9095030115425813,
-              -0.17676845750612505
+              -0.08807373046875,
+              0.9095458984375,
+              -0.1767578125
             ]
           ],
           "sourceRole": "muscle",
@@ -1136,14 +2074,14 @@
           "triangleCount": 3982,
           "bounds": [
             [
-              -0.22383606760428115,
-              -0.20000000000000004,
-              -0.22598617641635718
+              -0.223846435546875,
+              -0.20001220703125,
+              -0.225982666015625
             ],
             [
-              -0.04156288627876886,
-              0.8802979710149683,
-              -0.07208932486241829
+              -0.04156494140625,
+              0.8802490234375,
+              -0.07208251953125
             ]
           ],
           "sourceRole": "muscle",
@@ -1168,14 +2106,14 @@
           "triangleCount": 1014,
           "bounds": [
             [
-              -0.39140585858537336,
-              -0.4642150944318204,
-              -0.20195399587870463
+              -0.39141845703125,
+              -0.4642333984375,
+              -0.20196533203125
             ],
             [
-              -0.2815645340450542,
-              -0.18,
-              -0.11610682150911505
+              -0.28155517578125,
+              -0.17999267578125,
+              -0.1160888671875
             ]
           ],
           "sourceRole": "tendon",
@@ -1193,14 +2131,14 @@
           "triangleCount": 634,
           "bounds": [
             [
-              -0.3701285759559735,
-              -0.46331672027635706,
-              -0.1832673820575586
+              -0.3701171875,
+              -0.46331787109375,
+              -0.18328857421875
             ],
             [
-              -0.3086829998482053,
-              -0.18,
-              -0.10005355479496522
+              -0.30865478515625,
+              -0.17999267578125,
+              -0.10003662109375
             ]
           ],
           "sourceRole": "tendon",
@@ -1218,14 +2156,14 @@
           "triangleCount": 1054,
           "bounds": [
             [
-              -0.21530781750741576,
-              -0.605370163490269,
-              -0.207878302509096
+              -0.21533203125,
+              -0.6053466796875,
+              -0.2078857421875
             ],
             [
-              -0.08493985791357019,
-              -0.18,
-              -0.0328931028500426
+              -0.0849609375,
+              -0.17999267578125,
+              -0.0328369140625
             ]
           ],
           "sourceRole": "tendon",
@@ -1243,14 +2181,14 @@
           "triangleCount": 1016,
           "bounds": [
             [
-              -0.21157783105773148,
-              -0.5019751786714622,
-              -0.20100570095243592
+              -0.2115478515625,
+              -0.501953125,
+              -0.201019287109375
             ],
             [
-              -0.07298981496554706,
-              -0.18,
-              -0.01742057814094493
+              -0.072998046875,
+              -0.17999267578125,
+              -0.01739501953125
             ]
           ],
           "sourceRole": "tendon",
@@ -1261,6 +2199,944 @@
         }
       ],
       "elementCount": 4
+    },
+    {
+      "structureId": "pectoralis-major-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1447",
+          "conceptId": "FMA34690",
+          "conceptName": "clavicular part of right pectoralis major",
+          "nodeName": "pectoralis-major-right:FJ1447",
+          "vertexCount": 949,
+          "triangleCount": 1846,
+          "bounds": [
+            [
+              -0.6123046875,
+              2.3935546875,
+              -0.0849609375
+            ],
+            [
+              -0.08349609375,
+              2.71337890625,
+              0.11376953125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1464",
+          "conceptId": "FMA79979",
+          "conceptName": "sternocostal part of right pectoralis major",
+          "nodeName": "pectoralis-major-right:FJ1464",
+          "vertexCount": 3565,
+          "triangleCount": 7114,
+          "bounds": [
+            [
+              -0.59228515625,
+              2.09765625,
+              -0.08837890625
+            ],
+            [
+              -0.01513671875,
+              2.6435546875,
+              0.34765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1446",
+          "conceptId": "FMA45874",
+          "conceptName": "abdominal part of right pectoralis major",
+          "nodeName": "pectoralis-major-right:FJ1446",
+          "vertexCount": 774,
+          "triangleCount": 1536,
+          "bounds": [
+            [
+              -0.5703125,
+              1.984619140625,
+              -0.0859375
+            ],
+            [
+              -0.1513671875,
+              2.5302734375,
+              0.32958984375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "trapezius-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1521",
+          "conceptId": "FMA33586",
+          "conceptName": "descending part of right trapezius",
+          "nodeName": "trapezius-right:FJ1521",
+          "vertexCount": 3561,
+          "triangleCount": 7108,
+          "bounds": [
+            [
+              -0.41259765625,
+              2.72802734375,
+              -0.31982421875
+            ],
+            [
+              0.0107421875,
+              3.25,
+              -0.0263671875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1554",
+          "conceptId": "FMA33584",
+          "conceptName": "transverse part of right trapezius",
+          "nodeName": "trapezius-right:FJ1554",
+          "vertexCount": 2260,
+          "triangleCount": 4460,
+          "bounds": [
+            [
+              -0.5146484375,
+              2.611328125,
+              -0.37744140625
+            ],
+            [
+              0.01220703125,
+              2.85888671875,
+              -0.1240234375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1520",
+          "conceptId": "FMA33581",
+          "conceptName": "ascending part of right trapezius",
+          "nodeName": "trapezius-right:FJ1520",
+          "vertexCount": 4000,
+          "triangleCount": 7994,
+          "bounds": [
+            [
+              -0.46826171875,
+              1.82470703125,
+              -0.4208984375
+            ],
+            [
+              0.01025390625,
+              2.7353515625,
+              -0.19580078125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "serratus-anterior-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1459",
+          "conceptId": "FMA13398",
+          "conceptName": "right serratus anterior",
+          "nodeName": "serratus-anterior-right:FJ1459",
+          "vertexCount": 3998,
+          "triangleCount": 7994,
+          "bounds": [
+            [
+              -0.455078125,
+              1.900634765625,
+              -0.35986328125
+            ],
+            [
+              -0.18212890625,
+              2.75244140625,
+              0.15283203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "external-oblique-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1452",
+          "conceptId": "FMA13336",
+          "conceptName": "right external oblique",
+          "nodeName": "external-oblique-right:FJ1452",
+          "vertexCount": 4002,
+          "triangleCount": 7998,
+          "bounds": [
+            [
+              -0.44384765625,
+              1.004150390625,
+              -0.22705078125
+            ],
+            [
+              -0.010986328125,
+              2.31884765625,
+              0.345703125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "erector-spinae-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1527",
+          "conceptId": "FMA22740",
+          "conceptName": "right iliocostalis lumborum",
+          "nodeName": "erector-spinae-right:FJ1527",
+          "vertexCount": 4014,
+          "triangleCount": 8000,
+          "bounds": [
+            [
+              -0.322265625,
+              1.11865234375,
+              -0.37255859375
+            ],
+            [
+              -0.016357421875,
+              2.4072265625,
+              -0.2314453125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1528",
+          "conceptId": "FMA22742",
+          "conceptName": "right iliocostalis thoracis",
+          "nodeName": "erector-spinae-right:FJ1528",
+          "vertexCount": 4002,
+          "triangleCount": 8000,
+          "bounds": [
+            [
+              -0.2900390625,
+              1.832763671875,
+              -0.345703125
+            ],
+            [
+              -0.132080078125,
+              2.79248046875,
+              -0.10595703125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1535",
+          "conceptId": "FMA22751",
+          "conceptName": "right longissimus thoracis",
+          "nodeName": "erector-spinae-right:FJ1535",
+          "vertexCount": 3967,
+          "triangleCount": 7988,
+          "bounds": [
+            [
+              -0.216796875,
+              1.178466796875,
+              -0.3544921875
+            ],
+            [
+              0.001953125,
+              2.82177734375,
+              -0.12109375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1544",
+          "conceptId": "FMA22779",
+          "conceptName": "right spinalis thoracis",
+          "nodeName": "erector-spinae-right:FJ1544",
+          "vertexCount": 3727,
+          "triangleCount": 7422,
+          "bounds": [
+            [
+              -0.0380859375,
+              1.5732421875,
+              -0.3525390625
+            ],
+            [
+              0.00732421875,
+              2.70947265625,
+              -0.205322265625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "sternocleidomastoid-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1595",
+          "conceptId": "FMA13408",
+          "conceptName": "right sternocleidomastoid",
+          "nodeName": "sternocleidomastoid-right:FJ1595",
+          "vertexCount": 4002,
+          "triangleCount": 8000,
+          "bounds": [
+            [
+              -0.19873046875,
+              2.6064453125,
+              -0.22607421875
+            ],
+            [
+              0.193359375,
+              3.24072265625,
+              0.15087890625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "triceps-brachii-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1479",
+          "conceptId": "FMA37699",
+          "conceptName": "long head of right triceps brachii",
+          "nodeName": "triceps-brachii-right:FJ1479",
+          "vertexCount": 798,
+          "triangleCount": 1588,
+          "bounds": [
+            [
+              -0.682373046875,
+              1.765380859375,
+              -0.28466796875
+            ],
+            [
+              -0.4248046875,
+              2.6025390625,
+              -0.1416015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1477",
+          "conceptId": "FMA37697",
+          "conceptName": "lateral head of right triceps brachii",
+          "nodeName": "triceps-brachii-right:FJ1477",
+          "vertexCount": 1309,
+          "triangleCount": 2606,
+          "bounds": [
+            [
+              -0.71875,
+              1.767822265625,
+              -0.2802734375
+            ],
+            [
+              -0.5498046875,
+              2.5751953125,
+              -0.126953125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1480",
+          "conceptId": "FMA37695",
+          "conceptName": "medial head of right triceps brachii",
+          "nodeName": "triceps-brachii-right:FJ1480",
+          "vertexCount": 420,
+          "triangleCount": 832,
+          "bounds": [
+            [
+              -0.715576171875,
+              1.746826171875,
+              -0.19775390625
+            ],
+            [
+              -0.52783203125,
+              2.46142578125,
+              -0.1171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "forearm-flexors-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1496",
+          "conceptId": "FMA38460",
+          "conceptName": "right flexor carpi radialis",
+          "nodeName": "forearm-flexors-right:FJ1496",
+          "vertexCount": 586,
+          "triangleCount": 1148,
+          "bounds": [
+            [
+              -0.8577880859375,
+              0.9630126953125,
+              -0.120361328125
+            ],
+            [
+              -0.5810546875,
+              1.83544921875,
+              0.08642578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1475",
+          "conceptId": "FMA38470",
+          "conceptName": "right flexor digitorum superficialis",
+          "nodeName": "forearm-flexors-right:FJ1475",
+          "vertexCount": 3996,
+          "triangleCount": 7996,
+          "bounds": [
+            [
+              -0.9642333984375,
+              0.6324462890625,
+              -0.130615234375
+            ],
+            [
+              -0.5615234375,
+              1.82177734375,
+              0.1854248046875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1499",
+          "conceptId": "FMA38470",
+          "conceptName": "right flexor digitorum superficialis",
+          "nodeName": "forearm-flexors-right:FJ1499",
+          "vertexCount": 435,
+          "triangleCount": 866,
+          "bounds": [
+            [
+              -0.800537109375,
+              1.06591796875,
+              -0.08740234375
+            ],
+            [
+              -0.7119140625,
+              1.630615234375,
+              0.076416015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1497",
+          "conceptId": "FMA38479",
+          "conceptName": "right flexor digitorum profundus",
+          "nodeName": "forearm-flexors-right:FJ1497",
+          "vertexCount": 2425,
+          "triangleCount": 4838,
+          "bounds": [
+            [
+              -0.967529296875,
+              0.60009765625,
+              -0.126953125
+            ],
+            [
+              -0.642578125,
+              1.7138671875,
+              0.245361328125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "forearm-extensors-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1487",
+          "conceptId": "FMA38486",
+          "conceptName": "right brachioradialis",
+          "nodeName": "forearm-extensors-right:FJ1487",
+          "vertexCount": 2439,
+          "triangleCount": 4874,
+          "bounds": [
+            [
+              -0.884521484375,
+              1.054443359375,
+              -0.16748046875
+            ],
+            [
+              -0.65625,
+              2.11962890625,
+              0.043701171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1490",
+          "conceptId": "FMA38495",
+          "conceptName": "right extensor carpi radialis longus",
+          "nodeName": "forearm-extensors-right:FJ1490",
+          "vertexCount": 1251,
+          "triangleCount": 2474,
+          "bounds": [
+            [
+              -0.8758544921875,
+              0.9581298828125,
+              -0.176025390625
+            ],
+            [
+              -0.69384765625,
+              1.974609375,
+              0.0377197265625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1489",
+          "conceptId": "FMA38498",
+          "conceptName": "right extensor carpi radialis brevis",
+          "nodeName": "forearm-extensors-right:FJ1489",
+          "vertexCount": 1055,
+          "triangleCount": 2098,
+          "bounds": [
+            [
+              -0.859375,
+              0.948486328125,
+              -0.185302734375
+            ],
+            [
+              -0.719970703125,
+              1.90234375,
+              0.021240234375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1492",
+          "conceptId": "FMA38501",
+          "conceptName": "right extensor digitorum",
+          "nodeName": "forearm-extensors-right:FJ1492",
+          "vertexCount": 2131,
+          "triangleCount": 4294,
+          "bounds": [
+            [
+              -0.961669921875,
+              0.6392822265625,
+              -0.200927734375
+            ],
+            [
+              -0.7012939453125,
+              1.84326171875,
+              0.168701171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1472",
+          "conceptId": "FMA38507",
+          "conceptName": "right extensor carpi ulnaris",
+          "nodeName": "forearm-extensors-right:FJ1472",
+          "vertexCount": 1189,
+          "triangleCount": 2186,
+          "bounds": [
+            [
+              -0.7484130859375,
+              0.9329833984375,
+              -0.18701171875
+            ],
+            [
+              -0.69189453125,
+              1.83984375,
+              0.0560302734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1517",
+          "conceptId": "FMA38507",
+          "conceptName": "right extensor carpi ulnaris",
+          "nodeName": "forearm-extensors-right:FJ1517",
+          "vertexCount": 600,
+          "triangleCount": 1208,
+          "bounds": [
+            [
+              -0.74755859375,
+              0.9505615234375,
+              -0.1357421875
+            ],
+            [
+              -0.694580078125,
+              1.52685546875,
+              0.0474853515625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 6
+    },
+    {
+      "structureId": "gluteus-maximus-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1418",
+          "conceptId": "FMA22328",
+          "conceptName": "right gluteus maximus",
+          "nodeName": "gluteus-maximus-right:FJ1418",
+          "vertexCount": 1200,
+          "triangleCount": 2376,
+          "bounds": [
+            [
+              -0.458251953125,
+              0.6070556640625,
+              -0.40625
+            ],
+            [
+              0.0047607421875,
+              1.441650390625,
+              -0.0977783203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "gluteus-medius-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1419",
+          "conceptId": "FMA22330",
+          "conceptName": "right gluteus medius",
+          "nodeName": "gluteus-medius-right:FJ1419",
+          "vertexCount": 1684,
+          "triangleCount": 3356,
+          "bounds": [
+            [
+              -0.471923828125,
+              0.9884033203125,
+              -0.290283203125
+            ],
+            [
+              -0.18798828125,
+              1.49951171875,
+              -0.022216796875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1420",
+          "conceptId": "FMA22332",
+          "conceptName": "right gluteus minimus",
+          "nodeName": "gluteus-medius-right:FJ1420",
+          "vertexCount": 2106,
+          "triangleCount": 4208,
+          "bounds": [
+            [
+              -0.45751953125,
+              0.97119140625,
+              -0.197509765625
+            ],
+            [
+              -0.21337890625,
+              1.412353515625,
+              -0.021240234375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "hip-adductors-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1402",
+          "conceptId": "FMA22456",
+          "conceptName": "right adductor longus",
+          "nodeName": "hip-adductors-right:FJ1402",
+          "vertexCount": 1308,
+          "triangleCount": 2616,
+          "bounds": [
+            [
+              -0.296630859375,
+              0.11041259765625,
+              -0.06195068359375
+            ],
+            [
+              -0.0537109375,
+              1.02294921875,
+              0.088134765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1401",
+          "conceptId": "FMA22452",
+          "conceptName": "right adductor brevis",
+          "nodeName": "hip-adductors-right:FJ1401",
+          "vertexCount": 734,
+          "triangleCount": 1464,
+          "bounds": [
+            [
+              -0.3104248046875,
+              0.39892578125,
+              -0.0924072265625
+            ],
+            [
+              -0.0728759765625,
+              1.019287109375,
+              0.05517578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1403",
+          "conceptId": "FMA22459",
+          "conceptName": "right adductor magnus",
+          "nodeName": "hip-adductors-right:FJ1403",
+          "vertexCount": 2988,
+          "triangleCount": 5972,
+          "bounds": [
+            [
+              -0.353759765625,
+              -0.30010986328125,
+              -0.1719970703125
+            ],
+            [
+              -0.043212890625,
+              0.9525146484375,
+              0.01263427734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1421",
+          "conceptId": "FMA43883",
+          "conceptName": "right gracilis",
+          "nodeName": "hip-adductors-right:FJ1421",
+          "vertexCount": 1586,
+          "triangleCount": 3172,
+          "bounds": [
+            [
+              -0.22198486328125,
+              -0.605712890625,
+              -0.137664794921875
+            ],
+            [
+              -0.0380859375,
+              1.016357421875,
+              0.07421875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 4
+    },
+    {
+      "structureId": "soleus-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1437",
+          "conceptId": "FMA22558",
+          "conceptName": "right soleus",
+          "nodeName": "soleus-right:FJ1437",
+          "vertexCount": 2211,
+          "triangleCount": 4418,
+          "bounds": [
+            [
+              -0.364990234375,
+              -1.3955078125,
+              -0.2421875
+            ],
+            [
+              -0.1123046875,
+              -0.367431640625,
+              -0.056396484375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "tibialis-anterior-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1439",
+          "conceptId": "FMA22544",
+          "conceptName": "right tibialis anterior",
+          "nodeName": "tibialis-anterior-right:FJ1439",
+          "vertexCount": 1301,
+          "triangleCount": 2510,
+          "bounds": [
+            [
+              -0.3681640625,
+              -1.6201171875,
+              -0.114013671875
+            ],
+            [
+              -0.211181640625,
+              -0.3779296875,
+              0.1279296875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
     },
     {
       "structureId": "gastrocnemius-right",
@@ -1275,14 +3151,14 @@
           "triangleCount": 3842,
           "bounds": [
             [
-              -0.234038130601326,
-              -1.1106410060431233,
-              -0.3005931554470868
+              -0.2340087890625,
+              -1.110595703125,
+              -0.300537109375
             ],
             [
-              -0.06862380715534251,
-              -0.13576635100432718,
-              -0.05146927385201545
+              -0.068603515625,
+              -0.135772705078125,
+              -0.051483154296875
             ]
           ],
           "sourceRole": "muscle",
@@ -1299,14 +3175,14 @@
           "triangleCount": 3052,
           "bounds": [
             [
-              -0.3688141127179794,
-              -1.0792199759320331,
-              -0.325345065612718
+              -0.3687744140625,
+              -1.0791015625,
+              -0.3253173828125
             ],
             [
-              -0.1928431048977944,
-              -0.163634862963812,
-              -0.08943046781488016
+              -0.19287109375,
+              -0.16363525390625,
+              -0.08941650390625
             ]
           ],
           "sourceRole": "muscle",
@@ -1318,8 +3194,8 @@
       "elementCount": 2
     }
   ],
-  "structureCount": 16,
-  "meshCount": 48,
-  "triangleCount": 108520,
+  "structureCount": 44,
+  "meshCount": 118,
+  "triangleCount": 413638,
   "limitations": "Myotendinous clipping, distal quadriceps tapering, and cross-dataset tendon continuity are educational visual adaptations rather than clinically validated anatomy."
 }

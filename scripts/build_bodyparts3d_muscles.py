@@ -4,11 +4,14 @@
 import argparse
 import json
 import math
+import subprocess
+import tempfile
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from build_hra_ligaments import accessor_data, load_glb
 from build_bodyparts3d import (
     TARGET_MAX_Y,
     TARGET_MIN_Y,
@@ -31,6 +34,31 @@ ATTRIBUTION_OUT = OUT_DIR / "ATTRIBUTION.md"
 MUSCLE_SECTION_START = "## BodyParts3D muscles and upper/posterior tendon extractions"
 MUSCLE_SECTION_END = "<!-- /bodyparts3d-muscle-attribution -->"
 EPSILON = 1e-7
+
+
+def compressed_geometry_by_node(glb_path: Path):
+    with tempfile.TemporaryDirectory(prefix="bones-bp3d-muscles-") as directory:
+        decompressed = Path(directory) / "bodyparts3d-muscles.decompressed.glb"
+        subprocess.run(
+            ["node", str(ROOT / "scripts" / "decompress_glb_meshopt.mjs"), str(glb_path), str(decompressed)],
+            cwd=ROOT,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        gltf, binary = load_glb(decompressed)
+    geometry = {}
+    for node in gltf["nodes"]:
+        if "mesh" not in node:
+            continue
+        primitive = gltf["meshes"][node["mesh"]]["primitives"][0]
+        positions = accessor_data(gltf, binary, primitive["attributes"]["POSITION"])
+        indices = accessor_data(gltf, binary, primitive["indices"])
+        geometry[node["name"]] = {
+            "vertexCount": len(positions),
+            "triangleCount": len(indices) // 3,
+            "bounds": bounds_for(positions),
+        }
+    return geometry
 
 
 def muscle_structure_definitions() -> dict[str, dict[str, object]]:
@@ -94,6 +122,97 @@ def muscle_structure_definitions() -> dict[str, dict[str, object]]:
                 {"name": f"{side} semitendinosus", "clip": ("y", -0.18, False)},
                 {"name": f"{side} semimembranosus", "clip": ("y", -0.18, False)},
             ],
+        }
+        definitions[f"pectoralis-major-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"clavicular part of {side} pectoralis major"},
+                {"name": f"sternocostal part of {side} pectoralis major"},
+                {"name": f"abdominal part of {side} pectoralis major"},
+            ],
+        }
+        definitions[f"trapezius-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"descending part of {side} trapezius"},
+                {"name": f"transverse part of {side} trapezius"},
+                {"name": f"ascending part of {side} trapezius"},
+            ],
+        }
+        definitions[f"serratus-anterior-{side}"] = {
+            "role": "muscle",
+            "parts": [{"name": f"{side} serratus anterior"}],
+        }
+        definitions[f"external-oblique-{side}"] = {
+            "role": "muscle",
+            "parts": [{"name": f"{side} external oblique"}],
+        }
+        definitions[f"erector-spinae-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"{side} iliocostalis lumborum"},
+                {"name": f"{side} iliocostalis thoracis"},
+                {"name": f"{side} longissimus thoracis"},
+                {"name": f"{side} spinalis thoracis"},
+            ],
+        }
+        definitions[f"sternocleidomastoid-{side}"] = {
+            "role": "muscle",
+            "parts": [{"name": f"{side} sternocleidomastoid"}],
+        }
+        definitions[f"triceps-brachii-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"long head of {side} triceps brachii"},
+                {"name": f"lateral head of {side} triceps brachii"},
+                {"name": f"medial head of {side} triceps brachii"},
+            ],
+        }
+        definitions[f"forearm-flexors-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"{side} flexor carpi radialis"},
+                {"name": f"{side} flexor digitorum superficialis"},
+                {"name": f"{side} flexor digitorum profundus"},
+            ],
+        }
+        definitions[f"forearm-extensors-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"{side} brachioradialis"},
+                {"name": f"{side} extensor carpi radialis longus"},
+                {"name": f"{side} extensor carpi radialis brevis"},
+                {"name": f"{side} extensor digitorum"},
+                {"name": f"{side} extensor carpi ulnaris"},
+            ],
+        }
+        definitions[f"gluteus-maximus-{side}"] = {
+            "role": "muscle",
+            "parts": [{"name": f"{side} gluteus maximus"}],
+        }
+        definitions[f"gluteus-medius-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"{side} gluteus medius"},
+                {"name": f"{side} gluteus minimus"},
+            ],
+        }
+        definitions[f"hip-adductors-{side}"] = {
+            "role": "muscle",
+            "parts": [
+                {"name": f"{side} adductor longus"},
+                {"name": f"{side} adductor brevis"},
+                {"name": f"{side} adductor magnus"},
+                {"name": f"{side} gracilis"},
+            ],
+        }
+        definitions[f"soleus-{side}"] = {
+            "role": "muscle",
+            "parts": [{"name": f"{side} soleus"}],
+        }
+        definitions[f"tibialis-anterior-{side}"] = {
+            "role": "muscle",
+            "parts": [{"name": f"{side} tibialis anterior"}],
         }
         definitions[f"gastrocnemius-{side}"] = {
             "role": "muscle",
@@ -269,8 +388,8 @@ def clip_mesh_plane(input_vertices, input_indices, axis_name, cut, keep_ge):
 
 
 def taper_quadriceps(vertices, indices, side):
-    tx = 0.258 if side == "left" else -0.258
-    tz = 0.058
+    tx = 0.262 if side == "left" else -0.262
+    tz = 0.032
     shaped = []
     for x, y, z in vertices:
         if y < -0.10:
@@ -313,13 +432,13 @@ def update_attribution():
     existing = ATTRIBUTION_OUT.read_text() if ATTRIBUTION_OUT.exists() else "# Anatomy data attribution\n"
     section = f"""{MUSCLE_SECTION_START}
 
-Deltoid, biceps brachii, rotator cuff, quadriceps, hamstring, and gastrocnemius meshes, together with selected long-head biceps, rotator-cuff, and distal hamstring tendon continuations, are extracted from BodyParts3D 4.0 (`isa_BP3D_4.0_obj_99.zip`), licensed under CC BY 4.0 by The Database Center for Life Science.
+Deltoid, pectoralis major, trapezius, serratus anterior, external oblique, erector spinae, sternocleidomastoid, biceps brachii, triceps brachii, forearm flexor/extensor groups, rotator cuff, gluteal, hip adductor, quadriceps, hamstring, gastrocnemius, soleus, and tibialis anterior meshes, together with selected long-head biceps, rotator-cuff, and distal hamstring tendon continuations, are extracted from BodyParts3D 4.0 (`isa_BP3D_4.0_obj_99.zip`), licensed under CC BY 4.0 by The Database Center for Life Science.
 
 - License: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
 - Dataset: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 - License terms: https://creativecommons.org/licenses/by/4.0/
 
-Adaptations: muscle and myotendinous geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, geometry was split into muscle and tendon portions with exact triangle-plane clipping and closed caps, clipped laterally for rotator-cuff insertions, distally tapered for quadriceps convergence into the Universiti Malaya quadriceps tendon, assigned fiber-aligned texture coordinates for procedural shading, exported as glTF binary, and meshopt-compressed. The quadriceps taper and cross-dataset tendon continuity are educational visual adaptations, not clinically validated anatomy.
+Adaptations: muscle and myotendinous geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, geometry was split into muscle and tendon portions with exact triangle-plane clipping and closed caps, clipped laterally for rotator-cuff insertions, distally tapered for quadriceps convergence into the Universiti Malaya quadriceps tendon, assigned fiber-aligned texture coordinates for procedural shading, exported as glTF binary, simplified to at most 8,000 triangles per high-resolution mesh, and meshopt-compressed. The quadriceps taper and cross-dataset tendon continuity are educational visual adaptations, not clinically validated anatomy.
 
 {MUSCLE_SECTION_END}
 """
@@ -457,7 +576,7 @@ def main():
         })
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    write_compressed_glb(mesh_records, GLB_OUT)
+    write_compressed_glb(mesh_records, GLB_OUT, ["--max-triangles", "8000"])
     GENERATED_TS_OUT.write_text(
         "// Generated by scripts/build_bodyparts3d_muscles.py. Do not edit by hand.\n"
         "export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]> = "
@@ -466,6 +585,13 @@ def main():
     )
     update_attribution()
 
+    compressed_geometry = compressed_geometry_by_node(GLB_OUT)
+    total_triangles = 0
+    for structure in manifest_structures:
+        for element in structure["elements"]:
+            element.update(compressed_geometry[element["nodeName"]])
+            total_triangles += element["triangleCount"]
+
     manifest = {
         "asset": GLB_OUT.name,
         "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
@@ -473,7 +599,7 @@ def main():
         "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
-        "geometryCompression": "EXT_meshopt_compression; positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
+        "geometryCompression": "EXT_meshopt_compression; meshes above 8,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
         "skeletonTransform": {
             "scale": scale,
             "centerX": center_x,
