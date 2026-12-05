@@ -9,6 +9,8 @@ export function AnatomyViewer() {
   const selectedCount = useAnatomyViewerStore((state) => state.selectedIds.length);
   const hiddenCount = useAnatomyViewerStore((state) => state.hiddenIds.length);
   const viewMode = useAnatomyViewerStore((state) => state.viewMode);
+  const superficialMuscleMode = useAnatomyViewerStore((state) => state.superficialMuscleMode);
+  const showAttachments = useAnatomyViewerStore((state) => state.showAttachments);
 
   return (
     <div id="anatomy-viewer-shell" className="relative h-full min-h-0 w-full overflow-hidden bg-background">
@@ -28,6 +30,14 @@ export function AnatomyViewer() {
             <div className="rounded-full border border-border bg-panel/88 px-2.5 py-1 font-heading text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
               {hiddenCount} hidden
             </div>
+          ) : null}
+          {superficialMuscleMode !== "solid" ? (
+            <div className="rounded-full border border-primary/30 bg-primary/12 px-2.5 py-1 font-heading text-[9px] uppercase tracking-[0.1em] text-primary">
+              {superficialMuscleMode === "faded" ? "Outer faded" : "Outer hidden"}
+            </div>
+          ) : null}
+          {showAttachments ? (
+            <div className="rounded-full border border-primary/30 bg-primary/12 px-2.5 py-1 font-heading text-[9px] uppercase tracking-[0.1em] text-primary">Attachments</div>
           ) : null}
           {viewMode !== "normal" ? (
             <div className="rounded-full border border-primary/30 bg-primary/12 px-2.5 py-1 font-heading text-[9px] uppercase tracking-[0.1em] text-primary">

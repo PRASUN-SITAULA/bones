@@ -1,4 +1,5 @@
 import { Bookmark, Bone, CircleDot, Move3d, X } from "lucide-react";
+import { muscleLayerForStructure } from "@/features/anatomy/data/muscle-layers";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
 import { AttachmentView } from "@/features/anatomy/components/attachment-view";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -183,6 +184,7 @@ export function StructureDetails() {
             ) : null}
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               <StructureTypeBadge structure={structure} />
+              {muscleLayerForStructure(structure) ? <span className="rounded-full border border-border px-2 py-1 text-[10px] text-muted-foreground">{muscleLayerForStructure(structure)}</span> : null}
               <span className="rounded-full border border-border px-2 py-1 text-[10px] text-muted-foreground">{structure.region}</span>
               <span className="rounded-full border border-border px-2 py-1 text-[10px] capitalize text-muted-foreground">
                 {structure.side ?? "bilateral"}

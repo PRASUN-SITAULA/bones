@@ -65,4 +65,6 @@ export interface CameraRequest {
 }
 
 export type LabelMode = "off" | "selected" | "all";
+export type MuscleLayer = "superficial" | "deep";
+export type SuperficialMuscleMode = "solid" | "faded" | "hidden";
 export type ViewMode = "normal" | "xray" | "isolated";

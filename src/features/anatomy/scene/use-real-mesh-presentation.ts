@@ -12,7 +12,10 @@ function presentationStateChanged(state: AnatomyState, previous: AnatomyState) {
     || state.activeRegionId !== previous.activeRegionId
     || state.viewMode !== previous.viewMode
     || state.layerVisibility !== previous.layerVisibility
-    || state.hoveredId !== previous.hoveredId;
+    || state.hoveredId !== previous.hoveredId
+    || state.muscleLayerVisibility !== previous.muscleLayerVisibility
+    || state.superficialMuscleMode !== previous.superficialMuscleMode
+    || state.showAttachments !== previous.showAttachments;
 }
 
 export function useRealMeshPresentation(entries: RealMeshEntry[]) {

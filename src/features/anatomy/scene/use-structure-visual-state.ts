@@ -1,4 +1,5 @@
 import type { ThreeEvent } from "@react-three/fiber";
+import { muscleLayerForStructure } from "@/features/anatomy/data/muscle-layers";
 import { ANATOMY_SELECTION_COLOR, getStructureOpacity } from "@/features/anatomy/scene/visual-presentation";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -10,9 +11,19 @@ export function useStructureVisualState(structure: AnatomicalStructure) {
   const related = useAnatomyViewerStore((state) => !state.selectedIds.includes(structure.id)
     && state.selectedIds.some((selectedId) => structureById.get(selectedId)?.relatedStructures.includes(structure.id)));
   const hidden = useAnatomyViewerStore((state) => state.hiddenIds.includes(structure.id));
-  const layerVisible = useAnatomyViewerStore((state) => state.layerVisibility[structure.type]);
+  const layerVisible = useAnatomyViewerStore((state) => {
+    if (!state.layerVisibility[structure.type]) return false;
+    const muscleLayer = muscleLayerForStructure(structure);
+    if (!muscleLayer) return true;
+    if (!state.muscleLayerVisibility[muscleLayer]) return false;
+    return !(muscleLayer === "superficial" && state.superficialMuscleMode === "hidden");
+  });
   const isolatedVisible = useAnatomyViewerStore((state) => !state.isolatedId || state.isolatedId === structure.id);
-  const opacity = useAnatomyViewerStore((state) => getStructureOpacity(structure, state.viewMode, state.activeRegionId));
+  const opacity = useAnatomyViewerStore((state) => {
+    const value = getStructureOpacity(structure, state.viewMode, state.activeRegionId);
+    const muscleLayer = muscleLayerForStructure(structure);
+    return muscleLayer === "superficial" && state.superficialMuscleMode === "faded" && !state.selectedIds.includes(structure.id) ? value * 0.22 : value;
+  });
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
 

@@ -34,13 +34,18 @@ export function applyRealMeshPresentation(
   entry.material.opacity = opacity;
   entry.material.transparent = transparent;
   entry.material.depthWrite = !transparent;
-  entry.material.depthTest = opacity >= 0.99;
+  entry.material.depthTest = state.viewMode === "xray" ? opacity >= 0.99 : true;
+  const attachmentColor = presentation.attachmentRole === "origin"
+    ? "#67D5B0"
+    : presentation.attachmentRole === "insertion"
+      ? "#E6B76A"
+      : presentation.attachmentRole === "tendon"
+        ? "#65B8FF"
+        : null;
   entry.material.emissive.set(
     presentation.selected
       ? ANATOMY_SELECTION_COLOR
-      : hovered || presentation.related
-        ? baseColor
-        : "#000000",
+      : attachmentColor ?? (hovered || presentation.related ? baseColor : "#000000"),
   );
-  entry.material.emissiveIntensity = presentation.selected ? 0.32 : hovered || presentation.related ? 0.18 : 0;
+  entry.material.emissiveIntensity = presentation.selected ? 0.32 : attachmentColor ? 0.24 : hovered || presentation.related ? 0.18 : 0;
 }

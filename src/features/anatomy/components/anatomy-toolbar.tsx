@@ -7,9 +7,11 @@ import {
   Bone,
   BicepsFlexed,
   Camera,
+  Crosshair,
   Eye,
   EyeOff,
   Focus,
+  Layers,
   Link,
   Maximize,
   Minimize,
@@ -84,6 +86,10 @@ export function AnatomyToolbar() {
   const hiddenIds = useAnatomyViewerStore((state) => state.hiddenIds);
   const hideSelectedStructures = useAnatomyViewerStore((state) => state.hideSelectedStructures);
   const restoreHiddenStructures = useAnatomyViewerStore((state) => state.restoreHiddenStructures);
+  const superficialMuscleMode = useAnatomyViewerStore((state) => state.superficialMuscleMode);
+  const cycleSuperficialMuscleMode = useAnatomyViewerStore((state) => state.cycleSuperficialMuscleMode);
+  const showAttachments = useAnatomyViewerStore((state) => state.showAttachments);
+  const toggleShowAttachments = useAnatomyViewerStore((state) => state.toggleShowAttachments);
 
   useEffect(() => {
     const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -160,6 +166,13 @@ export function AnatomyToolbar() {
               {button.icon}
             </ToolbarButton>
           ))}
+          <ToolbarButton
+            label={superficialMuscleMode === "solid" ? "Fade outer muscles" : superficialMuscleMode === "faded" ? "Hide outer muscles" : "Show outer muscles solid"}
+            active={superficialMuscleMode !== "solid"}
+            onClick={cycleSuperficialMuscleMode}
+          >
+            <Layers className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
         </div>
 
         <Separator orientation="vertical" className="mx-1 h-6" />
@@ -171,6 +184,9 @@ export function AnatomyToolbar() {
             onClick={() => setLabelMode(nextLabelMode(labelMode))}
           >
             {labelMode === "all" ? <Tags className="size-3.5" aria-hidden="true" /> : <Tag className="size-3.5" aria-hidden="true" />}
+          </ToolbarButton>
+          <ToolbarButton label={showAttachments ? "Hide 3D attachments" : "Show 3D attachments"} active={showAttachments} onClick={toggleShowAttachments}>
+            <Crosshair className="size-3.5" aria-hidden="true" />
           </ToolbarButton>
           <ToolbarButton label="Normal view" active={viewMode === "normal"} onClick={() => chooseViewMode("normal")}>
             <Eye className="size-3.5" aria-hidden="true" />

@@ -1,5 +1,7 @@
 import { Crosshair } from "lucide-react";
+import { structureById, STRUCTURE_TYPE_COLORS } from "@/features/anatomy/data/mock-structures";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
+import { Switch } from "@/components/ui/switch";
 import type { AnatomicalStructure, AttachmentPoint } from "@/features/anatomy/types/anatomy";
 
 function AttachmentCard({
@@ -34,6 +36,8 @@ function AttachmentCard({
 export function AttachmentView({ structure }: { structure: AnatomicalStructure }) {
   const focusPosition = useAnatomyViewerStore((state) => state.focusPosition);
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
+  const showAttachments = useAnatomyViewerStore((state) => state.showAttachments);
+  const setShowAttachments = useAnatomyViewerStore((state) => state.setShowAttachments);
   const attachments = structure.attachmentPoints ?? [];
   const origin = attachments.find((attachment) => attachment.kind === "origin");
   const insertion = attachments.find((attachment) => attachment.kind === "insertion");
@@ -43,6 +47,7 @@ export function AttachmentView({ structure }: { structure: AnatomicalStructure }
     if (!state.selectedIds.includes(attachment.structureId)) {
       selectStructure(attachment.structureId, { additive: true });
     }
+    setShowAttachments(true);
     focusPosition(attachment.position, 0.72);
   };
 
@@ -57,8 +62,23 @@ export function AttachmentView({ structure }: { structure: AnatomicalStructure }
     );
   }
 
+  const linkedIds = Array.from(new Set([
+    ...structure.relatedStructures,
+    ...attachments.map((attachment) => attachment.structureId),
+  ]));
+  const linkedStructures = linkedIds
+    .map((id) => structureById.get(id))
+    .filter((candidate): candidate is AnatomicalStructure => Boolean(candidate));
+
   return (
     <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-secondary/25 p-3">
+        <div>
+          <div className="text-xs font-medium text-foreground">3D attachment overlay</div>
+          <div className="mt-0.5 text-[10px] text-muted-foreground">Highlights bone footprints, tendon path, and linked structures in 3D</div>
+        </div>
+        <Switch checked={showAttachments} onCheckedChange={setShowAttachments} size="sm" aria-label="Toggle 3D attachment overlay" />
+      </div>
       <div className="rounded-xl border border-border bg-background/30 p-4">
         <div className="mb-3 flex items-center justify-between">
           <span className="micro-heading">Attachment diagram</span>
@@ -101,6 +121,17 @@ export function AttachmentView({ structure }: { structure: AnatomicalStructure }
           <AttachmentCard key={attachment.id} attachment={attachment} onView={viewAttachment} />
         ))}
       </div>
+      <section className="rounded-lg border border-border bg-secondary/25 p-3">
+        <div className="micro-heading">Tendon path & linked structures</div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {linkedStructures.map((linked) => (
+            <button key={linked.id} type="button" className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background/40 px-2 py-1 text-[10px] text-muted-foreground hover:bg-muted hover:text-foreground" onClick={() => selectStructure(linked.id, { focus: true })}>
+              <span className="size-1.5 rounded-full" style={{ backgroundColor: STRUCTURE_TYPE_COLORS[linked.type] }} />
+              {linked.name}
+            </button>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

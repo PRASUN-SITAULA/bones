@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronRight, Layers } from "lucide-react";
+import { muscleLayerForStructure } from "@/features/anatomy/data/muscle-layers";
 import { ANATOMICAL_STRUCTURES, STRUCTURE_TYPE_COLORS } from "@/features/anatomy/data/mock-structures";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { StructureType } from "@/features/anatomy/types/anatomy";
@@ -10,7 +11,7 @@ const SYSTEM_ORDER: { type: StructureType; label: string; description: string }[
   { type: "bone", label: "Skeletal system", description: "Bones and bone groups" },
   { type: "ligament", label: "Ligament system", description: "Joint-stabilizing ligaments" },
   { type: "tendon", label: "Tendons", description: "Muscle-to-bone connectors" },
-  { type: "muscle", label: "Muscles", description: "Selected schematic muscle volumes" },
+  { type: "muscle", label: "Muscles", description: "Superficial & deep muscular layers" },
   { type: "joint", label: "Joints", description: "Major articular regions" },
   { type: "cartilage", label: "Cartilage", description: "Menisci and cartilage structures" },
 ];
@@ -22,6 +23,10 @@ export function AnatomySystems() {
   const showAllLayers = useAnatomyViewerStore((state) => state.showAllLayers);
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const selectedIds = useAnatomyViewerStore((state) => state.selectedIds);
+  const muscleLayerVisibility = useAnatomyViewerStore((state) => state.muscleLayerVisibility);
+  const setMuscleLayerVisibility = useAnatomyViewerStore((state) => state.setMuscleLayerVisibility);
+  const superficialMuscleMode = useAnatomyViewerStore((state) => state.superficialMuscleMode);
+  const setSuperficialMuscleMode = useAnatomyViewerStore((state) => state.setSuperficialMuscleMode);
 
   const toggleExpanded = (type: StructureType) => {
     setExpandedTypes((current) => {
@@ -72,6 +77,26 @@ export function AnatomySystems() {
                 aria-label={`Toggle ${system.label}`}
               />
             </div>
+            {system.type === "muscle" && open ? (
+              <div className="space-y-2 border-t border-border bg-background/25 p-2">
+                <div className="micro-heading">Muscle dissection</div>
+                <div className="flex gap-1">
+                  {(["superficial", "deep"] as const).map((layer) => {
+                    const count = structures.filter((structure) => muscleLayerForStructure(structure) === layer).length;
+                    return (
+                      <button key={layer} type="button" className={cn("flex-1 cursor-pointer rounded-md border border-border px-2 py-1 text-[10px] capitalize text-muted-foreground hover:bg-muted", muscleLayerVisibility[layer] && "border-primary/35 bg-primary/10 text-primary")} onClick={() => setMuscleLayerVisibility(layer, !muscleLayerVisibility[layer])}>
+                        {layer} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="grid grid-cols-3 rounded-md border border-border p-0.5">
+                  {(["solid", "faded", "hidden"] as const).map((mode) => (
+                    <button key={mode} type="button" className={cn("cursor-pointer rounded px-1.5 py-1 text-[10px] capitalize text-muted-foreground", superficialMuscleMode === mode && "bg-primary/15 text-primary")} onClick={() => setSuperficialMuscleMode(mode)}>{mode}</button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             {open ? (
               <div className="max-h-56 space-y-0.5 overflow-y-auto border-t border-border p-1.5 scrollbar-thin">
                 {structures.map((structure) => (

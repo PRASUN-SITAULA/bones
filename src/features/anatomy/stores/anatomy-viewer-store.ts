@@ -8,7 +8,9 @@ import type {
   CameraRequest,
   CameraView,
   LabelMode,
+  MuscleLayer,
   StructureType,
+  SuperficialMuscleMode,
   Vec3,
   ViewMode,
 } from "@/features/anatomy/types/anatomy";
@@ -64,6 +66,9 @@ interface AnatomyViewerState {
   hiddenIds: string[];
   isolatedId: string | null;
   layerVisibility: Record<StructureType, boolean>;
+  muscleLayerVisibility: Record<MuscleLayer, boolean>;
+  superficialMuscleMode: SuperficialMuscleMode;
+  showAttachments: boolean;
   labelMode: LabelMode;
   viewMode: ViewMode;
   cameraRequest: CameraRequest | null;
@@ -89,6 +94,12 @@ interface AnatomyViewerState {
   clearIsolation: () => void;
   toggleLayerVisibility: (type: StructureType) => void;
   setLayerVisibility: (type: StructureType, visible: boolean) => void;
+  setMuscleLayerVisibility: (layer: MuscleLayer, visible: boolean) => void;
+  setSuperficialMuscleMode: (mode: SuperficialMuscleMode) => void;
+  cycleSuperficialMuscleMode: () => void;
+  setShowAttachments: (enabled: boolean) => void;
+  toggleShowAttachments: () => void;
+
   showAllLayers: () => void;
   setLabelMode: (mode: LabelMode) => void;
   setViewMode: (mode: ViewMode) => void;
@@ -145,6 +156,9 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   hiddenIds: [],
   isolatedId: null,
   layerVisibility: initialLayerVisibility,
+  muscleLayerVisibility: { superficial: true, deep: true },
+  superficialMuscleMode: "solid",
+  showAttachments: false,
   labelMode: "selected",
   viewMode: "normal",
   cameraRequest: null,
@@ -231,12 +245,40 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
       },
     })),
 
+  setMuscleLayerVisibility: (layer, visible) =>
+    set((state) => ({
+      muscleLayerVisibility: { ...state.muscleLayerVisibility, [layer]: visible },
+      layerVisibility: visible && !state.layerVisibility.muscle ? { ...state.layerVisibility, muscle: true } : state.layerVisibility,
+      superficialMuscleMode: layer === "superficial"
+        ? visible
+          ? state.superficialMuscleMode === "hidden" ? "solid" : state.superficialMuscleMode
+          : "hidden"
+        : state.superficialMuscleMode,
+    })),
+
+  setSuperficialMuscleMode: (mode) =>
+    set((state) => ({
+      superficialMuscleMode: mode,
+      muscleLayerVisibility: { ...state.muscleLayerVisibility, superficial: mode !== "hidden" },
+      layerVisibility: mode !== "solid" && !state.layerVisibility.muscle ? { ...state.layerVisibility, muscle: true } : state.layerVisibility,
+    })),
+
+  cycleSuperficialMuscleMode: () => {
+    const current = get().superficialMuscleMode;
+    get().setSuperficialMuscleMode(current === "solid" ? "faded" : current === "faded" ? "hidden" : "solid");
+  },
+
+  setShowAttachments: (enabled) => set({ showAttachments: enabled }),
+  toggleShowAttachments: () => set((state) => ({ showAttachments: !state.showAttachments })),
+
   showAllLayers: () =>
     set({
       layerVisibility: allLayersVisible,
       hiddenIds: [],
       isolatedId: null,
       viewMode: "normal",
+      muscleLayerVisibility: { superficial: true, deep: true },
+      superficialMuscleMode: "solid",
     }),
 
   setLabelMode: (mode) => set({ labelMode: mode }),

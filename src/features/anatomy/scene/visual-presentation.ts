@@ -1,6 +1,7 @@
 import { regionById } from "@/features/anatomy/data/mock-regions";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
-import type { AnatomicalStructure, StructureType, ViewMode } from "@/features/anatomy/types/anatomy";
+import { muscleLayerForStructure } from "@/features/anatomy/data/muscle-layers";
+import type { AnatomicalStructure, MuscleLayer, StructureType, SuperficialMuscleMode, ViewMode } from "@/features/anatomy/types/anatomy";
 
 export const ANATOMY_SELECTION_COLOR = "#65B8FF";
 
@@ -11,6 +12,9 @@ export interface AnatomyVisualSnapshot {
   activeRegionId: string;
   viewMode: ViewMode;
   layerVisibility: Record<StructureType, boolean>;
+  muscleLayerVisibility: Record<MuscleLayer, boolean>;
+  superficialMuscleMode: SuperficialMuscleMode;
+  showAttachments: boolean;
 }
 
 export interface StructureVisualPresentation {
@@ -21,6 +25,7 @@ export interface StructureVisualPresentation {
   related: boolean;
   baseColor: string;
   opacity: number;
+  attachmentRole?: "origin" | "insertion" | "tendon" | null;
 }
 
 export function getStructureOpacity(
@@ -53,8 +58,20 @@ export function getStructureVisualPresentation(
   const related = !selected
     && state.selectedIds.some((selectedId) => structureById.get(selectedId)?.relatedStructures.includes(structure.id));
   const baseColor = selected ? ANATOMY_SELECTION_COLOR : STRUCTURE_TYPE_COLORS[structure.type];
-  const opacity = getStructureOpacity(structure, state.viewMode, state.activeRegionId);
-  const visible = layerVisible && !hidden && (!state.isolatedId || state.isolatedId === structure.id);
+  const muscleLayer = muscleLayerForStructure(structure);
+  let opacity = getStructureOpacity(structure, state.viewMode, state.activeRegionId);
+  let visible = layerVisible && !hidden && (!state.isolatedId || state.isolatedId === structure.id);
+  if (muscleLayer && !state.muscleLayerVisibility[muscleLayer]) visible = false;
+  if (muscleLayer === "superficial" && state.superficialMuscleMode === "hidden") visible = false;
+  if (muscleLayer === "superficial" && state.superficialMuscleMode === "faded" && !selected) opacity *= 0.22;
 
-  return { visible, selected, hidden, layerVisible, related, baseColor, opacity };
+  let attachmentRole: StructureVisualPresentation["attachmentRole"] = null;
+  const primary = state.selectedIds.length > 0 ? structureById.get(state.selectedIds[0]) : undefined;
+  if (!selected && state.showAttachments && primary) {
+    if (primary.attachmentPoints?.some((attachment) => attachment.kind === "origin" && attachment.structureId === structure.id)) attachmentRole = "origin";
+    else if (primary.attachmentPoints?.some((attachment) => attachment.kind === "insertion" && attachment.structureId === structure.id)) attachmentRole = "insertion";
+    else if (structure.type === "tendon" && primary.relatedStructures.includes(structure.id)) attachmentRole = "tendon";
+  }
+
+  return { visible, selected, hidden, layerVisible, related, baseColor, opacity, attachmentRole };
 }

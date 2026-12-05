@@ -155,6 +155,9 @@ function AnatomyContactShadows() {
       state.hiddenIds.join(","),
       state.isolatedId ?? "",
       Object.entries(state.layerVisibility).map(([type, visible]) => `${type}:${visible}`).join(","),
+      state.muscleLayerVisibility.superficial,
+      state.muscleLayerVisibility.deep,
+      state.superficialMuscleMode,
     ].join("|"));
 
   return (
