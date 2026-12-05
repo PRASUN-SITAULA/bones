@@ -249,16 +249,6 @@ function sidedSoftTissueSpecs(baseId: string, side: StructureSide): PrimitiveSpe
       ];
     case "biceps-muscle":
       return [{ kind: "capsule", from: p(side, 0.57, 2.36, 0), to: p(side, 0.67, 1.82, -0.02), radius: 0.105, opacity: 0.68 }];
-    case "quadriceps-muscle":
-      return [
-        { kind: "capsule", from: p(side, 0.28, 0.68, 0.1), to: p(side, 0.3, -0.25, 0.13), radius: 0.14, opacity: 0.6 },
-        { kind: "capsule", from: p(side, 0.39, 0.62, 0.04), to: p(side, 0.37, -0.26, 0.08), radius: 0.09, opacity: 0.52 },
-      ];
-    case "hamstrings":
-      return [
-        { kind: "capsule", from: p(side, 0.25, 0.72, -0.11), to: p(side, 0.25, -0.28, -0.14), radius: 0.105, opacity: 0.56 },
-        { kind: "capsule", from: p(side, 0.39, 0.68, -0.1), to: p(side, 0.4, -0.33, -0.12), radius: 0.085, opacity: 0.52 },
-      ];
     case "gastrocnemius":
       return [
         { kind: "capsule", from: p(side, 0.2, -0.48, -0.13), to: p(side, 0.22, -1.15, -0.19), radius: 0.095, opacity: 0.56 },
@@ -371,6 +361,11 @@ export const KNEE_MOVING_BASE_IDS = new Set([
   "gastrocnemius",
   "soleus",
   "tibialis-anterior",
+  "abductor-hallucis",
+  "flexor-digitorum-brevis",
+  "abductor-digiti-minimi-foot",
+  "hallucis-deep-muscles",
+  "foot-lumbricals-interossei",
   "ankle-joint",
   "meniscus",
 ]);

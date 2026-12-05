@@ -63,166 +63,80 @@ def compressed_geometry_by_node(glb_path: Path):
 
 def muscle_structure_definitions() -> dict[str, dict[str, object]]:
     definitions = {}
+    hamstring_clip = ("y", -0.20, True)
     for side in ("left", "right"):
         lateral_cut = ("x", 0.43, True) if side == "left" else ("x", -0.43, False)
-        definitions[f"deltoid-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"clavicular part of {side} deltoid"},
-                {"name": f"acromial part of {side} deltoid"},
-                {"name": f"spinal part of {side} deltoid"},
-            ],
-        }
-        definitions[f"biceps-muscle-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"long head of {side} biceps brachii", "clip": ("y", 2.45, False)},
-                {"name": f"short head of {side} biceps brachii"},
-            ],
-        }
-        definitions[f"biceps-tendon-{side}"] = {
-            "role": "tendon",
-            "parts": [
-                {"name": f"long head of {side} biceps brachii", "clip": ("y", 2.43, True)},
-            ],
-        }
-        definitions[f"rotator-cuff-{side}"] = {
-            "role": "tendon",
-            "parts": [
-                {"name": f"{side} supraspinatus", "clip": lateral_cut},
-                {"name": f"{side} infraspinatus muscle", "clip": lateral_cut},
-                {"name": f"{side} teres minor", "clip": lateral_cut},
-                {"name": f"{side} subscapularis", "clip": lateral_cut},
-            ],
-        }
-        definitions[f"quadriceps-muscle-{side}"] = {
-            "role": "muscle",
-            "taperQuadriceps": True,
-            "parts": [
-                {"name": f"{side} rectus femoris"},
-                {"name": f"{side} vastus lateralis"},
-                {"name": f"{side} vastus medialis"},
-                {"name": f"{side} vastus intermedius"},
-            ],
-        }
-        definitions[f"hamstrings-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"long head of {side} biceps femoris", "clip": ("y", -0.20, True)},
-                {"name": f"short head of {side} biceps femoris", "clip": ("y", -0.20, True)},
-                {"name": f"{side} semitendinosus", "clip": ("y", -0.20, True)},
-                {"name": f"{side} semimembranosus", "clip": ("y", -0.20, True)},
-            ],
-        }
-        definitions[f"hamstring-tendons-{side}"] = {
-            "role": "tendon",
-            "parts": [
-                {"name": f"long head of {side} biceps femoris", "clip": ("y", -0.18, False)},
-                {"name": f"short head of {side} biceps femoris", "clip": ("y", -0.18, False)},
-                {"name": f"{side} semitendinosus", "clip": ("y", -0.18, False)},
-                {"name": f"{side} semimembranosus", "clip": ("y", -0.18, False)},
-            ],
-        }
-        definitions[f"pectoralis-major-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"clavicular part of {side} pectoralis major"},
-                {"name": f"sternocostal part of {side} pectoralis major"},
-                {"name": f"abdominal part of {side} pectoralis major"},
-            ],
-        }
-        definitions[f"trapezius-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"descending part of {side} trapezius"},
-                {"name": f"transverse part of {side} trapezius"},
-                {"name": f"ascending part of {side} trapezius"},
-            ],
-        }
-        definitions[f"serratus-anterior-{side}"] = {
-            "role": "muscle",
-            "parts": [{"name": f"{side} serratus anterior"}],
-        }
-        definitions[f"external-oblique-{side}"] = {
-            "role": "muscle",
-            "parts": [{"name": f"{side} external oblique"}],
-        }
-        definitions[f"erector-spinae-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"{side} iliocostalis lumborum"},
-                {"name": f"{side} iliocostalis thoracis"},
-                {"name": f"{side} longissimus thoracis"},
-                {"name": f"{side} spinalis thoracis"},
-            ],
-        }
-        definitions[f"sternocleidomastoid-{side}"] = {
-            "role": "muscle",
-            "parts": [{"name": f"{side} sternocleidomastoid"}],
-        }
-        definitions[f"triceps-brachii-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"long head of {side} triceps brachii"},
-                {"name": f"lateral head of {side} triceps brachii"},
-                {"name": f"medial head of {side} triceps brachii"},
-            ],
-        }
-        definitions[f"forearm-flexors-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"{side} flexor carpi radialis"},
-                {"name": f"{side} flexor digitorum superficialis"},
-                {"name": f"{side} flexor digitorum profundus"},
-            ],
-        }
-        definitions[f"forearm-extensors-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"{side} brachioradialis"},
-                {"name": f"{side} extensor carpi radialis longus"},
-                {"name": f"{side} extensor carpi radialis brevis"},
-                {"name": f"{side} extensor digitorum"},
-                {"name": f"{side} extensor carpi ulnaris"},
-            ],
-        }
-        definitions[f"gluteus-maximus-{side}"] = {
-            "role": "muscle",
-            "parts": [{"name": f"{side} gluteus maximus"}],
-        }
-        definitions[f"gluteus-medius-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"{side} gluteus medius"},
-                {"name": f"{side} gluteus minimus"},
-            ],
-        }
-        definitions[f"hip-adductors-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"{side} adductor longus"},
-                {"name": f"{side} adductor brevis"},
-                {"name": f"{side} adductor magnus"},
-                {"name": f"{side} gracilis"},
-            ],
-        }
-        definitions[f"soleus-{side}"] = {
-            "role": "muscle",
-            "parts": [{"name": f"{side} soleus"}],
-        }
-        definitions[f"tibialis-anterior-{side}"] = {
-            "role": "muscle",
-            "parts": [{"name": f"{side} tibialis anterior"}],
-        }
-        definitions[f"gastrocnemius-{side}"] = {
-            "role": "muscle",
-            "parts": [
-                {"name": f"medial head of {side} gastrocnemius"},
-                {"name": f"lateral head of {side} gastrocnemius"},
-            ],
-        }
-    return definitions
 
+        def add(base_id, part_names, role="muscle", clips=None, taper=False):
+            clip_values = clips or [None] * len(part_names)
+            definitions[f"{base_id}-{side}"] = {
+                "role": role,
+                **({"taperQuadriceps": True} if taper else {}),
+                "parts": [
+                    {"name": name.format(side=side), **({"clip": clip} if clip else {})}
+                    for name, clip in zip(part_names, clip_values)
+                ],
+            }
+
+        add("deltoid", ["clavicular part of {side} deltoid", "acromial part of {side} deltoid", "spinal part of {side} deltoid"])
+        add("biceps-muscle", ["long head of {side} biceps brachii", "short head of {side} biceps brachii"], clips=[("y", 2.45, False), None])
+        add("biceps-tendon", ["long head of {side} biceps brachii"], role="tendon", clips=[("y", 2.43, True)])
+        add("rotator-cuff", ["{side} supraspinatus", "{side} infraspinatus muscle", "{side} teres minor", "{side} subscapularis"], role="tendon", clips=[lateral_cut] * 4)
+
+        for base_id, muscle in [
+            ("rectus-femoris", "rectus femoris"),
+            ("vastus-lateralis", "vastus lateralis"),
+            ("vastus-medialis", "vastus medialis"),
+            ("vastus-intermedius", "vastus intermedius"),
+        ]:
+            add(base_id, ["{side} " + muscle], taper=True)
+
+        add("biceps-femoris", ["long head of {side} biceps femoris", "short head of {side} biceps femoris"], clips=[hamstring_clip, hamstring_clip])
+        add("semitendinosus", ["{side} semitendinosus"], clips=[hamstring_clip])
+        add("semimembranosus", ["{side} semimembranosus"], clips=[hamstring_clip])
+        add("hamstring-tendons", ["long head of {side} biceps femoris", "short head of {side} biceps femoris", "{side} semitendinosus", "{side} semimembranosus"], role="tendon", clips=[("y", -0.18, False)] * 4)
+
+        add("pectoralis-major", ["clavicular part of {side} pectoralis major", "sternocostal part of {side} pectoralis major", "abdominal part of {side} pectoralis major"])
+        add("trapezius", ["descending part of {side} trapezius", "transverse part of {side} trapezius", "ascending part of {side} trapezius"])
+        add("serratus-anterior", ["{side} serratus anterior"])
+        add("external-oblique", ["{side} external oblique"])
+        add("iliocostalis", ["{side} iliocostalis lumborum", "{side} iliocostalis thoracis"])
+        add("longissimus-thoracis", ["{side} longissimus thoracis"])
+        add("spinalis-thoracis", ["{side} spinalis thoracis"])
+        add("sternocleidomastoid", ["{side} sternocleidomastoid"])
+        add("triceps-brachii", ["long head of {side} triceps brachii", "lateral head of {side} triceps brachii", "medial head of {side} triceps brachii"])
+
+        add("flexor-carpi-radialis", ["{side} flexor carpi radialis"])
+        add("flexor-digitorum-superficialis", ["{side} flexor digitorum superficialis"])
+        add("flexor-digitorum-profundus", ["{side} flexor digitorum profundus"])
+        add("brachioradialis", ["{side} brachioradialis"])
+        add("extensor-carpi-radialis-longus", ["{side} extensor carpi radialis longus"])
+        add("extensor-carpi-radialis-brevis", ["{side} extensor carpi radialis brevis"])
+        add("extensor-digitorum", ["{side} extensor digitorum"])
+        add("extensor-carpi-ulnaris", ["{side} extensor carpi ulnaris"])
+
+        add("gluteus-maximus", ["{side} gluteus maximus"])
+        add("gluteus-medius", ["{side} gluteus medius"])
+        add("gluteus-minimus", ["{side} gluteus minimus"])
+        add("adductor-longus", ["{side} adductor longus"])
+        add("adductor-brevis", ["{side} adductor brevis"])
+        add("adductor-magnus", ["{side} adductor magnus"])
+        add("gracilis", ["{side} gracilis"])
+        add("soleus", ["{side} soleus"])
+        add("tibialis-anterior", ["{side} tibialis anterior"])
+        add("gastrocnemius", ["medial head of {side} gastrocnemius", "lateral head of {side} gastrocnemius"])
+
+        add("thenar-muscles", ["{side} abductor pollicis brevis", "{side} flexor pollicis brevis", "{side} opponens pollicis", "oblique head of {side} adductor pollicis", "transverse head of {side} adductor pollicis"])
+        add("hypothenar-muscles", ["abductor digiti minimi of {side} hand", "flexor digiti minimi brevis of {side} hand", "opponens digiti minimi of {side} hand"])
+        add("hand-lumbricals", ["set of lumbricals of {side} hand"])
+        add("hand-interossei", ["set of dorsal interossei of {side} hand", "set of palmar interossei of {side} hand"])
+
+        add("abductor-hallucis", ["{side} abductor hallucis"])
+        add("flexor-digitorum-brevis", ["{side} flexor digitorum brevis"])
+        add("abductor-digiti-minimi-foot", ["abductor digiti minimi of {side} foot"])
+        add("hallucis-deep-muscles", ["medial head of {side} flexor hallucis brevis", "lateral head of {side} flexor hallucis brevis", "oblique head of {side} adductor hallucis", "transverse head of {side} adductor hallucis", "{side} extensor hallucis brevis"])
+        add("foot-lumbricals-interossei", ["first lumbrical of {side} foot", "second lumbrical of {side} foot", "third lumbrical of {side} foot", "fourth lumbrical of {side} foot", "first plantar interosseous of {side} foot", "second plantar interosseous of {side} foot", "third plantar interosseous of {side} foot"])
+    return definitions
 
 def resolve_muscle_elements(name_to_concepts, concept_elements):
     definitions = muscle_structure_definitions()
@@ -438,7 +352,7 @@ Deltoid, pectoralis major, trapezius, serratus anterior, external oblique, erect
 - Dataset: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 - License terms: https://creativecommons.org/licenses/by/4.0/
 
-Adaptations: muscle and myotendinous geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, geometry was split into muscle and tendon portions with exact triangle-plane clipping and closed caps, clipped laterally for rotator-cuff insertions, distally tapered for quadriceps convergence into the Universiti Malaya quadriceps tendon, assigned fiber-aligned texture coordinates for procedural shading, exported as glTF binary, simplified to at most 8,000 triangles per high-resolution mesh, and meshopt-compressed. The quadriceps taper and cross-dataset tendon continuity are educational visual adaptations, not clinically validated anatomy.
+Adaptations: muscle and myotendinous geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, geometry was split into muscle and tendon portions with exact triangle-plane clipping and closed caps, clipped laterally for rotator-cuff insertions, distally tapered for quadriceps convergence into the Universiti Malaya quadriceps tendon, assigned fiber-aligned texture coordinates for procedural shading, exported as glTF binary, simplified to at most 6,000 triangles per high-resolution mesh, and meshopt-compressed. The quadriceps taper and cross-dataset tendon continuity are educational visual adaptations, not clinically validated anatomy.
 
 {MUSCLE_SECTION_END}
 """
@@ -576,7 +490,7 @@ def main():
         })
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    write_compressed_glb(mesh_records, GLB_OUT, ["--max-triangles", "8000"])
+    write_compressed_glb(mesh_records, GLB_OUT, ["--max-triangles", "6000"])
     GENERATED_TS_OUT.write_text(
         "// Generated by scripts/build_bodyparts3d_muscles.py. Do not edit by hand.\n"
         "export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]> = "
@@ -599,7 +513,7 @@ def main():
         "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
-        "geometryCompression": "EXT_meshopt_compression; meshes above 8,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
+        "geometryCompression": "EXT_meshopt_compression; meshes above 6,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
         "skeletonTransform": {
             "scale": scale,
             "centerX": center_x,

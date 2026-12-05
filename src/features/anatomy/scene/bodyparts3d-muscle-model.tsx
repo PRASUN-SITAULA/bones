@@ -52,7 +52,7 @@ interface PreparedBodyPartsMuscleModel {
   entries: BodyPartsMuscleMeshEntry[];
 }
 
-const RIGID_MOVING_BASE_IDS = new Set(["gastrocnemius", "soleus", "tibialis-anterior"]);
+const RIGID_MOVING_BASE_IDS = new Set(["gastrocnemius", "soleus", "tibialis-anterior", "abductor-hallucis", "flexor-digitorum-brevis", "abductor-digiti-minimi-foot", "hallucis-deep-muscles", "foot-lumbricals-interossei"]);
 const DEFORMABLE_BASE_IDS = new Set(["hamstring-tendons"]);
 
 function rigidMovingSideFor(structureId: string): StructureSide | null {

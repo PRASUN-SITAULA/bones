@@ -20,15 +20,40 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     2.5988,
     -0.1595
   ],
-  "quadriceps-muscle-left": [
-    0.3066,
+  "rectus-femoris-left": [
+    0.3462,
     0.54,
-    -0.0127
+    0.0289
   ],
-  "hamstrings-left": [
-    0.2203,
+  "vastus-lateralis-left": [
+    0.3835,
+    0.4094,
+    -0.037
+  ],
+  "vastus-medialis-left": [
+    0.2215,
+    0.332,
+    0.0284
+  ],
+  "vastus-intermedius-left": [
+    0.3312,
+    0.382,
+    -0.0105
+  ],
+  "biceps-femoris-left": [
+    0.2763,
     0.3564,
     -0.1769
+  ],
+  "semitendinosus-left": [
+    0.1432,
+    0.3548,
+    -0.2212
+  ],
+  "semimembranosus-left": [
+    0.1326,
+    0.3401,
+    -0.149
   ],
   "hamstring-tendons-left": [
     0.2321,
@@ -55,10 +80,20 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     1.6626,
     0.0595
   ],
-  "erector-spinae-left": [
-    0.1576,
-    1.9703,
+  "iliocostalis-left": [
+    0.1692,
+    1.9555,
     -0.2393
+  ],
+  "longissimus-thoracis-left": [
+    0.1073,
+    2.0002,
+    -0.2377
+  ],
+  "spinalis-thoracis-left": [
+    0.0153,
+    2.1414,
+    -0.2789
   ],
   "sternocleidomastoid-left": [
     0.0981,
@@ -70,15 +105,45 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     2.1746,
     -0.2008
   ],
-  "forearm-flexors-left": [
-    0.7644,
-    1.2178,
-    0.0574
+  "flexor-carpi-radialis-left": [
+    0.7194,
+    1.3993,
+    -0.017
   ],
-  "forearm-extensors-left": [
-    0.8088,
-    1.3795,
+  "flexor-digitorum-superficialis-left": [
+    0.7628,
+    1.2271,
+    0.0274
+  ],
+  "flexor-digitorum-profundus-left": [
+    0.8051,
+    1.1569,
+    0.0592
+  ],
+  "brachioradialis-left": [
+    0.7703,
+    1.5871,
+    -0.062
+  ],
+  "extensor-carpi-radialis-longus-left": [
+    0.7848,
+    1.4664,
+    -0.0691
+  ],
+  "extensor-carpi-radialis-brevis-left": [
+    0.7896,
+    1.4255,
+    -0.082
+  ],
+  "extensor-digitorum-left": [
+    0.8314,
+    1.2413,
     -0.0161
+  ],
+  "extensor-carpi-ulnaris-left": [
+    0.7201,
+    1.3865,
+    -0.0655
   ],
   "gluteus-maximus-left": [
     0.2267,
@@ -87,13 +152,33 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
   ],
   "gluteus-medius-left": [
     0.3299,
-    1.2354,
-    -0.1558
+    1.244,
+    -0.1562
   ],
-  "hip-adductors-left": [
-    0.1958,
-    0.2086,
-    -0.042
+  "gluteus-minimus-left": [
+    0.3354,
+    1.1918,
+    -0.1094
+  ],
+  "adductor-longus-left": [
+    0.1751,
+    0.5666,
+    0.0131
+  ],
+  "adductor-brevis-left": [
+    0.1916,
+    0.7091,
+    -0.0186
+  ],
+  "adductor-magnus-left": [
+    0.1984,
+    0.3262,
+    -0.0797
+  ],
+  "gracilis-left": [
+    0.13,
+    0.2053,
+    -0.0318
   ],
   "soleus-left": [
     0.2386,
@@ -109,6 +194,51 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     0.2187,
     -0.6232,
     -0.1884
+  ],
+  "thenar-muscles-left": [
+    0.0072,
+    0.9399,
+    0.0916
+  ],
+  "hypothenar-muscles-left": [
+    0.7348,
+    0.9046,
+    0.0922
+  ],
+  "hand-lumbricals-left": [
+    0.8262,
+    0.8029,
+    0.1058
+  ],
+  "hand-interossei-left": [
+    0.8371,
+    0.8681,
+    0.0749
+  ],
+  "abductor-hallucis-left": [
+    0.2252,
+    -1.6639,
+    0.0514
+  ],
+  "flexor-digitorum-brevis-left": [
+    0.3513,
+    -1.6976,
+    0.0721
+  ],
+  "abductor-digiti-minimi-foot-left": [
+    0.3404,
+    -1.6924,
+    -0.0339
+  ],
+  "hallucis-deep-muscles-left": [
+    0.3282,
+    -1.6215,
+    0.0916
+  ],
+  "foot-lumbricals-interossei-left": [
+    0.3648,
+    -1.6668,
+    0.1255
   ],
   "deltoid-right": [
     -0.4887,
@@ -130,15 +260,40 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     2.5988,
     -0.1595
   ],
-  "quadriceps-muscle-right": [
-    -0.3067,
+  "rectus-femoris-right": [
+    -0.3462,
     0.54,
-    -0.0127
+    0.0289
   ],
-  "hamstrings-right": [
-    -0.2204,
+  "vastus-lateralis-right": [
+    -0.3835,
+    0.4094,
+    -0.037
+  ],
+  "vastus-medialis-right": [
+    -0.2215,
+    0.332,
+    0.0284
+  ],
+  "vastus-intermedius-right": [
+    -0.3312,
+    0.382,
+    -0.0105
+  ],
+  "biceps-femoris-right": [
+    -0.2764,
     0.3564,
     -0.1769
+  ],
+  "semitendinosus-right": [
+    -0.1432,
+    0.3548,
+    -0.2212
+  ],
+  "semimembranosus-right": [
+    -0.1327,
+    0.3401,
+    -0.149
   ],
   "hamstring-tendons-right": [
     -0.2322,
@@ -165,10 +320,20 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     1.6626,
     0.0595
   ],
-  "erector-spinae-right": [
-    -0.1577,
-    1.9703,
+  "iliocostalis-right": [
+    -0.1693,
+    1.9555,
     -0.2393
+  ],
+  "longissimus-thoracis-right": [
+    -0.1073,
+    2.0002,
+    -0.2377
+  ],
+  "spinalis-thoracis-right": [
+    -0.0154,
+    2.1414,
+    -0.2789
   ],
   "sternocleidomastoid-right": [
     -0.0026,
@@ -180,15 +345,45 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     2.1746,
     -0.2008
   ],
-  "forearm-flexors-right": [
-    -0.7645,
-    1.2178,
-    0.0574
+  "flexor-carpi-radialis-right": [
+    -0.7195,
+    1.3993,
+    -0.017
   ],
-  "forearm-extensors-right": [
-    -0.8089,
-    1.3795,
+  "flexor-digitorum-superficialis-right": [
+    -0.7628,
+    1.2271,
+    0.0274
+  ],
+  "flexor-digitorum-profundus-right": [
+    -0.8051,
+    1.1569,
+    0.0592
+  ],
+  "brachioradialis-right": [
+    -0.7703,
+    1.5871,
+    -0.062
+  ],
+  "extensor-carpi-radialis-longus-right": [
+    -0.7848,
+    1.4664,
+    -0.0691
+  ],
+  "extensor-carpi-radialis-brevis-right": [
+    -0.7897,
+    1.4255,
+    -0.082
+  ],
+  "extensor-digitorum-right": [
+    -0.8315,
+    1.2413,
     -0.0161
+  ],
+  "extensor-carpi-ulnaris-right": [
+    -0.7202,
+    1.3865,
+    -0.0655
   ],
   "gluteus-maximus-right": [
     -0.2268,
@@ -197,13 +392,33 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
   ],
   "gluteus-medius-right": [
     -0.33,
-    1.2354,
-    -0.1558
+    1.244,
+    -0.1562
   ],
-  "hip-adductors-right": [
-    -0.1959,
-    0.2086,
-    -0.042
+  "gluteus-minimus-right": [
+    -0.3355,
+    1.1918,
+    -0.1094
+  ],
+  "adductor-longus-right": [
+    -0.1752,
+    0.5666,
+    0.0131
+  ],
+  "adductor-brevis-right": [
+    -0.1916,
+    0.7091,
+    -0.0186
+  ],
+  "adductor-magnus-right": [
+    -0.1985,
+    0.3262,
+    -0.0797
+  ],
+  "gracilis-right": [
+    -0.13,
+    0.2053,
+    -0.0318
   ],
   "soleus-right": [
     -0.2386,
@@ -219,5 +434,50 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     -0.2187,
     -0.6232,
     -0.1884
+  ],
+  "thenar-muscles-right": [
+    -0.0073,
+    0.9399,
+    0.0916
+  ],
+  "hypothenar-muscles-right": [
+    -0.7349,
+    0.9046,
+    0.0922
+  ],
+  "hand-lumbricals-right": [
+    -0.8262,
+    0.8029,
+    0.1058
+  ],
+  "hand-interossei-right": [
+    -0.8372,
+    0.8681,
+    0.0749
+  ],
+  "abductor-hallucis-right": [
+    -0.2253,
+    -1.6639,
+    0.0514
+  ],
+  "flexor-digitorum-brevis-right": [
+    -0.3514,
+    -1.6976,
+    0.0721
+  ],
+  "abductor-digiti-minimi-foot-right": [
+    -0.3405,
+    -1.6924,
+    -0.0339
+  ],
+  "hallucis-deep-muscles-right": [
+    -0.3283,
+    -1.6215,
+    0.0916
+  ],
+  "foot-lumbricals-interossei-right": [
+    -0.3649,
+    -1.6668,
+    0.1255
   ]
 };

@@ -11,6 +11,7 @@ import {
 } from "@/features/anatomy/data/bodyparts3d-asset";
 import { BodyParts3DModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-model";
 import { BodyParts3DMuscleModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-muscle-model";
+import { SchematicTrunkMuscles } from "@/features/anatomy/scene/schematic-trunk-muscles";
 import { DynamicConnectorMesh } from "@/features/anatomy/scene/dynamic-connector-mesh";
 import { HraKneeLigamentModelWithFallback } from "@/features/anatomy/scene/hra-ligament-model";
 import { UmLowerLimbModelWithFallback } from "@/features/anatomy/scene/um-lower-limb-model";
@@ -129,7 +130,9 @@ export function SkeletonModel() {
       && !(hraKneeLoaded && isHraKneeStructure(structure))
       && !(umLowerLimbLoaded && isUmLowerLimbStructure(structure))
       && !(bp3dMusclesLoaded && isBodyParts3DMuscleStructure(structure))
-      && !(parsed.side && KNEE_MOVING_BASE_IDS.has(parsed.baseId));
+      && !(parsed.side && KNEE_MOVING_BASE_IDS.has(parsed.baseId))
+      && parsed.baseId !== "rectus-abdominis"
+      && parsed.baseId !== "latissimus-dorsi";
   });
 
   return (
@@ -142,6 +145,7 @@ export function SkeletonModel() {
       />
       <UmLowerLimbModelWithFallback onReady={setUmLowerLimbLoaded} />
       <BodyParts3DMuscleModelWithFallback onReady={setBp3dMusclesLoaded} />
+      <SchematicTrunkMuscles />
       {staticStructures.map((structure) => (
         <StructureMesh key={structure.id} structure={structure} />
       ))}

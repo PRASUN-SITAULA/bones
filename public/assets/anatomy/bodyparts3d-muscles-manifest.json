@@ -3,9 +3,9 @@
   "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
   "license": "CC BY 4.0",
   "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
-  "generatedAt": "2026-12-05T09:00:22.828346+00:00",
+  "generatedAt": "2026-12-05T09:14:45.610596+00:00",
   "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
-  "geometryCompression": "EXT_meshopt_compression; meshes above 8,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
+  "geometryCompression": "EXT_meshopt_compression; meshes above 6,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
   "skeletonTransform": {
     "scale": 3.152190019170354,
     "centerX": 1.0500000000024379e-05,
@@ -292,14 +292,14 @@
       "elementCount": 4
     },
     {
-      "structureId": "quadriceps-muscle-left",
+      "structureId": "rectus-femoris-left",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1433M",
           "conceptId": "FMA38929",
           "conceptName": "left rectus femoris",
-          "nodeName": "quadriceps-muscle-left:FJ1433M",
+          "nodeName": "rectus-femoris-left:FJ1433M",
           "vertexCount": 2842,
           "triangleCount": 5688,
           "bounds": [
@@ -319,14 +319,21 @@
             "distal tendon-attachment taper",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "vastus-lateralis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1442M",
           "conceptId": "FMA38931",
           "conceptName": "left vastus lateralis",
-          "nodeName": "quadriceps-muscle-left:FJ1442M",
-          "vertexCount": 3350,
-          "triangleCount": 6688,
+          "nodeName": "vastus-lateralis-left:FJ1442M",
+          "vertexCount": 3004,
+          "triangleCount": 6000,
           "bounds": [
             [
               0.26385498046875,
@@ -344,12 +351,19 @@
             "distal tendon-attachment taper",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "vastus-medialis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1443M",
           "conceptId": "FMA38933",
           "conceptName": "left vastus medialis",
-          "nodeName": "quadriceps-muscle-left:FJ1443M",
+          "nodeName": "vastus-medialis-left:FJ1443M",
           "vertexCount": 2280,
           "triangleCount": 4552,
           "bounds": [
@@ -369,12 +383,19 @@
             "distal tendon-attachment taper",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "vastus-intermedius-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1441M",
           "conceptId": "FMA38935",
           "conceptName": "left vastus intermedius",
-          "nodeName": "quadriceps-muscle-left:FJ1441M",
+          "nodeName": "vastus-intermedius-left:FJ1441M",
           "vertexCount": 2132,
           "triangleCount": 4260,
           "bounds": [
@@ -396,17 +417,17 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
-      "structureId": "hamstrings-left",
+      "structureId": "biceps-femoris-left",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1395M",
           "conceptId": "FMA45889",
           "conceptName": "long head of left biceps femoris",
-          "nodeName": "hamstrings-left:FJ1395M",
+          "nodeName": "biceps-femoris-left:FJ1395M",
           "vertexCount": 2253,
           "triangleCount": 4502,
           "bounds": [
@@ -431,7 +452,7 @@
           "elementId": "FJ1444M",
           "conceptId": "FMA45892",
           "conceptName": "short head of left biceps femoris",
-          "nodeName": "hamstrings-left:FJ1444M",
+          "nodeName": "biceps-femoris-left:FJ1444M",
           "vertexCount": 697,
           "triangleCount": 1390,
           "bounds": [
@@ -451,12 +472,19 @@
             "triangle-plane clip with closed centroid cap",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "semitendinosus-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1436M",
           "conceptId": "FMA22359",
           "conceptName": "left semitendinosus",
-          "nodeName": "hamstrings-left:FJ1436M",
+          "nodeName": "semitendinosus-left:FJ1436M",
           "vertexCount": 935,
           "triangleCount": 1866,
           "bounds": [
@@ -476,12 +504,19 @@
             "triangle-plane clip with closed centroid cap",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "semimembranosus-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1435M",
           "conceptId": "FMA22449",
           "conceptName": "left semimembranosus",
-          "nodeName": "hamstrings-left:FJ1435M",
+          "nodeName": "semimembranosus-left:FJ1435M",
           "vertexCount": 1993,
           "triangleCount": 3982,
           "bounds": [
@@ -503,7 +538,7 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
       "structureId": "hamstring-tendons-left",
@@ -645,8 +680,8 @@
           "conceptId": "FMA79980",
           "conceptName": "sternocostal part of left pectoralis major",
           "nodeName": "pectoralis-major-left:FJ1464M",
-          "vertexCount": 3565,
-          "triangleCount": 7114,
+          "vertexCount": 2999,
+          "triangleCount": 5996,
           "bounds": [
             [
               0.01513671875,
@@ -700,8 +735,8 @@
           "conceptId": "FMA33587",
           "conceptName": "descending part of left trapezius",
           "nodeName": "trapezius-left:FJ1521M",
-          "vertexCount": 3561,
-          "triangleCount": 7108,
+          "vertexCount": 3000,
+          "triangleCount": 5996,
           "bounds": [
             [
               -0.01123046875,
@@ -748,8 +783,8 @@
           "conceptId": "FMA33583",
           "conceptName": "ascending part of left trapezius",
           "nodeName": "trapezius-left:FJ1520M",
-          "vertexCount": 3997,
-          "triangleCount": 7996,
+          "vertexCount": 2997,
+          "triangleCount": 5996,
           "bounds": [
             [
               -0.01025390625,
@@ -779,8 +814,8 @@
           "conceptId": "FMA13399",
           "conceptName": "left serratus anterior",
           "nodeName": "serratus-anterior-left:FJ1459M",
-          "vertexCount": 3997,
-          "triangleCount": 7990,
+          "vertexCount": 2997,
+          "triangleCount": 5990,
           "bounds": [
             [
               0.18212890625,
@@ -790,7 +825,7 @@
             [
               0.455078125,
               2.75244140625,
-              0.15283203125
+              0.15234375
             ]
           ],
           "sourceRole": "muscle",
@@ -810,8 +845,8 @@
           "conceptId": "FMA13337",
           "conceptName": "left external oblique",
           "nodeName": "external-oblique-left:FJ1452M",
-          "vertexCount": 4002,
-          "triangleCount": 7998,
+          "vertexCount": 3003,
+          "triangleCount": 6000,
           "bounds": [
             [
               0.0107421875,
@@ -819,7 +854,7 @@
               -0.22705078125
             ],
             [
-              0.44384765625,
+              0.443115234375,
               2.31884765625,
               0.345703125
             ]
@@ -833,16 +868,16 @@
       "elementCount": 1
     },
     {
-      "structureId": "erector-spinae-left",
+      "structureId": "iliocostalis-left",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1527M",
           "conceptId": "FMA22741",
           "conceptName": "left iliocostalis lumborum",
-          "nodeName": "erector-spinae-left:FJ1527M",
-          "vertexCount": 4014,
-          "triangleCount": 8000,
+          "nodeName": "iliocostalis-left:FJ1527M",
+          "vertexCount": 3011,
+          "triangleCount": 5998,
           "bounds": [
             [
               0.016357421875,
@@ -864,9 +899,9 @@
           "elementId": "FJ1528M",
           "conceptId": "FMA22743",
           "conceptName": "left iliocostalis thoracis",
-          "nodeName": "erector-spinae-left:FJ1528M",
-          "vertexCount": 4000,
-          "triangleCount": 8000,
+          "nodeName": "iliocostalis-left:FJ1528M",
+          "vertexCount": 3000,
+          "triangleCount": 6000,
           "bounds": [
             [
               0.1318359375,
@@ -883,14 +918,21 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "longissimus-thoracis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1535M",
           "conceptId": "FMA22753",
           "conceptName": "left longissimus thoracis",
-          "nodeName": "erector-spinae-left:FJ1535M",
-          "vertexCount": 3967,
-          "triangleCount": 7986,
+          "nodeName": "longissimus-thoracis-left:FJ1535M",
+          "vertexCount": 2979,
+          "triangleCount": 5994,
           "bounds": [
             [
               -0.002197265625,
@@ -907,14 +949,21 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "spinalis-thoracis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1544M",
           "conceptId": "FMA22780",
           "conceptName": "left spinalis thoracis",
-          "nodeName": "erector-spinae-left:FJ1544M",
-          "vertexCount": 3727,
-          "triangleCount": 7422,
+          "nodeName": "spinalis-thoracis-left:FJ1544M",
+          "vertexCount": 3008,
+          "triangleCount": 5998,
           "bounds": [
             [
               -0.00732421875,
@@ -933,7 +982,7 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
       "structureId": "sternocleidomastoid-left",
@@ -944,8 +993,8 @@
           "conceptId": "FMA13409",
           "conceptName": "left sternocleidomastoid",
           "nodeName": "sternocleidomastoid-left:FJ1573",
-          "vertexCount": 4002,
-          "triangleCount": 8000,
+          "vertexCount": 3002,
+          "triangleCount": 6000,
           "bounds": [
             [
               0.001953125,
@@ -1046,14 +1095,14 @@
       "elementCount": 3
     },
     {
-      "structureId": "forearm-flexors-left",
+      "structureId": "flexor-carpi-radialis-left",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1496M",
           "conceptId": "FMA38461",
           "conceptName": "left flexor carpi radialis",
-          "nodeName": "forearm-flexors-left:FJ1496M",
+          "nodeName": "flexor-carpi-radialis-left:FJ1496M",
           "vertexCount": 586,
           "triangleCount": 1148,
           "bounds": [
@@ -1072,14 +1121,21 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "flexor-digitorum-superficialis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1475M",
           "conceptId": "FMA38471",
           "conceptName": "left flexor digitorum superficialis",
-          "nodeName": "forearm-flexors-left:FJ1475M",
-          "vertexCount": 3996,
-          "triangleCount": 7998,
+          "nodeName": "flexor-digitorum-superficialis-left:FJ1475M",
+          "vertexCount": 2995,
+          "triangleCount": 5994,
           "bounds": [
             [
               0.5615234375,
@@ -1101,7 +1157,7 @@
           "elementId": "FJ1499M",
           "conceptId": "FMA38471",
           "conceptName": "left flexor digitorum superficialis",
-          "nodeName": "forearm-flexors-left:FJ1499M",
+          "nodeName": "flexor-digitorum-superficialis-left:FJ1499M",
           "vertexCount": 435,
           "triangleCount": 866,
           "bounds": [
@@ -1120,12 +1176,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "flexor-digitorum-profundus-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1497M",
           "conceptId": "FMA38480",
           "conceptName": "left flexor digitorum profundus",
-          "nodeName": "forearm-flexors-left:FJ1497M",
+          "nodeName": "flexor-digitorum-profundus-left:FJ1497M",
           "vertexCount": 2425,
           "triangleCount": 4838,
           "bounds": [
@@ -1146,17 +1209,17 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
-      "structureId": "forearm-extensors-left",
+      "structureId": "brachioradialis-left",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1487M",
           "conceptId": "FMA38487",
           "conceptName": "left brachioradialis",
-          "nodeName": "forearm-extensors-left:FJ1487M",
+          "nodeName": "brachioradialis-left:FJ1487M",
           "vertexCount": 2439,
           "triangleCount": 4874,
           "bounds": [
@@ -1175,12 +1238,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-carpi-radialis-longus-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1490M",
           "conceptId": "FMA38496",
           "conceptName": "left extensor carpi radialis longus",
-          "nodeName": "forearm-extensors-left:FJ1490M",
+          "nodeName": "extensor-carpi-radialis-longus-left:FJ1490M",
           "vertexCount": 1251,
           "triangleCount": 2474,
           "bounds": [
@@ -1199,12 +1269,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-carpi-radialis-brevis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1489M",
           "conceptId": "FMA38499",
           "conceptName": "left extensor carpi radialis brevis",
-          "nodeName": "forearm-extensors-left:FJ1489M",
+          "nodeName": "extensor-carpi-radialis-brevis-left:FJ1489M",
           "vertexCount": 1055,
           "triangleCount": 2098,
           "bounds": [
@@ -1223,12 +1300,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-digitorum-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1492M",
           "conceptId": "FMA38502",
           "conceptName": "left extensor digitorum",
-          "nodeName": "forearm-extensors-left:FJ1492M",
+          "nodeName": "extensor-digitorum-left:FJ1492M",
           "vertexCount": 2131,
           "triangleCount": 4294,
           "bounds": [
@@ -1247,12 +1331,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-carpi-ulnaris-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1472M",
           "conceptId": "FMA38508",
           "conceptName": "left extensor carpi ulnaris",
-          "nodeName": "forearm-extensors-left:FJ1472M",
+          "nodeName": "extensor-carpi-ulnaris-left:FJ1472M",
           "vertexCount": 1189,
           "triangleCount": 2186,
           "bounds": [
@@ -1276,7 +1367,7 @@
           "elementId": "FJ1517M",
           "conceptId": "FMA38508",
           "conceptName": "left extensor carpi ulnaris",
-          "nodeName": "forearm-extensors-left:FJ1517M",
+          "nodeName": "extensor-carpi-ulnaris-left:FJ1517M",
           "vertexCount": 600,
           "triangleCount": 1208,
           "bounds": [
@@ -1297,7 +1388,7 @@
           ]
         }
       ],
-      "elementCount": 6
+      "elementCount": 2
     },
     {
       "structureId": "gluteus-maximus-left",
@@ -1357,12 +1448,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "gluteus-minimus-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1420M",
           "conceptId": "FMA22333",
           "conceptName": "left gluteus minimus",
-          "nodeName": "gluteus-medius-left:FJ1420M",
+          "nodeName": "gluteus-minimus-left:FJ1420M",
           "vertexCount": 2106,
           "triangleCount": 4208,
           "bounds": [
@@ -1383,17 +1481,17 @@
           ]
         }
       ],
-      "elementCount": 2
+      "elementCount": 1
     },
     {
-      "structureId": "hip-adductors-left",
+      "structureId": "adductor-longus-left",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1402M",
           "conceptId": "FMA22457",
           "conceptName": "left adductor longus",
-          "nodeName": "hip-adductors-left:FJ1402M",
+          "nodeName": "adductor-longus-left:FJ1402M",
           "vertexCount": 1308,
           "triangleCount": 2616,
           "bounds": [
@@ -1412,12 +1510,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "adductor-brevis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1401M",
           "conceptId": "FMA22454",
           "conceptName": "left adductor brevis",
-          "nodeName": "hip-adductors-left:FJ1401M",
+          "nodeName": "adductor-brevis-left:FJ1401M",
           "vertexCount": 734,
           "triangleCount": 1464,
           "bounds": [
@@ -1436,12 +1541,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "adductor-magnus-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1403M",
           "conceptId": "FMA22460",
           "conceptName": "left adductor magnus",
-          "nodeName": "hip-adductors-left:FJ1403M",
+          "nodeName": "adductor-magnus-left:FJ1403M",
           "vertexCount": 2988,
           "triangleCount": 5972,
           "bounds": [
@@ -1460,12 +1572,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "gracilis-left",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1421M",
           "conceptId": "FMA43884",
           "conceptName": "left gracilis",
-          "nodeName": "hip-adductors-left:FJ1421M",
+          "nodeName": "gracilis-left:FJ1421M",
           "vertexCount": 1586,
           "triangleCount": 3172,
           "bounds": [
@@ -1486,7 +1605,7 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
       "structureId": "soleus-left",
@@ -1604,6 +1723,693 @@
         }
       ],
       "elementCount": 2
+    },
+    {
+      "structureId": "thenar-muscles-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1483M",
+          "conceptId": "FMA37387",
+          "conceptName": "left abductor pollicis brevis",
+          "nodeName": "thenar-muscles-left:FJ1483M",
+          "vertexCount": 376,
+          "triangleCount": 744,
+          "bounds": [
+            [
+              0.830078125,
+              0.9290771484375,
+              0.044189453125
+            ],
+            [
+              0.95361328125,
+              1.04931640625,
+              0.1378173828125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1469",
+          "conceptId": "FMA37389",
+          "conceptName": "left flexor pollicis brevis",
+          "nodeName": "thenar-muscles-left:FJ1469",
+          "vertexCount": 381,
+          "triangleCount": 714,
+          "bounds": [
+            [
+              -0.9495849609375,
+              0.91845703125,
+              0.0511474609375
+            ],
+            [
+              -0.8070068359375,
+              1.005126953125,
+              0.1390380859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1501M",
+          "conceptId": "FMA37391",
+          "conceptName": "left opponens pollicis",
+          "nodeName": "thenar-muscles-left:FJ1501M",
+          "vertexCount": 498,
+          "triangleCount": 956,
+          "bounds": [
+            [
+              0.8133544921875,
+              0.94140625,
+              0.0673828125
+            ],
+            [
+              0.964111328125,
+              1.042724609375,
+              0.1259765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1481M",
+          "conceptId": "FMA46122",
+          "conceptName": "oblique head of left adductor pollicis",
+          "nodeName": "thenar-muscles-left:FJ1481M",
+          "vertexCount": 349,
+          "triangleCount": 658,
+          "bounds": [
+            [
+              0.80859375,
+              0.8970947265625,
+              0.0445556640625
+            ],
+            [
+              0.9434814453125,
+              0.99169921875,
+              0.1199951171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1515M",
+          "conceptId": "FMA46124",
+          "conceptName": "transverse head of left adductor pollicis",
+          "nodeName": "thenar-muscles-left:FJ1515M",
+          "vertexCount": 377,
+          "triangleCount": 754,
+          "bounds": [
+            [
+              0.815185546875,
+              0.8304443359375,
+              0.0478515625
+            ],
+            [
+              0.94482421875,
+              0.950439453125,
+              0.118896484375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 5
+    },
+    {
+      "structureId": "hypothenar-muscles-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1466M",
+          "conceptId": "FMA37397",
+          "conceptName": "abductor digiti minimi of left hand",
+          "nodeName": "hypothenar-muscles-left:FJ1466M",
+          "vertexCount": 246,
+          "triangleCount": 508,
+          "bounds": [
+            [
+              0.696044921875,
+              0.8021240234375,
+              0.068115234375
+            ],
+            [
+              0.750732421875,
+              1.007080078125,
+              0.125732421875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1470M",
+          "conceptId": "FMA37399",
+          "conceptName": "flexor digiti minimi brevis of left hand",
+          "nodeName": "hypothenar-muscles-left:FJ1470M",
+          "vertexCount": 172,
+          "triangleCount": 328,
+          "bounds": [
+            [
+              0.7125244140625,
+              0.8089599609375,
+              0.068359375
+            ],
+            [
+              0.7691650390625,
+              0.9986572265625,
+              0.1229248046875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1482M",
+          "conceptId": "FMA37401",
+          "conceptName": "opponens digiti minimi of left hand",
+          "nodeName": "hypothenar-muscles-left:FJ1482M",
+          "vertexCount": 256,
+          "triangleCount": 484,
+          "bounds": [
+            [
+              0.7169189453125,
+              0.84619140625,
+              0.0587158203125
+            ],
+            [
+              0.7735595703125,
+              0.9937744140625,
+              0.105712890625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "hand-lumbricals-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1510M",
+          "conceptId": "FMA42399",
+          "conceptName": "set of lumbricals of left hand",
+          "nodeName": "hand-lumbricals-left:FJ1510M",
+          "vertexCount": 1378,
+          "triangleCount": 2668,
+          "bounds": [
+            [
+              0.70654296875,
+              0.6610107421875,
+              0.056396484375
+            ],
+            [
+              0.94580078125,
+              0.94482421875,
+              0.1552734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "hand-interossei-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1509M",
+          "conceptId": "FMA42405",
+          "conceptName": "set of dorsal interossei of left hand",
+          "nodeName": "hand-interossei-left:FJ1509M",
+          "vertexCount": 1547,
+          "triangleCount": 2618,
+          "bounds": [
+            [
+              0.7415771484375,
+              0.76123046875,
+              0.0318603515625
+            ],
+            [
+              0.93603515625,
+              0.9783935546875,
+              0.1129150390625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1511M",
+          "conceptId": "FMA42403",
+          "conceptName": "set of palmar interossei of left hand",
+          "nodeName": "hand-interossei-left:FJ1511M",
+          "vertexCount": 533,
+          "triangleCount": 966,
+          "bounds": [
+            [
+              0.73828125,
+              0.7579345703125,
+              0.0482177734375
+            ],
+            [
+              0.88720703125,
+              0.920166015625,
+              0.1180419921875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "abductor-hallucis-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1400M",
+          "conceptId": "FMA37460",
+          "conceptName": "left abductor hallucis",
+          "nodeName": "abductor-hallucis-left:FJ1400M",
+          "vertexCount": 536,
+          "triangleCount": 1068,
+          "bounds": [
+            [
+              0.169677734375,
+              -1.704833984375,
+              -0.163330078125
+            ],
+            [
+              0.280517578125,
+              -1.622802734375,
+              0.26611328125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "flexor-digitorum-brevis-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1413M",
+          "conceptId": "FMA37462",
+          "conceptName": "left flexor digitorum brevis",
+          "nodeName": "flexor-digitorum-brevis-left:FJ1413M",
+          "vertexCount": 1214,
+          "triangleCount": 2436,
+          "bounds": [
+            [
+              0.184814453125,
+              -1.727294921875,
+              -0.199951171875
+            ],
+            [
+              0.51806640625,
+              -1.667724609375,
+              0.34423828125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "abductor-digiti-minimi-foot-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1390M",
+          "conceptId": "FMA37464",
+          "conceptName": "abductor digiti minimi of left foot",
+          "nodeName": "abductor-digiti-minimi-foot-left:FJ1390M",
+          "vertexCount": 644,
+          "triangleCount": 1276,
+          "bounds": [
+            [
+              0.193603515625,
+              -1.717529296875,
+              -0.205810546875
+            ],
+            [
+              0.4873046875,
+              -1.667236328125,
+              0.13818359375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "hallucis-deep-muscles-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1396M",
+          "conceptId": "FMA45972",
+          "conceptName": "medial head of left flexor hallucis brevis",
+          "nodeName": "hallucis-deep-muscles-left:FJ1396M",
+          "vertexCount": 492,
+          "triangleCount": 992,
+          "bounds": [
+            [
+              0.21484375,
+              -1.71533203125,
+              0.028564453125
+            ],
+            [
+              0.30029296875,
+              -1.596435546875,
+              0.27099609375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1393M",
+          "conceptId": "FMA45974",
+          "conceptName": "lateral head of left flexor hallucis brevis",
+          "nodeName": "hallucis-deep-muscles-left:FJ1393M",
+          "vertexCount": 947,
+          "triangleCount": 1742,
+          "bounds": [
+            [
+              0.2158203125,
+              -1.7216796875,
+              0.029052734375
+            ],
+            [
+              0.331298828125,
+              -1.604248046875,
+              0.271728515625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1398M",
+          "conceptId": "FMA46019",
+          "conceptName": "oblique head of left adductor hallucis",
+          "nodeName": "hallucis-deep-muscles-left:FJ1398M",
+          "vertexCount": 523,
+          "triangleCount": 1054,
+          "bounds": [
+            [
+              0.30029296875,
+              -1.704833984375,
+              -0.005615234375
+            ],
+            [
+              0.356689453125,
+              -1.61376953125,
+              0.20361328125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1445M",
+          "conceptId": "FMA46021",
+          "conceptName": "transverse head of left adductor hallucis",
+          "nodeName": "hallucis-deep-muscles-left:FJ1445M",
+          "vertexCount": 425,
+          "triangleCount": 818,
+          "bounds": [
+            [
+              0.309814453125,
+              -1.70458984375,
+              0.12255859375
+            ],
+            [
+              0.441650390625,
+              -1.681884765625,
+              0.220458984375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1407M",
+          "conceptId": "FMA51145",
+          "conceptName": "left extensor hallucis brevis",
+          "nodeName": "hallucis-deep-muscles-left:FJ1407M",
+          "vertexCount": 619,
+          "triangleCount": 1230,
+          "bounds": [
+            [
+              0.28466796875,
+              -1.666015625,
+              -0.097412109375
+            ],
+            [
+              0.328857421875,
+              -1.521240234375,
+              0.280517578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 5
+    },
+    {
+      "structureId": "foot-lumbricals-interossei-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1383M",
+          "conceptId": "FMA37718",
+          "conceptName": "first lumbrical of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1383M",
+          "vertexCount": 321,
+          "triangleCount": 646,
+          "bounds": [
+            [
+              0.244873046875,
+              -1.709228515625,
+              -0.009033203125
+            ],
+            [
+              0.3564453125,
+              -1.6474609375,
+              0.260009765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1385M",
+          "conceptId": "FMA37720",
+          "conceptName": "second lumbrical of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1385M",
+          "vertexCount": 137,
+          "triangleCount": 266,
+          "bounds": [
+            [
+              0.279052734375,
+              -1.7109375,
+              0.040283203125
+            ],
+            [
+              0.4072265625,
+              -1.666259765625,
+              0.237548828125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1387M",
+          "conceptId": "FMA37486",
+          "conceptName": "third lumbrical of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1387M",
+          "vertexCount": 180,
+          "triangleCount": 368,
+          "bounds": [
+            [
+              0.29638671875,
+              -1.71240234375,
+              0.031005859375
+            ],
+            [
+              0.434326171875,
+              -1.66748046875,
+              0.20263671875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1389M",
+          "conceptId": "FMA37484",
+          "conceptName": "fourth lumbrical of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1389M",
+          "vertexCount": 178,
+          "triangleCount": 328,
+          "bounds": [
+            [
+              0.314453125,
+              -1.711669921875,
+              0.02685546875
+            ],
+            [
+              0.45947265625,
+              -1.667236328125,
+              0.1552734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1384M",
+          "conceptId": "FMA37746",
+          "conceptName": "first plantar interosseous of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1384M",
+          "vertexCount": 339,
+          "triangleCount": 674,
+          "bounds": [
+            [
+              0.330322265625,
+              -1.695556640625,
+              0.077392578125
+            ],
+            [
+              0.415283203125,
+              -1.621337890625,
+              0.233642578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1386M",
+          "conceptId": "FMA37744",
+          "conceptName": "second plantar interosseous of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1386M",
+          "vertexCount": 322,
+          "triangleCount": 632,
+          "bounds": [
+            [
+              0.35009765625,
+              -1.6943359375,
+              0.05517578125
+            ],
+            [
+              0.436279296875,
+              -1.63037109375,
+              0.202880859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1388M",
+          "conceptId": "FMA37742",
+          "conceptName": "third plantar interosseous of left foot",
+          "nodeName": "foot-lumbricals-interossei-left:FJ1388M",
+          "vertexCount": 386,
+          "triangleCount": 772,
+          "bounds": [
+            [
+              0.35791015625,
+              -1.700927734375,
+              0.020263671875
+            ],
+            [
+              0.48486328125,
+              -1.656494140625,
+              0.1591796875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 7
     },
     {
       "structureId": "deltoid-right",
@@ -1880,14 +2686,14 @@
       "elementCount": 4
     },
     {
-      "structureId": "quadriceps-muscle-right",
+      "structureId": "rectus-femoris-right",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1433",
           "conceptId": "FMA38928",
           "conceptName": "right rectus femoris",
-          "nodeName": "quadriceps-muscle-right:FJ1433",
+          "nodeName": "rectus-femoris-right:FJ1433",
           "vertexCount": 2842,
           "triangleCount": 5688,
           "bounds": [
@@ -1907,22 +2713,29 @@
             "distal tendon-attachment taper",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "vastus-lateralis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1442",
           "conceptId": "FMA38930",
           "conceptName": "right vastus lateralis",
-          "nodeName": "quadriceps-muscle-right:FJ1442",
-          "vertexCount": 3350,
-          "triangleCount": 6688,
+          "nodeName": "vastus-lateralis-right:FJ1442",
+          "vertexCount": 3004,
+          "triangleCount": 6000,
           "bounds": [
             [
               -0.503173828125,
-              -0.16790771484375,
+              -0.1678466796875,
               -0.162353515625
             ],
             [
-              -0.26385498046875,
+              -0.26422119140625,
               0.986572265625,
               0.08837890625
             ]
@@ -1932,12 +2745,19 @@
             "distal tendon-attachment taper",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "vastus-medialis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1443",
           "conceptId": "FMA38932",
           "conceptName": "right vastus medialis",
-          "nodeName": "quadriceps-muscle-right:FJ1443",
+          "nodeName": "vastus-medialis-right:FJ1443",
           "vertexCount": 2280,
           "triangleCount": 4552,
           "bounds": [
@@ -1957,12 +2777,19 @@
             "distal tendon-attachment taper",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "vastus-intermedius-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1441",
           "conceptId": "FMA38934",
           "conceptName": "right vastus intermedius",
-          "nodeName": "quadriceps-muscle-right:FJ1441",
+          "nodeName": "vastus-intermedius-right:FJ1441",
           "vertexCount": 2132,
           "triangleCount": 4260,
           "bounds": [
@@ -1984,17 +2811,17 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
-      "structureId": "hamstrings-right",
+      "structureId": "biceps-femoris-right",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1395",
           "conceptId": "FMA45888",
           "conceptName": "long head of right biceps femoris",
-          "nodeName": "hamstrings-right:FJ1395",
+          "nodeName": "biceps-femoris-right:FJ1395",
           "vertexCount": 2253,
           "triangleCount": 4502,
           "bounds": [
@@ -2019,7 +2846,7 @@
           "elementId": "FJ1444",
           "conceptId": "FMA45891",
           "conceptName": "short head of right biceps femoris",
-          "nodeName": "hamstrings-right:FJ1444",
+          "nodeName": "biceps-femoris-right:FJ1444",
           "vertexCount": 697,
           "triangleCount": 1390,
           "bounds": [
@@ -2039,12 +2866,19 @@
             "triangle-plane clip with closed centroid cap",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "semitendinosus-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1436",
           "conceptId": "FMA22358",
           "conceptName": "right semitendinosus",
-          "nodeName": "hamstrings-right:FJ1436",
+          "nodeName": "semitendinosus-right:FJ1436",
           "vertexCount": 935,
           "triangleCount": 1866,
           "bounds": [
@@ -2064,12 +2898,19 @@
             "triangle-plane clip with closed centroid cap",
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "semimembranosus-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1435",
           "conceptId": "FMA22448",
           "conceptName": "right semimembranosus",
-          "nodeName": "hamstrings-right:FJ1435",
+          "nodeName": "semimembranosus-right:FJ1435",
           "vertexCount": 1993,
           "triangleCount": 3982,
           "bounds": [
@@ -2091,7 +2932,7 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
       "structureId": "hamstring-tendons-right",
@@ -2233,8 +3074,8 @@
           "conceptId": "FMA79979",
           "conceptName": "sternocostal part of right pectoralis major",
           "nodeName": "pectoralis-major-right:FJ1464",
-          "vertexCount": 3565,
-          "triangleCount": 7114,
+          "vertexCount": 2999,
+          "triangleCount": 5996,
           "bounds": [
             [
               -0.59228515625,
@@ -2288,8 +3129,8 @@
           "conceptId": "FMA33586",
           "conceptName": "descending part of right trapezius",
           "nodeName": "trapezius-right:FJ1521",
-          "vertexCount": 3561,
-          "triangleCount": 7108,
+          "vertexCount": 3000,
+          "triangleCount": 5998,
           "bounds": [
             [
               -0.41259765625,
@@ -2336,8 +3177,8 @@
           "conceptId": "FMA33581",
           "conceptName": "ascending part of right trapezius",
           "nodeName": "trapezius-right:FJ1520",
-          "vertexCount": 4000,
-          "triangleCount": 7994,
+          "vertexCount": 2997,
+          "triangleCount": 5996,
           "bounds": [
             [
               -0.46826171875,
@@ -2367,8 +3208,8 @@
           "conceptId": "FMA13398",
           "conceptName": "right serratus anterior",
           "nodeName": "serratus-anterior-right:FJ1459",
-          "vertexCount": 3998,
-          "triangleCount": 7994,
+          "vertexCount": 2998,
+          "triangleCount": 5992,
           "bounds": [
             [
               -0.455078125,
@@ -2378,7 +3219,7 @@
             [
               -0.18212890625,
               2.75244140625,
-              0.15283203125
+              0.15234375
             ]
           ],
           "sourceRole": "muscle",
@@ -2398,12 +3239,12 @@
           "conceptId": "FMA13336",
           "conceptName": "right external oblique",
           "nodeName": "external-oblique-right:FJ1452",
-          "vertexCount": 4002,
-          "triangleCount": 7998,
+          "vertexCount": 3003,
+          "triangleCount": 6000,
           "bounds": [
             [
-              -0.44384765625,
-              1.004150390625,
+              -0.443115234375,
+              1.00439453125,
               -0.22705078125
             ],
             [
@@ -2421,16 +3262,16 @@
       "elementCount": 1
     },
     {
-      "structureId": "erector-spinae-right",
+      "structureId": "iliocostalis-right",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1527",
           "conceptId": "FMA22740",
           "conceptName": "right iliocostalis lumborum",
-          "nodeName": "erector-spinae-right:FJ1527",
-          "vertexCount": 4014,
-          "triangleCount": 8000,
+          "nodeName": "iliocostalis-right:FJ1527",
+          "vertexCount": 3012,
+          "triangleCount": 6000,
           "bounds": [
             [
               -0.322265625,
@@ -2452,9 +3293,9 @@
           "elementId": "FJ1528",
           "conceptId": "FMA22742",
           "conceptName": "right iliocostalis thoracis",
-          "nodeName": "erector-spinae-right:FJ1528",
-          "vertexCount": 4002,
-          "triangleCount": 8000,
+          "nodeName": "iliocostalis-right:FJ1528",
+          "vertexCount": 3000,
+          "triangleCount": 5998,
           "bounds": [
             [
               -0.2900390625,
@@ -2471,14 +3312,21 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "longissimus-thoracis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1535",
           "conceptId": "FMA22751",
           "conceptName": "right longissimus thoracis",
-          "nodeName": "erector-spinae-right:FJ1535",
-          "vertexCount": 3967,
-          "triangleCount": 7988,
+          "nodeName": "longissimus-thoracis-right:FJ1535",
+          "vertexCount": 2978,
+          "triangleCount": 5990,
           "bounds": [
             [
               -0.216796875,
@@ -2495,14 +3343,21 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "spinalis-thoracis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1544",
           "conceptId": "FMA22779",
           "conceptName": "right spinalis thoracis",
-          "nodeName": "erector-spinae-right:FJ1544",
-          "vertexCount": 3727,
-          "triangleCount": 7422,
+          "nodeName": "spinalis-thoracis-right:FJ1544",
+          "vertexCount": 3006,
+          "triangleCount": 6000,
           "bounds": [
             [
               -0.0380859375,
@@ -2521,7 +3376,7 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
       "structureId": "sternocleidomastoid-right",
@@ -2532,8 +3387,8 @@
           "conceptId": "FMA13408",
           "conceptName": "right sternocleidomastoid",
           "nodeName": "sternocleidomastoid-right:FJ1595",
-          "vertexCount": 4002,
-          "triangleCount": 8000,
+          "vertexCount": 3002,
+          "triangleCount": 5998,
           "bounds": [
             [
               -0.19873046875,
@@ -2634,14 +3489,14 @@
       "elementCount": 3
     },
     {
-      "structureId": "forearm-flexors-right",
+      "structureId": "flexor-carpi-radialis-right",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1496",
           "conceptId": "FMA38460",
           "conceptName": "right flexor carpi radialis",
-          "nodeName": "forearm-flexors-right:FJ1496",
+          "nodeName": "flexor-carpi-radialis-right:FJ1496",
           "vertexCount": 586,
           "triangleCount": 1148,
           "bounds": [
@@ -2660,14 +3515,21 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "flexor-digitorum-superficialis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1475",
           "conceptId": "FMA38470",
           "conceptName": "right flexor digitorum superficialis",
-          "nodeName": "forearm-flexors-right:FJ1475",
-          "vertexCount": 3996,
-          "triangleCount": 7996,
+          "nodeName": "flexor-digitorum-superficialis-right:FJ1475",
+          "vertexCount": 2995,
+          "triangleCount": 5990,
           "bounds": [
             [
               -0.9642333984375,
@@ -2689,7 +3551,7 @@
           "elementId": "FJ1499",
           "conceptId": "FMA38470",
           "conceptName": "right flexor digitorum superficialis",
-          "nodeName": "forearm-flexors-right:FJ1499",
+          "nodeName": "flexor-digitorum-superficialis-right:FJ1499",
           "vertexCount": 435,
           "triangleCount": 866,
           "bounds": [
@@ -2708,12 +3570,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "flexor-digitorum-profundus-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1497",
           "conceptId": "FMA38479",
           "conceptName": "right flexor digitorum profundus",
-          "nodeName": "forearm-flexors-right:FJ1497",
+          "nodeName": "flexor-digitorum-profundus-right:FJ1497",
           "vertexCount": 2425,
           "triangleCount": 4838,
           "bounds": [
@@ -2734,17 +3603,17 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
-      "structureId": "forearm-extensors-right",
+      "structureId": "brachioradialis-right",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1487",
           "conceptId": "FMA38486",
           "conceptName": "right brachioradialis",
-          "nodeName": "forearm-extensors-right:FJ1487",
+          "nodeName": "brachioradialis-right:FJ1487",
           "vertexCount": 2439,
           "triangleCount": 4874,
           "bounds": [
@@ -2763,12 +3632,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-carpi-radialis-longus-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1490",
           "conceptId": "FMA38495",
           "conceptName": "right extensor carpi radialis longus",
-          "nodeName": "forearm-extensors-right:FJ1490",
+          "nodeName": "extensor-carpi-radialis-longus-right:FJ1490",
           "vertexCount": 1251,
           "triangleCount": 2474,
           "bounds": [
@@ -2787,12 +3663,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-carpi-radialis-brevis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1489",
           "conceptId": "FMA38498",
           "conceptName": "right extensor carpi radialis brevis",
-          "nodeName": "forearm-extensors-right:FJ1489",
+          "nodeName": "extensor-carpi-radialis-brevis-right:FJ1489",
           "vertexCount": 1055,
           "triangleCount": 2098,
           "bounds": [
@@ -2811,12 +3694,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-digitorum-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1492",
           "conceptId": "FMA38501",
           "conceptName": "right extensor digitorum",
-          "nodeName": "forearm-extensors-right:FJ1492",
+          "nodeName": "extensor-digitorum-right:FJ1492",
           "vertexCount": 2131,
           "triangleCount": 4294,
           "bounds": [
@@ -2835,12 +3725,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "extensor-carpi-ulnaris-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1472",
           "conceptId": "FMA38507",
           "conceptName": "right extensor carpi ulnaris",
-          "nodeName": "forearm-extensors-right:FJ1472",
+          "nodeName": "extensor-carpi-ulnaris-right:FJ1472",
           "vertexCount": 1189,
           "triangleCount": 2186,
           "bounds": [
@@ -2864,7 +3761,7 @@
           "elementId": "FJ1517",
           "conceptId": "FMA38507",
           "conceptName": "right extensor carpi ulnaris",
-          "nodeName": "forearm-extensors-right:FJ1517",
+          "nodeName": "extensor-carpi-ulnaris-right:FJ1517",
           "vertexCount": 600,
           "triangleCount": 1208,
           "bounds": [
@@ -2885,7 +3782,7 @@
           ]
         }
       ],
-      "elementCount": 6
+      "elementCount": 2
     },
     {
       "structureId": "gluteus-maximus-right",
@@ -2945,12 +3842,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "gluteus-minimus-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1420",
           "conceptId": "FMA22332",
           "conceptName": "right gluteus minimus",
-          "nodeName": "gluteus-medius-right:FJ1420",
+          "nodeName": "gluteus-minimus-right:FJ1420",
           "vertexCount": 2106,
           "triangleCount": 4208,
           "bounds": [
@@ -2971,17 +3875,17 @@
           ]
         }
       ],
-      "elementCount": 2
+      "elementCount": 1
     },
     {
-      "structureId": "hip-adductors-right",
+      "structureId": "adductor-longus-right",
       "sourceRole": "muscle",
       "elements": [
         {
           "elementId": "FJ1402",
           "conceptId": "FMA22456",
           "conceptName": "right adductor longus",
-          "nodeName": "hip-adductors-right:FJ1402",
+          "nodeName": "adductor-longus-right:FJ1402",
           "vertexCount": 1308,
           "triangleCount": 2616,
           "bounds": [
@@ -3000,12 +3904,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "adductor-brevis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1401",
           "conceptId": "FMA22452",
           "conceptName": "right adductor brevis",
-          "nodeName": "hip-adductors-right:FJ1401",
+          "nodeName": "adductor-brevis-right:FJ1401",
           "vertexCount": 734,
           "triangleCount": 1464,
           "bounds": [
@@ -3024,12 +3935,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "adductor-magnus-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1403",
           "conceptId": "FMA22459",
           "conceptName": "right adductor magnus",
-          "nodeName": "hip-adductors-right:FJ1403",
+          "nodeName": "adductor-magnus-right:FJ1403",
           "vertexCount": 2988,
           "triangleCount": 5972,
           "bounds": [
@@ -3048,12 +3966,19 @@
           "processing": [
             "fiber-aligned UVs"
           ]
-        },
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "gracilis-right",
+      "sourceRole": "muscle",
+      "elements": [
         {
           "elementId": "FJ1421",
           "conceptId": "FMA43883",
           "conceptName": "right gracilis",
-          "nodeName": "hip-adductors-right:FJ1421",
+          "nodeName": "gracilis-right:FJ1421",
           "vertexCount": 1586,
           "triangleCount": 3172,
           "bounds": [
@@ -3074,7 +3999,7 @@
           ]
         }
       ],
-      "elementCount": 4
+      "elementCount": 1
     },
     {
       "structureId": "soleus-right",
@@ -3192,10 +4117,697 @@
         }
       ],
       "elementCount": 2
+    },
+    {
+      "structureId": "thenar-muscles-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1483",
+          "conceptId": "FMA37386",
+          "conceptName": "right abductor pollicis brevis",
+          "nodeName": "thenar-muscles-right:FJ1483",
+          "vertexCount": 376,
+          "triangleCount": 744,
+          "bounds": [
+            [
+              -0.9537353515625,
+              0.9290771484375,
+              0.044189453125
+            ],
+            [
+              -0.830078125,
+              1.04931640625,
+              0.1378173828125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1469M",
+          "conceptId": "FMA37388",
+          "conceptName": "right flexor pollicis brevis",
+          "nodeName": "thenar-muscles-right:FJ1469M",
+          "vertexCount": 381,
+          "triangleCount": 714,
+          "bounds": [
+            [
+              0.8070068359375,
+              0.91845703125,
+              0.0511474609375
+            ],
+            [
+              0.9495849609375,
+              1.005126953125,
+              0.1390380859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1501",
+          "conceptId": "FMA37390",
+          "conceptName": "right opponens pollicis",
+          "nodeName": "thenar-muscles-right:FJ1501",
+          "vertexCount": 498,
+          "triangleCount": 956,
+          "bounds": [
+            [
+              -0.964111328125,
+              0.94140625,
+              0.0673828125
+            ],
+            [
+              -0.8134765625,
+              1.042724609375,
+              0.1259765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1481",
+          "conceptId": "FMA46121",
+          "conceptName": "oblique head of right adductor pollicis",
+          "nodeName": "thenar-muscles-right:FJ1481",
+          "vertexCount": 349,
+          "triangleCount": 658,
+          "bounds": [
+            [
+              -0.943603515625,
+              0.8970947265625,
+              0.0445556640625
+            ],
+            [
+              -0.8087158203125,
+              0.99169921875,
+              0.1199951171875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1515",
+          "conceptId": "FMA46123",
+          "conceptName": "transverse head of right adductor pollicis",
+          "nodeName": "thenar-muscles-right:FJ1515",
+          "vertexCount": 377,
+          "triangleCount": 754,
+          "bounds": [
+            [
+              -0.9449462890625,
+              0.8304443359375,
+              0.0478515625
+            ],
+            [
+              -0.8153076171875,
+              0.950439453125,
+              0.118896484375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 5
+    },
+    {
+      "structureId": "hypothenar-muscles-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1466",
+          "conceptId": "FMA37396",
+          "conceptName": "abductor digiti minimi of right hand",
+          "nodeName": "hypothenar-muscles-right:FJ1466",
+          "vertexCount": 246,
+          "triangleCount": 508,
+          "bounds": [
+            [
+              -0.750732421875,
+              0.8021240234375,
+              0.068115234375
+            ],
+            [
+              -0.696044921875,
+              1.007080078125,
+              0.125732421875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1470",
+          "conceptId": "FMA37398",
+          "conceptName": "flexor digiti minimi brevis of right hand",
+          "nodeName": "hypothenar-muscles-right:FJ1470",
+          "vertexCount": 172,
+          "triangleCount": 328,
+          "bounds": [
+            [
+              -0.7691650390625,
+              0.8089599609375,
+              0.068359375
+            ],
+            [
+              -0.712646484375,
+              0.9986572265625,
+              0.1229248046875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1482",
+          "conceptId": "FMA37400",
+          "conceptName": "opponens digiti minimi of right hand",
+          "nodeName": "hypothenar-muscles-right:FJ1482",
+          "vertexCount": 256,
+          "triangleCount": 484,
+          "bounds": [
+            [
+              -0.773681640625,
+              0.84619140625,
+              0.0587158203125
+            ],
+            [
+              -0.717041015625,
+              0.9937744140625,
+              0.105712890625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "hand-lumbricals-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1510",
+          "conceptId": "FMA42398",
+          "conceptName": "set of lumbricals of right hand",
+          "nodeName": "hand-lumbricals-right:FJ1510",
+          "vertexCount": 1378,
+          "triangleCount": 2668,
+          "bounds": [
+            [
+              -0.94580078125,
+              0.6610107421875,
+              0.056396484375
+            ],
+            [
+              -0.7066650390625,
+              0.94482421875,
+              0.1552734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "hand-interossei-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1509",
+          "conceptId": "FMA42404",
+          "conceptName": "set of dorsal interossei of right hand",
+          "nodeName": "hand-interossei-right:FJ1509",
+          "vertexCount": 1547,
+          "triangleCount": 2618,
+          "bounds": [
+            [
+              -0.93603515625,
+              0.76123046875,
+              0.0318603515625
+            ],
+            [
+              -0.7415771484375,
+              0.9783935546875,
+              0.1129150390625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1511",
+          "conceptId": "FMA42402",
+          "conceptName": "set of palmar interossei of right hand",
+          "nodeName": "hand-interossei-right:FJ1511",
+          "vertexCount": 533,
+          "triangleCount": 966,
+          "bounds": [
+            [
+              -0.8873291015625,
+              0.7579345703125,
+              0.0482177734375
+            ],
+            [
+              -0.73828125,
+              0.920166015625,
+              0.1180419921875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "abductor-hallucis-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1400",
+          "conceptId": "FMA37459",
+          "conceptName": "right abductor hallucis",
+          "nodeName": "abductor-hallucis-right:FJ1400",
+          "vertexCount": 536,
+          "triangleCount": 1068,
+          "bounds": [
+            [
+              -0.28076171875,
+              -1.704833984375,
+              -0.163330078125
+            ],
+            [
+              -0.169921875,
+              -1.622802734375,
+              0.26611328125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "flexor-digitorum-brevis-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1413",
+          "conceptId": "FMA37461",
+          "conceptName": "right flexor digitorum brevis",
+          "nodeName": "flexor-digitorum-brevis-right:FJ1413",
+          "vertexCount": 1214,
+          "triangleCount": 2436,
+          "bounds": [
+            [
+              -0.51806640625,
+              -1.727294921875,
+              -0.199951171875
+            ],
+            [
+              -0.184814453125,
+              -1.667724609375,
+              0.34423828125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "abductor-digiti-minimi-foot-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1390",
+          "conceptId": "FMA37463",
+          "conceptName": "abductor digiti minimi of right foot",
+          "nodeName": "abductor-digiti-minimi-foot-right:FJ1390",
+          "vertexCount": 644,
+          "triangleCount": 1276,
+          "bounds": [
+            [
+              -0.4873046875,
+              -1.717529296875,
+              -0.205810546875
+            ],
+            [
+              -0.193603515625,
+              -1.667236328125,
+              0.13818359375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "hallucis-deep-muscles-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1396",
+          "conceptId": "FMA45971",
+          "conceptName": "medial head of right flexor hallucis brevis",
+          "nodeName": "hallucis-deep-muscles-right:FJ1396",
+          "vertexCount": 492,
+          "triangleCount": 992,
+          "bounds": [
+            [
+              -0.30029296875,
+              -1.71533203125,
+              0.028564453125
+            ],
+            [
+              -0.21484375,
+              -1.596435546875,
+              0.27099609375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1393",
+          "conceptId": "FMA45973",
+          "conceptName": "lateral head of right flexor hallucis brevis",
+          "nodeName": "hallucis-deep-muscles-right:FJ1393",
+          "vertexCount": 947,
+          "triangleCount": 1742,
+          "bounds": [
+            [
+              -0.331298828125,
+              -1.7216796875,
+              0.029052734375
+            ],
+            [
+              -0.2158203125,
+              -1.604248046875,
+              0.271728515625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1398",
+          "conceptId": "FMA46018",
+          "conceptName": "oblique head of right adductor hallucis",
+          "nodeName": "hallucis-deep-muscles-right:FJ1398",
+          "vertexCount": 523,
+          "triangleCount": 1054,
+          "bounds": [
+            [
+              -0.356689453125,
+              -1.704833984375,
+              -0.005615234375
+            ],
+            [
+              -0.300537109375,
+              -1.61376953125,
+              0.20361328125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1445",
+          "conceptId": "FMA46020",
+          "conceptName": "transverse head of right adductor hallucis",
+          "nodeName": "hallucis-deep-muscles-right:FJ1445",
+          "vertexCount": 425,
+          "triangleCount": 818,
+          "bounds": [
+            [
+              -0.441650390625,
+              -1.70458984375,
+              0.12255859375
+            ],
+            [
+              -0.309814453125,
+              -1.681884765625,
+              0.220458984375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1407",
+          "conceptId": "FMA51144",
+          "conceptName": "right extensor hallucis brevis",
+          "nodeName": "hallucis-deep-muscles-right:FJ1407",
+          "vertexCount": 619,
+          "triangleCount": 1230,
+          "bounds": [
+            [
+              -0.328857421875,
+              -1.666015625,
+              -0.097412109375
+            ],
+            [
+              -0.28466796875,
+              -1.521240234375,
+              0.280517578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 5
+    },
+    {
+      "structureId": "foot-lumbricals-interossei-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1383",
+          "conceptId": "FMA37717",
+          "conceptName": "first lumbrical of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1383",
+          "vertexCount": 321,
+          "triangleCount": 646,
+          "bounds": [
+            [
+              -0.356689453125,
+              -1.709228515625,
+              -0.009033203125
+            ],
+            [
+              -0.244873046875,
+              -1.6474609375,
+              0.260009765625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1385",
+          "conceptId": "FMA37719",
+          "conceptName": "second lumbrical of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1385",
+          "vertexCount": 137,
+          "triangleCount": 266,
+          "bounds": [
+            [
+              -0.4072265625,
+              -1.7109375,
+              0.040283203125
+            ],
+            [
+              -0.279052734375,
+              -1.666259765625,
+              0.237548828125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1387",
+          "conceptId": "FMA37485",
+          "conceptName": "third lumbrical of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1387",
+          "vertexCount": 180,
+          "triangleCount": 368,
+          "bounds": [
+            [
+              -0.4345703125,
+              -1.71240234375,
+              0.031005859375
+            ],
+            [
+              -0.29638671875,
+              -1.66748046875,
+              0.20263671875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1389",
+          "conceptId": "FMA37483",
+          "conceptName": "fourth lumbrical of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1389",
+          "vertexCount": 178,
+          "triangleCount": 328,
+          "bounds": [
+            [
+              -0.45947265625,
+              -1.711669921875,
+              0.02685546875
+            ],
+            [
+              -0.314453125,
+              -1.667236328125,
+              0.1552734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1384",
+          "conceptId": "FMA37745",
+          "conceptName": "first plantar interosseous of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1384",
+          "vertexCount": 339,
+          "triangleCount": 674,
+          "bounds": [
+            [
+              -0.415283203125,
+              -1.695556640625,
+              0.077392578125
+            ],
+            [
+              -0.330322265625,
+              -1.621337890625,
+              0.233642578125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1386",
+          "conceptId": "FMA37743",
+          "conceptName": "second plantar interosseous of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1386",
+          "vertexCount": 322,
+          "triangleCount": 632,
+          "bounds": [
+            [
+              -0.436279296875,
+              -1.6943359375,
+              0.05517578125
+            ],
+            [
+              -0.35009765625,
+              -1.63037109375,
+              0.202880859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1388",
+          "conceptId": "FMA37741",
+          "conceptName": "third plantar interosseous of right foot",
+          "nodeName": "foot-lumbricals-interossei-right:FJ1388",
+          "vertexCount": 386,
+          "triangleCount": 772,
+          "bounds": [
+            [
+              -0.48486328125,
+              -1.700927734375,
+              0.020263671875
+            ],
+            [
+              -0.35791015625,
+              -1.656494140625,
+              0.1591796875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 7
     }
   ],
-  "structureCount": 44,
-  "meshCount": 118,
-  "triangleCount": 413638,
+  "structureCount": 96,
+  "meshCount": 170,
+  "triangleCount": 424356,
   "limitations": "Myotendinous clipping, distal quadriceps tapering, and cross-dataset tendon continuity are educational visual adaptations rather than clinically validated anatomy."
 }
