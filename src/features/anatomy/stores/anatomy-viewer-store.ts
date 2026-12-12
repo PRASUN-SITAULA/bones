@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { anchorForStructure } from "@/features/anatomy/data/bodyparts3d-asset";
-import { JOINT_MOVEMENTS, KNEE_TOUR } from "@/features/anatomy/data/mock-movements";
+import { JOINT_MOVEMENTS, LEARNING_TOURS, learningTourById, type LearningTourId } from "@/features/anatomy/data/mock-movements";
 import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
 import { regionById } from "@/features/anatomy/data/mock-regions";
 import { structureById } from "@/features/anatomy/data/mock-structures";
@@ -98,6 +98,7 @@ interface AnatomyViewerState {
   mobileNavigationOpen: boolean;
   mobileDetailsOpen: boolean;
   learningMode: boolean;
+  learningTourId: LearningTourId;
   learningStepIndex: number;
   activeJoint: JointId;
   jointAngles: Record<JointId, number>;
@@ -141,6 +142,7 @@ interface AnatomyViewerState {
   setMobileNavigationOpen: (open: boolean) => void;
   setMobileDetailsOpen: (open: boolean) => void;
   setLearningMode: (enabled: boolean) => void;
+  setLearningTour: (tourId: LearningTourId) => void;
   setLearningStep: (index: number) => void;
   nextLearningStep: () => void;
   previousLearningStep: () => void;
@@ -170,9 +172,36 @@ function structureBelongsToRegion(structure: { treePath: string[] }, regionId: s
   return region.treePath.every((part, index) => structure.treePath[index] === part);
 }
 
-function learningSelection(stepIndex: number) {
-  const step = KNEE_TOUR[stepIndex];
-  return step ? step.structureId : null;
+function applyLearningStepState(
+  state: AnatomyViewerState,
+  tourId: LearningTourId,
+  stepIndex: number,
+) {
+  const tour = learningTourById.get(tourId) ?? LEARNING_TOURS[0];
+  const boundedIndex = Math.max(0, Math.min(tour.steps.length - 1, stepIndex));
+  const step = tour.steps[boundedIndex];
+  const structure = structureById.get(step.structureId);
+  const jointAngles = initialJointAngles();
+  const activeJoint = step.demoPose?.joint ?? tour.defaultJoint;
+  if (step.demoPose) jointAngles[step.demoPose.joint] = step.demoPose.angle;
+  movementRuntime.angles = { ...jointAngles };
+  movementRuntime.angle = jointAngles[activeJoint];
+  const layerVisibility = structure && !state.layerVisibility[structure.type]
+    ? { ...state.layerVisibility, [structure.type]: true }
+    : state.layerVisibility;
+  return {
+    learningTourId: tour.id,
+    learningStepIndex: boundedIndex,
+    selectedIds: structure ? [structure.id] : state.selectedIds,
+    cameraRequest: structure
+      ? cameraFocusRequest(state.cameraRequest, anchorForStructure(structure), structure.focusDistance)
+      : state.cameraRequest,
+    layerVisibility,
+    activeJoint,
+    jointAngles,
+    movementAngle: jointAngles[activeJoint],
+    movementPlaying: false,
+  };
 }
 
 export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => ({
@@ -199,6 +228,7 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   mobileNavigationOpen: false,
   mobileDetailsOpen: false,
   learningMode: false,
+  learningTourId: "knee",
   learningStepIndex: 0,
   activeJoint: "knee",
   jointAngles: initialJointAngles(),
@@ -407,35 +437,38 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
 
   setLearningMode: (enabled) => {
     if (!enabled) {
-      set({ learningMode: false, learningStepIndex: 0, leftPanelOpen: true, rightPanelOpen: true });
+      const neutralAngles = initialJointAngles();
+      movementRuntime.angles = { ...neutralAngles };
+      movementRuntime.angle = 0;
+      set({
+        learningMode: false,
+        learningStepIndex: 0,
+        leftPanelOpen: true,
+        rightPanelOpen: true,
+        movementPlaying: false,
+        jointAngles: neutralAngles,
+        movementAngle: 0,
+      });
       return;
     }
-    const first = learningSelection(0);
-    const firstStructure = first ? structureById.get(first) : undefined;
     set((state) => ({
+      ...applyLearningStepState(state, state.learningTourId, 0),
       learningMode: true,
-      learningStepIndex: 0,
       leftPanelOpen: false,
       rightPanelOpen: false,
       mobileNavigationOpen: false,
-      selectedIds: first ? [first] : state.selectedIds,
-      cameraRequest: firstStructure
-        ? cameraFocusRequest(state.cameraRequest, anchorForStructure(firstStructure), firstStructure.focusDistance)
-        : state.cameraRequest,
+    }));
+  },
+
+  setLearningTour: (tourId) => {
+    set((state) => ({
+      ...applyLearningStepState(state, tourId, 0),
+      learningTourId: tourId,
     }));
   },
 
   setLearningStep: (index) => {
-    const boundedIndex = Math.max(0, Math.min(KNEE_TOUR.length - 1, index));
-    const structureId = learningSelection(boundedIndex);
-    const structure = structureId ? structureById.get(structureId) : undefined;
-    set((state) => ({
-      learningStepIndex: boundedIndex,
-      selectedIds: structureId ? [structureId] : state.selectedIds,
-      cameraRequest: structure
-        ? cameraFocusRequest(state.cameraRequest, anchorForStructure(structure), structure.focusDistance)
-        : state.cameraRequest,
-    }));
+    set((state) => applyLearningStepState(state, state.learningTourId, index));
   },
 
   nextLearningStep: () => get().setLearningStep(get().learningStepIndex + 1),
