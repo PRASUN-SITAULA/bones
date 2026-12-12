@@ -6,6 +6,7 @@ import { regionById } from "@/features/anatomy/data/mock-regions";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { movementRuntime } from "@/features/anatomy/stores/movement-runtime";
 import type {
+  CameraControlMode,
   CameraRequest,
   CameraView,
   LabelMode,
@@ -81,6 +82,7 @@ interface AnatomyViewerState {
   labelMode: LabelMode;
   viewMode: ViewMode;
   cameraRequest: CameraRequest | null;
+  cameraControlMode: CameraControlMode;
   activeRegionId: string;
   bookmarkedIds: string[];
   bookmarksOpen: boolean;
@@ -116,6 +118,9 @@ interface AnatomyViewerState {
   setViewMode: (mode: ViewMode) => void;
   requestCameraView: (view: CameraView) => void;
   resetCamera: () => void;
+  setCameraControlMode: (mode: CameraControlMode) => void;
+  toggleCameraControlMode: () => void;
+  nudgeCameraY: (deltaY: number) => void;
   focusStructure: (id: string) => void;
   focusPosition: (position: Vec3, distance?: number) => void;
   focusRegion: (regionId: string) => void;
@@ -174,6 +179,7 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   labelMode: "selected",
   viewMode: "normal",
   cameraRequest: null,
+  cameraControlMode: "orbit",
   activeRegionId: "full-body",
   bookmarkedIds: readStoredStringArray(BOOKMARKS_KEY),
   bookmarksOpen: false,
@@ -319,6 +325,20 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
         kind: "reset",
       },
       activeRegionId: "full-body",
+    })),
+
+  setCameraControlMode: (mode) => set({ cameraControlMode: mode }),
+
+  toggleCameraControlMode: () =>
+    set((state) => ({ cameraControlMode: state.cameraControlMode === "orbit" ? "pan" : "orbit" })),
+
+  nudgeCameraY: (deltaY) =>
+    set((state) => ({
+      cameraRequest: {
+        nonce: (state.cameraRequest?.nonce ?? 0) + 1,
+        kind: "nudge-y",
+        deltaY,
+      },
     })),
 
   focusStructure: (id) => {

@@ -55,13 +55,15 @@ export interface AnatomicalRegion {
 }
 
 export type CameraView = "front" | "back" | "left" | "right" | "top" | "bottom";
+export type CameraControlMode = "orbit" | "pan";
 
 export interface CameraRequest {
   nonce: number;
-  kind: "reset" | "view" | "focus";
+  kind: "view" | "focus" | "reset" | "nudge-y";
   view?: CameraView;
   target?: Vec3;
   distance?: number;
+  deltaY?: number;
 }
 
 export type LabelMode = "off" | "selected" | "all";

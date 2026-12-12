@@ -7,10 +7,13 @@ import {
   Bone,
   BicepsFlexed,
   Camera,
+  ChevronDown,
+  ChevronUp,
   Crosshair,
   Eye,
   EyeOff,
   Focus,
+  Hand,
   Layers,
   Link,
   Maximize,
@@ -82,6 +85,9 @@ export function AnatomyToolbar() {
   const setViewMode = useAnatomyViewerStore((state) => state.setViewMode);
   const requestCameraView = useAnatomyViewerStore((state) => state.requestCameraView);
   const resetCamera = useAnatomyViewerStore((state) => state.resetCamera);
+  const cameraControlMode = useAnatomyViewerStore((state) => state.cameraControlMode);
+  const toggleCameraControlMode = useAnatomyViewerStore((state) => state.toggleCameraControlMode);
+  const nudgeCameraY = useAnatomyViewerStore((state) => state.nudgeCameraY);
   const selectedIds = useAnatomyViewerStore((state) => state.selectedIds);
   const hiddenIds = useAnatomyViewerStore((state) => state.hiddenIds);
   const hideSelectedStructures = useAnatomyViewerStore((state) => state.hideSelectedStructures);
@@ -148,6 +154,19 @@ export function AnatomyToolbar() {
               {button.icon}
             </ToolbarButton>
           ))}
+          <ToolbarButton
+            label={cameraControlMode === "pan" ? "Pan mode active (click for orbit)" : "Pan mode (drag to move X/Y)"}
+            active={cameraControlMode === "pan"}
+            onClick={toggleCameraControlMode}
+          >
+            <Hand className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label="Move camera up (W / ↑)" onClick={() => nudgeCameraY(0.45)}>
+            <ChevronUp className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label="Move camera down (S / ↓)" onClick={() => nudgeCameraY(-0.45)}>
+            <ChevronDown className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
           <ToolbarButton label="Reset camera" onClick={resetCamera}>
             <RotateCcw className="size-3.5" aria-hidden="true" />
           </ToolbarButton>
