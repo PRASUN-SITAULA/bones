@@ -134,7 +134,7 @@ export function MovementControls() {
         ))}
       </div>
       <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
-        Educational kinematic model with coupled knee rollback, screw-home rotation, and patellar tracking; not clinically validated biomechanics.
+        Educational kinematic model with coupled knee rollback, screw-home rotation, patellar tracking, and scapulohumeral rhythm; not clinically validated biomechanics.
       </p>
     </section>
   );

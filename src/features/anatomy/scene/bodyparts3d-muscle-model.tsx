@@ -9,13 +9,17 @@ import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/feature
 import {
   applyJointGroupTransforms,
   createSegmentRoots,
+  inverseGlenohumeralPoint,
   LEFT_JOINT_PIVOTS,
   rotatePointAroundX,
-  rotatePointAroundZ,
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
+  transformGlenohumeralPoint,
   transformKneePoint,
+  transformPatellaPoint,
+  transformWorldHumerusPoint,
+  transformWorldScapulaPoint,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
 import {
@@ -27,6 +31,7 @@ import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
+import type { Vec3 } from "@/features/anatomy/types/anatomy";
 
 function ensureFloatNormals(mesh: THREE.Mesh) {
   const normal = mesh.geometry.getAttribute("normal");
@@ -40,7 +45,20 @@ function ensureFloatNormals(mesh: THREE.Mesh) {
   mesh.geometry.setAttribute("normal", new THREE.BufferAttribute(values, 3));
 }
 
-type MuscleDeformationKind = "knee" | "elbow" | "shoulder" | "ankle";
+type MuscleDeformationKind =
+  | "knee-gastrocnemius"
+  | "knee-gracilis"
+  | "knee-hamstring-tendons"
+  | "knee-quadriceps"
+  | "shoulder-deltoid"
+  | "shoulder-rotator-cuff"
+  | "shoulder-biceps-tendon"
+  | "shoulder-pectoralis"
+  | "shoulder-trapezius"
+  | "shoulder-serratus"
+  | "arm-biceps"
+  | "arm-triceps"
+  | "ankle";
 
 interface DeformationData {
   kind: MuscleDeformationKind;
@@ -50,7 +68,8 @@ interface DeformationData {
   centerZ: number;
   minY: number;
   maxY: number;
-  lastAngle: number;
+  lastAngleA: number;
+  lastAngleB: number;
 }
 
 interface BodyPartsMuscleMeshEntry extends RealMeshEntry {
@@ -65,10 +84,19 @@ interface PreparedBodyPartsMuscleModel {
 function deformationKindFor(structureId: string): MuscleDeformationKind | null {
   const parsed = parseSidedId(structureId);
   if (parsed.side !== "left") return null;
-  if (parsed.baseId === "hamstring-tendons" || parsed.baseId === "gastrocnemius") return "knee";
-  if (parsed.baseId === "biceps-muscle" || parsed.baseId === "triceps-brachii") return "elbow";
-  if (parsed.baseId === "deltoid") return "shoulder";
-  if (parsed.baseId === "soleus" || parsed.baseId === "tibialis-anterior") return "ankle";
+  if (parsed.baseId === "gastrocnemius") return "knee-gastrocnemius";
+  if (parsed.baseId === "gracilis") return "knee-gracilis";
+  if (parsed.baseId === "hamstring-tendons") return "knee-hamstring-tendons";
+  if (["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"].includes(parsed.baseId)) return "knee-quadriceps";
+  if (parsed.baseId === "deltoid") return "shoulder-deltoid";
+  if (parsed.baseId === "rotator-cuff") return "shoulder-rotator-cuff";
+  if (parsed.baseId === "biceps-tendon") return "shoulder-biceps-tendon";
+  if (parsed.baseId === "pectoralis-major") return "shoulder-pectoralis";
+  if (parsed.baseId === "trapezius") return "shoulder-trapezius";
+  if (parsed.baseId === "serratus-anterior") return "shoulder-serratus";
+  if (parsed.baseId === "biceps-muscle") return "arm-biceps";
+  if (parsed.baseId === "triceps-brachii") return "arm-triceps";
+  if (["soleus", "tibialis-anterior"].includes(parsed.baseId)) return "ankle";
   return null;
 }
 
@@ -123,7 +151,8 @@ function prepareBodyPartsMuscleScene(sourceScene: THREE.Group): PreparedBodyPart
             centerZ: zTotal / Math.max(count, 1),
             minY,
             maxY,
-            lastAngle: Number.NaN,
+            lastAngleA: Number.NaN,
+            lastAngleB: Number.NaN,
           };
         }
       }
@@ -150,33 +179,89 @@ function applyMuscleDeformation(
 ) {
   const deformation = entry.deformation;
   if (!deformation) return;
-  const angle = angles[deformation.kind];
-  if (Math.abs(angle - deformation.lastAngle) < 0.01) return;
-  deformation.lastAngle = angle;
+  const kind = deformation.kind;
+  const angleA = kind.startsWith("knee-") ? angles.knee
+    : kind.startsWith("shoulder-") ? angles.shoulder
+    : kind.startsWith("arm-") ? angles.elbow
+    : angles.ankle;
+  const angleB = kind.startsWith("arm-") ? angles.shoulder : angleA;
+  if (Math.abs(angleA - deformation.lastAngleA) < 0.01 && Math.abs(angleB - deformation.lastAngleB) < 0.01) return;
+  deformation.lastAngleA = angleA;
+  deformation.lastAngleB = angleB;
 
   const positions = deformation.attribute.array;
   if (!(positions instanceof Float32Array)) return;
   const base = deformation.basePositions;
   const isBiceps = entry.structure.id.startsWith("biceps-muscle-");
+  const knee = angles.knee;
+  const shoulderAngle = angles.shoulder;
+  const elbow = angles.elbow;
+  const ankle = angles.ankle;
+  const elbowRad = (elbow * Math.PI) / 180;
+  const ankleRad = (ankle * Math.PI) / 180;
 
   for (let index = 0; index < base.length; index += 3) {
     const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
     const longitudinal = longitudinalFor(deformation, point[1]);
-    let transformed = point;
-    if (deformation.kind === "knee") {
-      transformed = transformKneePoint(point, smoothstep(0.08, 0.92, longitudinal), angle);
-    } else if (deformation.kind === "elbow") {
-      transformed = rotatePointAroundX(point, LEFT_JOINT_PIVOTS.elbow, -(angle * Math.PI / 180) * smoothstep(0.25, 0.95, longitudinal));
-    } else if (deformation.kind === "shoulder") {
-      transformed = rotatePointAroundZ(point, LEFT_JOINT_PIVOTS.shoulder, (angle * Math.PI / 180) * smoothstep(0.15, 0.92, longitudinal));
-    } else {
-      transformed = rotatePointAroundX(point, LEFT_JOINT_PIVOTS.ankle, (angle * Math.PI / 180) * smoothstep(0.55, 0.98, longitudinal));
+    let transformed: Vec3 = point;
+    switch (kind) {
+      case "knee-gastrocnemius":
+        transformed = transformKneePoint(point, smoothstep(-0.16, -0.42, point[1]), knee);
+        break;
+      case "knee-gracilis":
+        transformed = transformKneePoint(point, smoothstep(-0.18, -0.42, point[1]), knee);
+        break;
+      case "knee-hamstring-tendons":
+        transformed = transformKneePoint(point, smoothstep(-0.20, -0.40, point[1]), knee);
+        break;
+      case "knee-quadriceps":
+        transformed = point[1] < -0.02
+          ? transformPatellaPoint(point, smoothstep(-0.02, -0.24, point[1]), knee)
+          : point;
+        break;
+      case "shoulder-deltoid":
+        transformed = transformGlenohumeralPoint(point, smoothstep(2.68, 2.32, point[1]), shoulderAngle);
+        break;
+      case "shoulder-rotator-cuff":
+        transformed = transformGlenohumeralPoint(point, smoothstep(0.445, 0.545, point[0]), shoulderAngle);
+        break;
+      case "shoulder-biceps-tendon":
+        transformed = transformGlenohumeralPoint(point, smoothstep(2.66, 2.46, point[1]), shoulderAngle);
+        break;
+      case "shoulder-pectoralis":
+        transformed = transformWorldHumerusPoint(point, smoothstep(0.30, 0.52, point[0]), shoulderAngle);
+        break;
+      case "shoulder-trapezius":
+        transformed = transformWorldScapulaPoint(point, smoothstep(0.18, 0.44, point[0]), shoulderAngle);
+        break;
+      case "shoulder-serratus":
+        transformed = transformWorldScapulaPoint(point, smoothstep(-0.12, -0.28, point[2]), shoulderAngle);
+        break;
+      case "arm-biceps": {
+        const wProx = smoothstep(2.46, 2.66, point[1]);
+        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAngle) : point;
+        const wDist = smoothstep(0.25, 0.95, longitudinal);
+        if (wDist > 0) p = rotatePointAroundX(p, LEFT_JOINT_PIVOTS.elbow, -elbowRad * wDist);
+        transformed = p;
+        break;
+      }
+      case "arm-triceps": {
+        const wProx = smoothstep(0.50, 0.43, point[0]) * smoothstep(2.42, 2.58, point[1]);
+        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAngle) : point;
+        const wDist = smoothstep(0.25, 0.95, longitudinal);
+        if (wDist > 0) p = rotatePointAroundX(p, LEFT_JOINT_PIVOTS.elbow, -elbowRad * wDist);
+        transformed = p;
+        break;
+      }
+      default:
+        transformed = rotatePointAroundX(point, LEFT_JOINT_PIVOTS.ankle, ankleRad * smoothstep(0.55, 0.98, longitudinal));
+        break;
     }
 
     let x = transformed[0];
     let z = transformed[2];
     if (isBiceps) {
-      const bulge = 1 + 0.06 * Math.sin(longitudinal * Math.PI) * Math.min(Math.max(angle, 0) / 120, 1);
+      const bulge = 1 + 0.06 * Math.sin(longitudinal * Math.PI) * Math.min(Math.max(elbow, 0) / 120, 1);
       x = deformation.centerX + (x - deformation.centerX) * bulge;
       z = deformation.centerZ + (z - deformation.centerZ) * bulge;
     }
@@ -237,7 +322,7 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
     <Bvh firstHitOnly>
       <group name="bodyparts3d-real-muscles-and-tendons">
         <primitive object={prepared.roots.staticRoot} {...interactionProps} />
-        <primitive object={prepared.roots.shoulderPivot} {...interactionProps} />
+        <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>
     </Bvh>

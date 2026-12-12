@@ -107,6 +107,8 @@ export function SkeletonModel() {
   const schematicStructures = ANATOMICAL_STRUCTURES.filter(isSchematicAvailable);
   const staticStructures = schematicStructures.filter((structure) => segmentForStructureId(structure.id) === "static");
   const articulatedBySegment: Record<Exclude<KinematicSegment, "static">, AnatomicalStructure[]> = {
+    "left-clavicle": [],
+    "left-scapula": [],
     "left-upper-arm": [],
     "left-forearm": [],
     "left-thigh": [],
@@ -132,6 +134,8 @@ export function SkeletonModel() {
       <SchematicTrunkMuscles />
       {renderStructures(staticStructures)}
       <ArticulatedLimbGroups
+        clavicle={renderStructures(articulatedBySegment["left-clavicle"])}
+        scapula={renderStructures(articulatedBySegment["left-scapula"])}
         upperArm={renderStructures(articulatedBySegment["left-upper-arm"])}
         forearm={renderStructures(articulatedBySegment["left-forearm"])}
         thigh={renderStructures(articulatedBySegment["left-thigh"])}

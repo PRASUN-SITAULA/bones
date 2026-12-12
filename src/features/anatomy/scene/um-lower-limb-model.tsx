@@ -70,6 +70,24 @@ function deformationKindFor(structureId: string): UmDeformationKind | null {
   return null;
 }
 
+
+const KNEE_LIGAMENT_AXES: Record<string, { from: Vec3; to: Vec3 }> = {
+  "acl-left": { from: [0.256, -0.288, -0.118], to: [0.232, -0.342, -0.052] },
+  "pcl-left": { from: [0.208, -0.285, -0.112], to: [0.236, -0.360, -0.145] },
+  "mcl-left": { from: [0.118, -0.265, -0.090], to: [0.132, -0.435, -0.088] },
+  "lcl-left": { from: [0.348, -0.262, -0.105], to: [0.344, -0.402, -0.138] },
+};
+
+function axisProgress(point: Vec3, from: Vec3, to: Vec3) {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const dz = to[2] - from[2];
+  const lengthSq = dx * dx + dy * dy + dz * dz;
+  if (lengthSq < 1e-8) return 0;
+  const dot = (point[0] - from[0]) * dx + (point[1] - from[1]) * dy + (point[2] - from[2]) * dz;
+  return Math.max(0, Math.min(1, dot / lengthSq));
+}
+
 function prepareUmScene(sourceScene: THREE.Group): PreparedUmModel {
   const clonedScene = sourceScene.clone(true);
   const roots = createSegmentRoots();
@@ -148,13 +166,15 @@ function applyUmDeformation(entry: UmMeshEntry, angles: Record<JointId, number>)
     const longitudinal = longitudinalFor(deformation, point[1]);
     let transformed: Vec3 = point;
     if (deformation.kind === "knee-ligament") {
-      transformed = transformKneePoint(point, smoothstep(0.08, 0.92, longitudinal), angle);
+      const axis = KNEE_LIGAMENT_AXES[entry.structure.id];
+      const t = axis ? axisProgress(point, axis.from, axis.to) : longitudinal;
+      transformed = transformKneePoint(point, smoothstep(0.08, 0.92, t), angle);
     } else if (deformation.kind === "quadriceps-tendon") {
-      transformed = transformPatellaPoint(point, smoothstep(0.08, 0.92, longitudinal), angle);
+      transformed = transformPatellaPoint(point, smoothstep(-0.02, -0.24, point[1]), angle);
     } else if (deformation.kind === "patellar-ligament") {
       const patellaPosition = transformPatellaPoint(point, 1, angle);
       const tibiaPosition = transformKneePoint(point, 1, angle);
-      transformed = lerpVec3(patellaPosition, tibiaPosition, smoothstep(0.08, 0.92, longitudinal));
+      transformed = lerpVec3(patellaPosition, tibiaPosition, smoothstep(-0.348, -0.455, point[1]));
     } else {
       transformed = rotatePointAroundX(
         point,
@@ -221,7 +241,7 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
     <Bvh firstHitOnly>
       <group name="um-real-lower-limb-soft-tissues">
         <primitive object={prepared.roots.staticRoot} {...interactionProps} />
-        <primitive object={prepared.roots.shoulderPivot} {...interactionProps} />
+        <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>
     </Bvh>

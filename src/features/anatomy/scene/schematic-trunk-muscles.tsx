@@ -1,10 +1,12 @@
 import { useMemo } from "react";
-import type { ThreeEvent } from "@react-three/fiber";
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh } from "@react-three/drei";
 import * as THREE from "three";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/muscle-tissue-material";
 import { anatomyIdFromObject, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
+import { smoothstep, transformWorldHumerusPoint } from "@/features/anatomy/scene/joint-kinematics";
+import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { StructureSide } from "@/features/anatomy/types/anatomy";
@@ -116,6 +118,32 @@ function latissimusSections(side: StructureSide): LoftSection[] {
   return sections;
 }
 
+interface LatissimusDeformation {
+  entry: RealMeshEntry;
+  attribute: THREE.BufferAttribute;
+  basePositions: Float32Array;
+  lastAngle: number;
+}
+
+function deformLatissimusInsertion(deformation: LatissimusDeformation, angle: number) {
+  if (Math.abs(angle - deformation.lastAngle) < 0.01) return;
+  deformation.lastAngle = angle;
+
+  const positions = deformation.attribute.array;
+  if (!(positions instanceof Float32Array)) return;
+  const base = deformation.basePositions;
+  for (let index = 0; index < base.length; index += 3) {
+    const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
+    const transformed = transformWorldHumerusPoint(point, smoothstep(2.10, 2.44, point[1]), angle);
+    positions[index] = transformed[0];
+    positions[index + 1] = transformed[1];
+    positions[index + 2] = transformed[2];
+  }
+  deformation.attribute.needsUpdate = true;
+  deformation.entry.mesh.geometry.computeVertexNormals();
+  (deformation.entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
+}
+
 export function SchematicTrunkMuscles() {
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
@@ -141,6 +169,25 @@ export function SchematicTrunkMuscles() {
   }, []);
 
   useRealMeshPresentation(entries);
+
+  const latissimusDeformation = useMemo((): LatissimusDeformation | null => {
+    const entry = entries.find((candidate) => candidate.structure.id === "latissimus-dorsi-left");
+    if (!entry) return null;
+    const attribute = entry.mesh.geometry.getAttribute("position");
+    if (!(attribute instanceof THREE.BufferAttribute) || !(attribute.array instanceof Float32Array)) return null;
+    return {
+      entry,
+      attribute,
+      basePositions: new Float32Array(attribute.array),
+      lastAngle: Number.NaN,
+    };
+  }, [entries]);
+
+  useFrame(() => {
+    if (!latissimusDeformation) return;
+    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
+    deformLatissimusInsertion(latissimusDeformation, angles.shoulder);
+  });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     const anatomyId = anatomyIdFromObject(event.object);

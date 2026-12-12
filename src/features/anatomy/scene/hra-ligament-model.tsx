@@ -226,7 +226,7 @@ export function HraKneeLigamentModel({
     <Bvh firstHitOnly>
       <group name="hra-real-knee-ligaments">
         <primitive object={prepared.roots.staticRoot} {...interactionProps} />
-        <primitive object={prepared.roots.shoulderPivot} {...interactionProps} />
+        <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>
     </Bvh>
