@@ -29,6 +29,8 @@ export function applyRealMeshPresentation(
   const opacity = presentation.opacity;
   const transparent = opacity < 1;
   entry.mesh.visible = presentation.visible;
+  if (presentation.visible) entry.mesh.layers.enable(0);
+  else entry.mesh.layers.disable(0);
   const baseColor = presentation.selected ? presentation.baseColor : entry.naturalBaseColor ?? presentation.baseColor;
   entry.material.color.set(baseColor);
   entry.material.opacity = opacity;
