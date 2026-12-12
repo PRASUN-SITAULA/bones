@@ -4,6 +4,7 @@ import { ContactShadows, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { AnatomyLabels, HoverTooltip } from "@/features/anatomy/scene/anatomy-labels";
 import { AttachmentMarkers } from "@/features/anatomy/scene/attachment-markers";
+import { JointRomGuide } from "@/features/anatomy/scene/joint-rom-guide";
 import { SkeletonModel } from "@/features/anatomy/scene/skeleton-model";
 import {
   BODYPARTS3D_SKELETON_URL,
@@ -331,6 +332,7 @@ export function AnatomyScene() {
       <pointLight position={[0, 2.4, 2.2]} intensity={0.35} color="#E7D5B2" />
       <SkeletonModel />
       <AttachmentMarkers />
+      <JointRomGuide />
       <AnatomyLabels />
       <HoverTooltip />
       <group position={[0, -1.82, 0]}>

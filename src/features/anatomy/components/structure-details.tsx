@@ -1,5 +1,8 @@
 import { Bookmark, Bone, CircleDot, Move3d, X } from "lucide-react";
 import { muscleLayerForStructure } from "@/features/anatomy/data/muscle-layers";
+import { getClinicalNotes, getJointPrimeMovers, getMovementBehaviorNote } from "@/features/anatomy/data/structure-enrichment";
+import { getConnectiveTissueStrain, getMuscleActivation } from "@/features/anatomy/scene/biomechanics-overlay";
+import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
 import { AttachmentView } from "@/features/anatomy/components/attachment-view";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -52,6 +55,7 @@ function StructureTypeBadge({ structure }: { structure: AnatomicalStructure }) {
 }
 
 function OverviewTab({ structure }: { structure: AnatomicalStructure }) {
+  const clinicalNotes = getClinicalNotes(parseSidedId(structure.id).baseId);
   return (
     <div className="space-y-3">
       <DetailSection title="Description">
@@ -75,13 +79,125 @@ function OverviewTab({ structure }: { structure: AnatomicalStructure }) {
           ))}
         </ul>
       </DetailSection>
+      {clinicalNotes.length > 0 ? (
+        <DetailSection title="Clinical & injury context">
+          <div className="space-y-2.5">
+            {clinicalNotes.map((note) => (
+              <div key={note.title}>
+                <div className="text-xs font-medium text-foreground">{note.title}</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{note.summary}</p>
+              </div>
+            ))}
+            <p className="text-[10px] italic text-muted-foreground/80">Educational summary, not medical advice.</p>
+          </div>
+        </DetailSection>
+      ) : null}
     </div>
   );
 }
 
 function FunctionTab({ structure }: { structure: AnatomicalStructure }) {
+  const jointAngles = useAnatomyViewerStore((state) => state.jointAngles);
+  const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
+  const setActiveJoint = useAnatomyViewerStore((state) => state.setActiveJoint);
+  const baseId = parseSidedId(structure.id).baseId;
+  const primeMovers = getJointPrimeMovers(structure);
+  const behaviorNote = getMovementBehaviorNote(baseId);
+  const isLeftMuscle = structure.type === "muscle" && (structure.id.endsWith("-left") || structure.id === "sternocleidomastoid-right");
+  const isLeftConnective = (structure.type === "ligament" || structure.type === "tendon") && structure.id.endsWith("-left");
+  const activation = isLeftMuscle ? getMuscleActivation(structure.id, jointAngles) : null;
+  const strain = isLeftConnective ? getConnectiveTissueStrain(structure.id, jointAngles) : null;
+  const showLiveState = Boolean(activation || strain || behaviorNote || primeMovers);
+
   return (
     <div className="space-y-3">
+      {showLiveState ? (
+        <DetailSection title="Live kinematic state">
+          <div className="space-y-2">
+            {activation ? (
+              <div className="flex items-center gap-2 text-xs">
+                <span
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: activation.role === "agonist" ? "#FF6B4A" : "#4DA6FF" }}
+                  aria-hidden="true"
+                />
+                <span className="text-foreground">
+                  {activation.role === "agonist" ? "Agonist" : "Antagonist"} — {Math.round(activation.intensity * 100)}% activation at current joint angles
+                </span>
+              </div>
+            ) : null}
+            {strain ? (
+              <div className="flex items-center gap-2 text-xs">
+                <span
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: strain.state === "taut" ? "#EF4444" : "#38BDF8" }}
+                  aria-hidden="true"
+                />
+                <span className="text-foreground">
+                  {strain.state === "taut" ? "Taut" : "Slack"} — {strain.strain > 0 ? "+" : ""}{Math.round(strain.strain * 100)}% length change at current joint angles
+                </span>
+              </div>
+            ) : null}
+            {!activation && !strain && (isLeftMuscle || isLeftConnective) ? (
+              <p className="text-xs text-muted-foreground">Near neutral length and activation at the current joint angles.</p>
+            ) : null}
+            {behaviorNote ? <p className="text-xs leading-relaxed text-muted-foreground">{behaviorNote}</p> : null}
+            {primeMovers ? (
+              <button
+                type="button"
+                className="cursor-pointer rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[11px] text-primary transition-colors hover:bg-primary/20"
+                onClick={() => setActiveJoint(primeMovers.jointId)}
+              >
+                Open in Movement
+              </button>
+            ) : null}
+          </div>
+        </DetailSection>
+      ) : null}
+      {primeMovers ? (
+        <DetailSection title="Joint prime movers & stabilizers">
+          <div className="space-y-2.5">
+            {primeMovers.groups.map((group) => (
+              <div key={group.movement}>
+                <div className="mb-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">{group.movement}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {group.primeMovers.map((id) => {
+                    const mover = structureById.get(id);
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        className="cursor-pointer rounded-full border border-border bg-background/40 px-2 py-0.5 text-[11px] text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                        onClick={() => selectStructure(id, { focus: true })}
+                      >
+                        {mover?.name ?? id}
+                      </button>
+                    );
+                  })}
+                </div>
+                {group.stabilizers && group.stabilizers.length > 0 ? (
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] text-muted-foreground">stabilized by</span>
+                    {group.stabilizers.map((id) => {
+                      const stabilizer = structureById.get(id);
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          className="cursor-pointer rounded-full border border-border/60 bg-background/20 px-2 py-0.5 text-[10px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                          onClick={() => selectStructure(id, { focus: true })}
+                        >
+                          {stabilizer?.name ?? id}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </DetailSection>
+      ) : null}
       <DetailSection title="Primary function">
         <div className="space-y-2">
           {structure.functions.map((item) => (

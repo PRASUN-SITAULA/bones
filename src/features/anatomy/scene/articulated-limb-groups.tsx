@@ -21,24 +21,30 @@ function subtract(a: Vec3, b: Vec3): Vec3 {
 }
 
 export function ArticulatedLimbGroups({
+  headNeck,
   clavicle,
   scapula,
   upperArm,
   forearm,
+  hand,
   thigh,
   patella,
   lowerLeg,
   foot,
 }: {
+  headNeck?: ReactNode;
   clavicle?: ReactNode;
   scapula?: ReactNode;
   upperArm?: ReactNode;
   forearm?: ReactNode;
+  hand?: ReactNode;
   thigh?: ReactNode;
   patella?: ReactNode;
   lowerLeg?: ReactNode;
   foot?: ReactNode;
 }) {
+  const neckRef = useRef<THREE.Group>(null);
+  const wristRef = useRef<THREE.Group>(null);
   const clavicleRef = useRef<THREE.Group>(null);
   const scapulaRef = useRef<THREE.Group>(null);
   const shoulderRef = useRef<THREE.Group>(null);
@@ -49,11 +55,15 @@ export function ArticulatedLimbGroups({
   const ankleRef = useRef<THREE.Group>(null);
   const shoulder = LEFT_JOINT_PIVOTS.shoulder;
   const elbow = LEFT_JOINT_PIVOTS.elbow;
+  const wrist = LEFT_JOINT_PIVOTS.wrist;
+  const neck = LEFT_JOINT_PIVOTS.neck;
   const hip = LEFT_JOINT_PIVOTS.hip;
   const knee = LEFT_JOINT_PIVOTS.knee;
   const ankle = LEFT_JOINT_PIVOTS.ankle;
 
   useFrame(() => {
+    const neckPivot = neckRef.current;
+    const wristPivot = wristRef.current;
     const claviclePivot = clavicleRef.current;
     const scapulaPivot = scapulaRef.current;
     const shoulderPivot = shoulderRef.current;
@@ -62,15 +72,18 @@ export function ArticulatedLimbGroups({
     const patellaPivot = patellaRef.current;
     const kneePivot = kneeRef.current;
     const anklePivot = ankleRef.current;
-    if (!claviclePivot || !scapulaPivot || !shoulderPivot || !elbowPivot || !hipPivot || !patellaPivot || !kneePivot || !anklePivot) return;
+    if (!neckPivot || !wristPivot || !claviclePivot || !scapulaPivot || !shoulderPivot || !elbowPivot || !hipPivot || !patellaPivot || !kneePivot || !anklePivot) return;
     applyJointGroupTransforms(
-      { claviclePivot, scapulaPivot, shoulderPivot, elbowPivot, hipPivot, patellaPivot, kneePivot, anklePivot },
+      { neckPivot, wristPivot, claviclePivot, scapulaPivot, shoulderPivot, elbowPivot, hipPivot, patellaPivot, kneePivot, anklePivot },
       resolveJointAngles(useAnatomyViewerStore.getState()),
     );
   });
 
   return (
     <>
+      <group ref={neckRef} position={neck} name="neck-schematic-pivot">
+        <group position={negative(neck)}>{headNeck}</group>
+      </group>
       <group ref={clavicleRef} position={LEFT_SC_PIVOT} name="left-clavicle-schematic-pivot">
         <group position={negative(LEFT_SC_PIVOT)}>{clavicle}</group>
         <group ref={scapulaRef} position={subtract(LEFT_AC_PIVOT, LEFT_SC_PIVOT)} rotation-order="ZXY">
@@ -79,6 +92,9 @@ export function ArticulatedLimbGroups({
             <group position={negative(shoulder)}>{upperArm}</group>
             <group ref={elbowRef} position={subtract(elbow, shoulder)}>
               <group position={negative(elbow)}>{forearm}</group>
+              <group ref={wristRef} position={subtract(wrist, elbow)}>
+                <group position={negative(wrist)}>{hand}</group>
+              </group>
             </group>
           </group>
         </group>

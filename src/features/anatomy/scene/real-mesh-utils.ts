@@ -1,5 +1,7 @@
 import * as THREE from "three";
+import { applyBiomechanicsToEntry } from "@/features/anatomy/scene/biomechanics-overlay";
 import { ANATOMY_SELECTION_COLOR, getStructureVisualPresentation } from "@/features/anatomy/scene/visual-presentation";
+import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { AnatomicalStructure } from "@/features/anatomy/types/anatomy";
 
@@ -50,4 +52,13 @@ export function applyRealMeshPresentation(
       : attachmentColor ?? (hovered || presentation.related ? baseColor : "#000000"),
   );
   entry.material.emissiveIntensity = presentation.selected ? 0.32 : attachmentColor ? 0.24 : hovered || presentation.related ? 0.18 : 0;
+  if (
+    state.showBiomechanics
+    && !presentation.selected
+    && !hovered
+    && !presentation.attachmentRole
+    && (entry.structure.id.endsWith("-left") || entry.structure.id === "sternocleidomastoid-right")
+  ) {
+    applyBiomechanicsToEntry(entry, state, resolveJointAngles(state));
+  }
 }

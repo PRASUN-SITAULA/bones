@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -18,8 +18,10 @@ import {
   type JointId,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
+import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
+  applyRealMeshPresentation,
   type RealMeshEntry,
 } from "@/features/anatomy/scene/real-mesh-utils";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
@@ -203,10 +205,16 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
 
   useRealMeshPresentation(prepared.entries);
 
+  const overlayAnglesRef = useRef<number[]>(createOverlayAngleTracker());
+
   useFrame(() => {
-    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
+    const state = useAnatomyViewerStore.getState();
+    const angles = resolveJointAngles(state);
     applyJointGroupTransforms(prepared.roots, angles);
     for (const entry of prepared.entries) applyUmDeformation(entry, angles);
+    if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
+      applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
+    }
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
@@ -241,6 +249,7 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
     <Bvh firstHitOnly>
       <group name="um-real-lower-limb-soft-tissues">
         <primitive object={prepared.roots.staticRoot} {...interactionProps} />
+        <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>

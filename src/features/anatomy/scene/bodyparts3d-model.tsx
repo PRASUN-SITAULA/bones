@@ -92,6 +92,7 @@ export function BodyParts3DModel() {
     <Bvh firstHitOnly>
       <group name="bodyparts3d-real-skeleton">
         <primitive object={prepared.roots.staticRoot} {...interactionProps} />
+        <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>

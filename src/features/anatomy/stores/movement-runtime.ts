@@ -5,8 +5,11 @@ const initialAngles = (): Record<JointId, number> => ({
   shoulder: 0,
   "shoulder-flexion": 0,
   elbow: 0,
+  wrist: 0,
   hip: 0,
+  "hip-abduction": 0,
   ankle: 0,
+  neck: 0,
 });
 
 export const movementRuntime = {

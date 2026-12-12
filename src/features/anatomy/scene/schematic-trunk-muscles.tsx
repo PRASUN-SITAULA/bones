@@ -1,10 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh } from "@react-three/drei";
 import * as THREE from "three";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/muscle-tissue-material";
-import { anatomyIdFromObject, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
+import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
+import { anatomyIdFromObject, applyRealMeshPresentation, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
 import { smoothstep, transformWorldHumerusPoint } from "@/features/anatomy/scene/joint-kinematics";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
@@ -186,10 +187,17 @@ export function SchematicTrunkMuscles() {
     };
   }, [entries]);
 
+  const overlayAnglesRef = useRef<number[]>(createOverlayAngleTracker());
+
   useFrame(() => {
-    if (!latissimusDeformation) return;
-    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
-    deformLatissimusInsertion(latissimusDeformation, angles.shoulder, angles["shoulder-flexion"]);
+    const state = useAnatomyViewerStore.getState();
+    const angles = resolveJointAngles(state);
+    if (latissimusDeformation) {
+      deformLatissimusInsertion(latissimusDeformation, angles.shoulder, angles["shoulder-flexion"]);
+    }
+    if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
+      applyBiomechanicsOverlayToEntries(entries, state, applyRealMeshPresentation);
+    }
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {

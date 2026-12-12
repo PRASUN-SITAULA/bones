@@ -14,7 +14,8 @@ function fullPresentationChanged(state: AnatomyState, previous: AnatomyState) {
     || state.layerVisibility !== previous.layerVisibility
     || state.muscleLayerVisibility !== previous.muscleLayerVisibility
     || state.superficialMuscleMode !== previous.superficialMuscleMode
-    || state.showAttachments !== previous.showAttachments;
+    || state.showAttachments !== previous.showAttachments
+    || state.showBiomechanics !== previous.showBiomechanics;
 }
 
 export function useRealMeshPresentation(entries: RealMeshEntry[]) {

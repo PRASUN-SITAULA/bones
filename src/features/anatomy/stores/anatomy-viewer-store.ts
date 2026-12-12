@@ -41,8 +41,11 @@ const initialJointAngles = (): Record<JointId, number> => ({
   shoulder: 0,
   "shoulder-flexion": 0,
   elbow: 0,
+  wrist: 0,
   hip: 0,
+  "hip-abduction": 0,
   ankle: 0,
+  neck: 0,
 });
 
 const initialLayerVisibility: Record<StructureType, boolean> = {
@@ -80,6 +83,8 @@ interface AnatomyViewerState {
   muscleLayerVisibility: Record<MuscleLayer, boolean>;
   superficialMuscleMode: SuperficialMuscleMode;
   showAttachments: boolean;
+  showBiomechanics: boolean;
+  showRomGuide: boolean;
   labelMode: LabelMode;
   viewMode: ViewMode;
   cameraRequest: CameraRequest | null;
@@ -113,6 +118,8 @@ interface AnatomyViewerState {
   cycleSuperficialMuscleMode: () => void;
   setShowAttachments: (enabled: boolean) => void;
   toggleShowAttachments: () => void;
+  toggleShowBiomechanics: () => void;
+  toggleShowRomGuide: () => void;
 
   showAllLayers: () => void;
   setLabelMode: (mode: LabelMode) => void;
@@ -177,6 +184,8 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   muscleLayerVisibility: { superficial: true, deep: true },
   superficialMuscleMode: "solid",
   showAttachments: false,
+  showBiomechanics: true,
+  showRomGuide: true,
   labelMode: "selected",
   viewMode: "normal",
   cameraRequest: null,
@@ -291,6 +300,10 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
 
   setShowAttachments: (enabled) => set({ showAttachments: enabled }),
   toggleShowAttachments: () => set((state) => ({ showAttachments: !state.showAttachments })),
+
+  toggleShowBiomechanics: () => set((state) => ({ showBiomechanics: !state.showBiomechanics })),
+
+  toggleShowRomGuide: () => set((state) => ({ showRomGuide: !state.showRomGuide })),
 
   showAllLayers: () =>
     set({

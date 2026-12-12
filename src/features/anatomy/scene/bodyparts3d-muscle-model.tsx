@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -13,6 +13,7 @@ import {
   inverseGlenohumeralPoint,
   LEFT_JOINT_PIVOTS,
   rotatePointAroundX,
+  rotatePointAroundY,
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
@@ -24,8 +25,10 @@ import {
   transformWorldScapulaPoint,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
+import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
+  applyRealMeshPresentation,
   type RealMeshEntry,
 } from "@/features/anatomy/scene/real-mesh-utils";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
@@ -61,6 +64,8 @@ type MuscleDeformationKind =
   | "arm-biceps"
   | "arm-triceps"
   | "forearm-elbow-proximal"
+  | "forearm-wrist-distal"
+  | "neck-scm"
   | "ankle";
 
 interface DeformationData {
@@ -87,6 +92,7 @@ interface PreparedBodyPartsMuscleModel {
 
 function deformationKindFor(structureId: string): MuscleDeformationKind | null {
   const parsed = parseSidedId(structureId);
+  if (parsed.baseId === "sternocleidomastoid") return "neck-scm";
   if (parsed.side !== "left") return null;
   if (parsed.baseId === "gastrocnemius") return "knee-gastrocnemius";
   if (parsed.baseId === "gracilis") return "knee-gracilis";
@@ -101,6 +107,7 @@ function deformationKindFor(structureId: string): MuscleDeformationKind | null {
   if (parsed.baseId === "biceps-muscle") return "arm-biceps";
   if (parsed.baseId === "triceps-brachii") return "arm-triceps";
   if (["brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-digitorum", "extensor-carpi-ulnaris", "flexor-carpi-radialis", "flexor-digitorum-superficialis"].includes(parsed.baseId)) return "forearm-elbow-proximal";
+  if (parsed.baseId === "flexor-digitorum-profundus") return "forearm-wrist-distal";
   if (["soleus", "tibialis-anterior"].includes(parsed.baseId)) return "ankle";
   return null;
 }
@@ -209,8 +216,11 @@ function applyMuscleDeformation(
     angleA = elbow;
     angleB = shoulderAbd;
     angleC = shoulderFlex;
-  } else if (kind === "forearm-elbow-proximal") {
+  } else if (kind === "forearm-elbow-proximal" || kind === "forearm-wrist-distal") {
     angleA = elbow;
+    angleB = angles.wrist;
+  } else if (kind === "neck-scm") {
+    angleA = angles.neck;
   } else if (kind.startsWith("knee-")) {
     angleA = knee;
   } else {
@@ -284,11 +294,21 @@ function applyMuscleDeformation(
         transformed = p;
         break;
       }
-      case "forearm-elbow-proximal": {
-        const wProx = proximalElbowWeightFor(entry.structure.id, point[1]);
-        transformed = wProx > 0 ? inverseElbowPoint(point, wProx, elbow) : point;
+      case "forearm-elbow-proximal":
+      case "forearm-wrist-distal": {
+        let p: Vec3 = point;
+        if (kind === "forearm-elbow-proximal") {
+          const wProx = proximalElbowWeightFor(entry.structure.id, point[1]);
+          if (wProx > 0) p = inverseElbowPoint(point, wProx, elbow);
+        }
+        const wWrist = smoothstep(1.14, 0.96, point[1]);
+        if (wWrist > 0) p = rotatePointAroundX(p, LEFT_JOINT_PIVOTS.wrist, -(angles.wrist * Math.PI / 180) * wWrist);
+        transformed = p;
         break;
       }
+      case "neck-scm":
+        transformed = rotatePointAroundY(point, LEFT_JOINT_PIVOTS.neck, (angles.neck * Math.PI / 180) * smoothstep(2.74, 3.08, point[1]));
+        break;
       default:
         transformed = rotatePointAroundX(point, LEFT_JOINT_PIVOTS.ankle, ankleRad * smoothstep(0.55, 0.98, longitudinal));
         break;
@@ -322,10 +342,16 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
 
   useRealMeshPresentation(prepared.entries);
 
+  const overlayAnglesRef = useRef<number[]>(createOverlayAngleTracker());
+
   useFrame(() => {
-    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
+    const state = useAnatomyViewerStore.getState();
+    const angles = resolveJointAngles(state);
     applyJointGroupTransforms(prepared.roots, angles);
     for (const entry of prepared.entries) applyMuscleDeformation(entry, angles);
+    if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
+      applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
+    }
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
@@ -360,6 +386,7 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
     <Bvh firstHitOnly>
       <group name="bodyparts3d-real-muscles-and-tendons">
         <primitive object={prepared.roots.staticRoot} {...interactionProps} />
+        <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
       </group>

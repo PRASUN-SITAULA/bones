@@ -98,6 +98,8 @@ export function SkeletonModel() {
   const schematicStructures = ANATOMICAL_STRUCTURES.filter(isSchematicAvailable);
   const staticStructures = schematicStructures.filter((structure) => segmentForStructureId(structure.id) === "static");
   const articulatedBySegment: Record<Exclude<KinematicSegment, "static">, AnatomicalStructure[]> = {
+    "head-neck": [],
+    "left-hand": [],
     "left-clavicle": [],
     "left-scapula": [],
     "left-upper-arm": [],
@@ -126,6 +128,8 @@ export function SkeletonModel() {
       <SchematicJointLigaments />
       {renderStructures(staticStructures)}
       <ArticulatedLimbGroups
+        headNeck={renderStructures(articulatedBySegment["head-neck"])}
+        hand={renderStructures(articulatedBySegment["left-hand"])}
         clavicle={renderStructures(articulatedBySegment["left-clavicle"])}
         scapula={renderStructures(articulatedBySegment["left-scapula"])}
         upperArm={renderStructures(articulatedBySegment["left-upper-arm"])}

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Bvh } from "@react-three/drei";
 import * as THREE from "three";
@@ -9,12 +9,14 @@ import {
   rotatePointAroundX,
   smoothstep,
   transformGlenohumeralPoint,
+  transformHipPoint,
   transformKneePoint,
   transformWorldPointForSegment,
   transformWorldScapulaPoint,
   type JointId,
 } from "@/features/anatomy/scene/joint-kinematics";
-import { anatomyIdFromObject, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
+import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
+import { anatomyIdFromObject, applyRealMeshPresentation, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -175,7 +177,7 @@ function deformLigament(deformation: LigamentDeformation, angles: Record<JointId
   const isShoulder = id === "coracoclavicular-ligament-left" || id === "glenohumeral-ligaments-left";
   const angleA = isShoulder ? angles.shoulder : angles.ankle;
   const angleB = isShoulder ? angles["shoulder-flexion"] : angles.knee;
-  const angleC = isShoulder ? 0 : angles.hip;
+  const angleC = isShoulder ? 0 : angles.hip + angles["hip-abduction"] * 1000;
   if (
     Math.abs(angleA - deformation.lastA) < 0.01
     && Math.abs(angleB - deformation.lastB) < 0.01
@@ -205,7 +207,7 @@ function deformLigament(deformation: LigamentDeformation, angles: Record<JointId
     } else {
       const ankleRot = rotatePointAroundX(point, LEFT_JOINT_PIVOTS.ankle, ((angles.ankle * Math.PI) / 180) * w);
       const afterKnee = transformKneePoint(ankleRot, 1, angles.knee);
-      transformed = rotatePointAroundX(afterKnee, LEFT_JOINT_PIVOTS.hip, -(angles.hip * Math.PI) / 180);
+      transformed = transformHipPoint(afterKnee, angles);
     }
     positions[index] = transformed[0];
     positions[index + 1] = transformed[1];
@@ -262,10 +264,16 @@ export function SchematicJointLigaments() {
 
   useRealMeshPresentation(entries);
 
+  const overlayAnglesRef = useRef<number[]>(createOverlayAngleTracker());
+
   useFrame(() => {
-    const angles = resolveJointAngles(useAnatomyViewerStore.getState());
+    const state = useAnatomyViewerStore.getState();
+    const angles = resolveJointAngles(state);
     for (const entry of entries) {
       if (entry.deformation) deformLigament(entry.deformation, angles);
+    }
+    if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
+      applyBiomechanicsOverlayToEntries(entries, state, applyRealMeshPresentation);
     }
   });
 
