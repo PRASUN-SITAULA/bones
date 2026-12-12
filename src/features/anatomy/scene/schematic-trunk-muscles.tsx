@@ -122,19 +122,21 @@ interface LatissimusDeformation {
   entry: RealMeshEntry;
   attribute: THREE.BufferAttribute;
   basePositions: Float32Array;
-  lastAngle: number;
+  lastAbd: number;
+  lastFlex: number;
 }
 
-function deformLatissimusInsertion(deformation: LatissimusDeformation, angle: number) {
-  if (Math.abs(angle - deformation.lastAngle) < 0.01) return;
-  deformation.lastAngle = angle;
+function deformLatissimusInsertion(deformation: LatissimusDeformation, abductionDeg: number, flexionDeg: number) {
+  if (Math.abs(abductionDeg - deformation.lastAbd) < 0.01 && Math.abs(flexionDeg - deformation.lastFlex) < 0.01) return;
+  deformation.lastAbd = abductionDeg;
+  deformation.lastFlex = flexionDeg;
 
   const positions = deformation.attribute.array;
   if (!(positions instanceof Float32Array)) return;
   const base = deformation.basePositions;
   for (let index = 0; index < base.length; index += 3) {
     const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
-    const transformed = transformWorldHumerusPoint(point, smoothstep(2.10, 2.44, point[1]), angle);
+    const transformed = transformWorldHumerusPoint(point, smoothstep(2.10, 2.44, point[1]), abductionDeg, flexionDeg);
     positions[index] = transformed[0];
     positions[index + 1] = transformed[1];
     positions[index + 2] = transformed[2];
@@ -179,14 +181,15 @@ export function SchematicTrunkMuscles() {
       entry,
       attribute,
       basePositions: new Float32Array(attribute.array),
-      lastAngle: Number.NaN,
+      lastAbd: Number.NaN,
+      lastFlex: Number.NaN,
     };
   }, [entries]);
 
   useFrame(() => {
     if (!latissimusDeformation) return;
     const angles = resolveJointAngles(useAnatomyViewerStore.getState());
-    deformLatissimusInsertion(latissimusDeformation, angles.shoulder);
+    deformLatissimusInsertion(latissimusDeformation, angles.shoulder, angles["shoulder-flexion"]);
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {

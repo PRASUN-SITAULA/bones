@@ -73,9 +73,9 @@ export function ArticulatedLimbGroups({
     <>
       <group ref={clavicleRef} position={LEFT_SC_PIVOT} name="left-clavicle-schematic-pivot">
         <group position={negative(LEFT_SC_PIVOT)}>{clavicle}</group>
-        <group ref={scapulaRef} position={subtract(LEFT_AC_PIVOT, LEFT_SC_PIVOT)}>
+        <group ref={scapulaRef} position={subtract(LEFT_AC_PIVOT, LEFT_SC_PIVOT)} rotation-order="ZXY">
           <group position={negative(LEFT_AC_PIVOT)}>{scapula}</group>
-          <group ref={shoulderRef} position={subtract(shoulder, LEFT_AC_PIVOT)} rotation-order="ZYX" name="left-shoulder-schematic-pivot">
+          <group ref={shoulderRef} position={subtract(shoulder, LEFT_AC_PIVOT)} rotation-order="ZXY" name="left-shoulder-schematic-pivot">
             <group position={negative(shoulder)}>{upperArm}</group>
             <group ref={elbowRef} position={subtract(elbow, shoulder)}>
               <group position={negative(elbow)}>{forearm}</group>

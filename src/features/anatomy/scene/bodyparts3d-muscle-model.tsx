@@ -9,12 +9,14 @@ import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/feature
 import {
   applyJointGroupTransforms,
   createSegmentRoots,
+  inverseElbowPoint,
   inverseGlenohumeralPoint,
   LEFT_JOINT_PIVOTS,
   rotatePointAroundX,
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
+  transformElbowPoint,
   transformGlenohumeralPoint,
   transformKneePoint,
   transformPatellaPoint,
@@ -58,6 +60,7 @@ type MuscleDeformationKind =
   | "shoulder-serratus"
   | "arm-biceps"
   | "arm-triceps"
+  | "forearm-elbow-proximal"
   | "ankle";
 
 interface DeformationData {
@@ -70,6 +73,7 @@ interface DeformationData {
   maxY: number;
   lastAngleA: number;
   lastAngleB: number;
+  lastAngleC: number;
 }
 
 interface BodyPartsMuscleMeshEntry extends RealMeshEntry {
@@ -96,6 +100,7 @@ function deformationKindFor(structureId: string): MuscleDeformationKind | null {
   if (parsed.baseId === "serratus-anterior") return "shoulder-serratus";
   if (parsed.baseId === "biceps-muscle") return "arm-biceps";
   if (parsed.baseId === "triceps-brachii") return "arm-triceps";
+  if (["brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-digitorum", "extensor-carpi-ulnaris", "flexor-carpi-radialis", "flexor-digitorum-superficialis"].includes(parsed.baseId)) return "forearm-elbow-proximal";
   if (["soleus", "tibialis-anterior"].includes(parsed.baseId)) return "ankle";
   return null;
 }
@@ -153,6 +158,7 @@ function prepareBodyPartsMuscleScene(sourceScene: THREE.Group): PreparedBodyPart
             maxY,
             lastAngleA: Number.NaN,
             lastAngleB: Number.NaN,
+            lastAngleC: Number.NaN,
           };
         }
       }
@@ -173,6 +179,13 @@ function finishDeformation(entry: BodyPartsMuscleMeshEntry, deformation: Deforma
   (entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
 }
 
+function proximalElbowWeightFor(structureId: string, y: number) {
+  if (structureId === "brachioradialis-left") return smoothstep(1.68, 1.88, y);
+  if (structureId === "extensor-carpi-radialis-longus-left") return smoothstep(1.68, 1.86, y);
+  if (structureId === "extensor-carpi-radialis-brevis-left") return smoothstep(1.68, 1.83, y);
+  return smoothstep(1.68, 1.80, y);
+}
+
 function applyMuscleDeformation(
   entry: BodyPartsMuscleMeshEntry,
   angles: Record<JointId, number>,
@@ -180,28 +193,46 @@ function applyMuscleDeformation(
   const deformation = entry.deformation;
   if (!deformation) return;
   const kind = deformation.kind;
-  const angleA = kind.startsWith("knee-") ? angles.knee
-    : kind.startsWith("shoulder-") ? angles.shoulder
-    : kind.startsWith("arm-") ? angles.elbow
-    : angles.ankle;
-  const angleB = kind.startsWith("arm-") ? angles.shoulder : angleA;
-  if (Math.abs(angleA - deformation.lastAngleA) < 0.01 && Math.abs(angleB - deformation.lastAngleB) < 0.01) return;
+  const knee = angles.knee;
+  const shoulderAbd = angles.shoulder;
+  const shoulderFlex = angles["shoulder-flexion"];
+  const elbow = angles.elbow;
+  const ankle = angles.ankle;
+
+  let angleA = 0;
+  let angleB = 0;
+  let angleC = 0;
+  if (kind.startsWith("shoulder-")) {
+    angleA = shoulderAbd;
+    angleB = shoulderFlex;
+  } else if (kind.startsWith("arm-")) {
+    angleA = elbow;
+    angleB = shoulderAbd;
+    angleC = shoulderFlex;
+  } else if (kind === "forearm-elbow-proximal") {
+    angleA = elbow;
+  } else if (kind.startsWith("knee-")) {
+    angleA = knee;
+  } else {
+    angleA = ankle;
+  }
+  if (
+    Math.abs(angleA - deformation.lastAngleA) < 0.01
+    && Math.abs(angleB - deformation.lastAngleB) < 0.01
+    && Math.abs(angleC - deformation.lastAngleC) < 0.01
+  ) return;
   deformation.lastAngleA = angleA;
   deformation.lastAngleB = angleB;
+  deformation.lastAngleC = angleC;
 
   const positions = deformation.attribute.array;
   if (!(positions instanceof Float32Array)) return;
   const base = deformation.basePositions;
   const isBiceps = entry.structure.id.startsWith("biceps-muscle-");
-  const knee = angles.knee;
-  const shoulderAngle = angles.shoulder;
-  const elbow = angles.elbow;
-  const ankle = angles.ankle;
-  const elbowRad = (elbow * Math.PI) / 180;
   const ankleRad = (ankle * Math.PI) / 180;
 
   for (let index = 0; index < base.length; index += 3) {
-    const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
+    const point: Vec3 = [base[index], base[index + 1], base[index + 2]];
     const longitudinal = longitudinalFor(deformation, point[1]);
     let transformed: Vec3 = point;
     switch (kind) {
@@ -220,37 +251,42 @@ function applyMuscleDeformation(
           : point;
         break;
       case "shoulder-deltoid":
-        transformed = transformGlenohumeralPoint(point, smoothstep(2.68, 2.32, point[1]), shoulderAngle);
+        transformed = transformGlenohumeralPoint(point, smoothstep(2.68, 2.32, point[1]), shoulderAbd, shoulderFlex);
         break;
       case "shoulder-rotator-cuff":
-        transformed = transformGlenohumeralPoint(point, smoothstep(0.445, 0.545, point[0]), shoulderAngle);
+        transformed = transformGlenohumeralPoint(point, smoothstep(0.445, 0.545, point[0]), shoulderAbd, shoulderFlex);
         break;
       case "shoulder-biceps-tendon":
-        transformed = transformGlenohumeralPoint(point, smoothstep(2.66, 2.46, point[1]), shoulderAngle);
+        transformed = transformGlenohumeralPoint(point, smoothstep(2.66, 2.46, point[1]), shoulderAbd, shoulderFlex);
         break;
       case "shoulder-pectoralis":
-        transformed = transformWorldHumerusPoint(point, smoothstep(0.30, 0.52, point[0]), shoulderAngle);
+        transformed = transformWorldHumerusPoint(point, smoothstep(0.30, 0.52, point[0]), shoulderAbd, shoulderFlex);
         break;
       case "shoulder-trapezius":
-        transformed = transformWorldScapulaPoint(point, smoothstep(0.18, 0.44, point[0]), shoulderAngle);
+        transformed = transformWorldScapulaPoint(point, smoothstep(0.18, 0.44, point[0]), shoulderAbd, shoulderFlex);
         break;
       case "shoulder-serratus":
-        transformed = transformWorldScapulaPoint(point, smoothstep(-0.12, -0.28, point[2]), shoulderAngle);
+        transformed = transformWorldScapulaPoint(point, smoothstep(-0.12, -0.28, point[2]), shoulderAbd, shoulderFlex);
         break;
       case "arm-biceps": {
         const wProx = smoothstep(2.46, 2.66, point[1]);
-        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAngle) : point;
-        const wDist = smoothstep(0.25, 0.95, longitudinal);
-        if (wDist > 0) p = rotatePointAroundX(p, LEFT_JOINT_PIVOTS.elbow, -elbowRad * wDist);
+        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAbd, shoulderFlex) : point;
+        const wDist = smoothstep(1.94, 1.68, point[1]);
+        if (wDist > 0) p = transformElbowPoint(p, wDist, elbow);
         transformed = p;
         break;
       }
       case "arm-triceps": {
         const wProx = smoothstep(0.50, 0.43, point[0]) * smoothstep(2.42, 2.58, point[1]);
-        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAngle) : point;
-        const wDist = smoothstep(0.25, 0.95, longitudinal);
-        if (wDist > 0) p = rotatePointAroundX(p, LEFT_JOINT_PIVOTS.elbow, -elbowRad * wDist);
+        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAbd, shoulderFlex) : point;
+        const wDist = smoothstep(1.92, 1.76, point[1]);
+        if (wDist > 0) p = transformElbowPoint(p, wDist, elbow);
         transformed = p;
+        break;
+      }
+      case "forearm-elbow-proximal": {
+        const wProx = proximalElbowWeightFor(entry.structure.id, point[1]);
+        transformed = wProx > 0 ? inverseElbowPoint(point, wProx, elbow) : point;
         break;
       }
       default:
@@ -261,9 +297,11 @@ function applyMuscleDeformation(
     let x = transformed[0];
     let z = transformed[2];
     if (isBiceps) {
-      const bulge = 1 + 0.06 * Math.sin(longitudinal * Math.PI) * Math.min(Math.max(elbow, 0) / 120, 1);
+      const belly = Math.sin(smoothstep(1.88, 2.40, point[1]) * Math.PI);
+      const flexFactor = Math.min(Math.max(elbow, 0) / 120, 1);
+      const bulge = 1 + 0.08 * belly * flexFactor;
       x = deformation.centerX + (x - deformation.centerX) * bulge;
-      z = deformation.centerZ + (z - deformation.centerZ) * bulge;
+      z = deformation.centerZ + (z - deformation.centerZ) * bulge + 0.012 * belly * flexFactor;
     }
     positions[index] = x;
     positions[index + 1] = transformed[1];

@@ -11,6 +11,7 @@ const JOINT_SELECTOR_IDS: JointId[] = ["knee", "shoulder", "elbow", "hip", "ankl
 const JOINT_SHORT_LABELS: Record<JointId, string> = {
   knee: "Knee",
   shoulder: "Shoulder",
+  "shoulder-flexion": "Shoulder",
   elbow: "Elbow",
   hip: "Hip",
   ankle: "Ankle",
@@ -61,16 +62,28 @@ export function MovementControls() {
 
       <div className="mb-2 grid grid-cols-5 gap-1" aria-label="Joint selector">
         {JOINT_SELECTOR_IDS.map((joint) => {
-          const nonNeutral = Math.round(jointAngles[joint]) !== JOINT_MOVEMENTS[joint].neutralAngle;
+          const isShoulderTab = joint === "shoulder";
+          const isActive = isShoulderTab
+            ? activeJoint === "shoulder" || activeJoint === "shoulder-flexion"
+            : joint === activeJoint;
+          const nonNeutral = isShoulderTab
+            ? Math.round(jointAngles.shoulder) !== 0 || Math.round(jointAngles["shoulder-flexion"]) !== 0
+            : Math.round(jointAngles[joint]) !== JOINT_MOVEMENTS[joint].neutralAngle;
           return (
             <button
               key={joint}
               type="button"
               className={cn(
                 "relative cursor-pointer rounded-md border border-border bg-secondary/60 px-1 py-1.5 text-[10px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                joint === activeJoint && "border-primary/40 bg-primary/10 text-primary",
+                isActive && "border-primary/40 bg-primary/10 text-primary",
               )}
-              onClick={() => setActiveJoint(joint)}
+              onClick={() => {
+                if (isShoulderTab && activeJoint !== "shoulder" && activeJoint !== "shoulder-flexion") {
+                  setActiveJoint(jointAngles["shoulder-flexion"] !== 0 || jointAngles.shoulder === 0 ? "shoulder-flexion" : "shoulder");
+                } else {
+                  setActiveJoint(joint);
+                }
+              }}
             >
               {nonNeutral ? <span className="absolute right-1 top-1 size-1 rounded-full bg-primary" aria-hidden="true" /> : null}
               {JOINT_SHORT_LABELS[joint]}
@@ -78,6 +91,28 @@ export function MovementControls() {
           );
         })}
       </div>
+
+      {activeJoint === "shoulder" || activeJoint === "shoulder-flexion" ? (
+        <div className="mb-2 grid grid-cols-2 gap-1" aria-label="Shoulder plane selector">
+          {(["shoulder-flexion", "shoulder"] as const).map((plane) => {
+            const planeNonNeutral = Math.round(jointAngles[plane]) !== 0;
+            return (
+              <button
+                key={plane}
+                type="button"
+                className={cn(
+                  "relative cursor-pointer rounded-md border border-border bg-secondary/60 px-1 py-1 text-[10px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                  plane === activeJoint && "border-primary/40 bg-primary/10 text-primary",
+                )}
+                onClick={() => setActiveJoint(plane)}
+              >
+                {planeNonNeutral ? <span className="absolute right-1 top-1 size-1 rounded-full bg-primary" aria-hidden="true" /> : null}
+                {plane === "shoulder-flexion" ? "Flexion" : "Abduction"}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       <Slider
         value={angle}

@@ -39,6 +39,7 @@ function writeStoredStringArray(key: string, value: string[]) {
 const initialJointAngles = (): Record<JointId, number> => ({
   knee: 0,
   shoulder: 0,
+  "shoulder-flexion": 0,
   elbow: 0,
   hip: 0,
   ankle: 0,

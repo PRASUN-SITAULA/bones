@@ -37,6 +37,19 @@ export const JOINT_MOVEMENTS: Record<JointId, MovementDefinition> = {
       { label: "Overhead 135°", angle: 135 },
     ],
   },
+  "shoulder-flexion": {
+    id: "left-shoulder-flexion",
+    label: "Left shoulder flexion",
+    joint: "Shoulder joint",
+    minAngle: 0,
+    maxAngle: 150,
+    neutralAngle: 0,
+    presets: [
+      { label: "Neutral 0°", angle: 0 },
+      { label: "Forward 90°", angle: 90 },
+      { label: "Overhead 145°", angle: 145 },
+    ],
+  },
   elbow: {
     id: "left-elbow-flexion",
     label: "Left elbow flexion",

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Vec3 } from "@/features/anatomy/types/anatomy";
 
-export type JointId = "knee" | "shoulder" | "elbow" | "hip" | "ankle";
+export type JointId = "knee" | "shoulder" | "shoulder-flexion" | "elbow" | "hip" | "ankle";
 export type KinematicSegment =
   | "static"
   | "left-clavicle"
@@ -15,7 +15,8 @@ export type KinematicSegment =
 
 export const LEFT_JOINT_PIVOTS: Record<JointId, Vec3> = {
   shoulder: [0.534, 2.645, -0.102],
-  elbow: [0.660, 1.785, -0.128],
+  "shoulder-flexion": [0.534, 2.645, -0.102],
+  elbow: [0.695, 1.778, -0.138],
   hip: [0.315, 1.055, -0.104],
   knee: [0.234, -0.282, -0.106],
   ankle: [0.228, -1.490, -0.113],
@@ -43,20 +44,35 @@ export function computeKneeKinematics(angleDeg: number) {
   };
 }
 
-export function computeShoulderKinematics(angleDeg: number) {
-  const totalRad = (angleDeg * Math.PI) / 180;
-  const scapulaUpwardWorldRad = totalRad * (0.08 + 0.22 * smoothstep(20, 60, angleDeg));
+export function computeShoulderKinematics(abductionDeg: number, flexionDeg = 0) {
+  const abdRad = (abductionDeg * Math.PI) / 180;
+  const flexRad = (flexionDeg * Math.PI) / 180;
+  const effectiveDeg = Math.min(150, Math.hypot(abductionDeg, flexionDeg));
+  const rhythmRatio = 0.08 + 0.22 * smoothstep(20, 60, effectiveDeg);
+  const scapulaUpwardWorldRad = Math.min((42 * Math.PI) / 180, abdRad * rhythmRatio + flexRad * rhythmRatio * 0.65);
   const clavicleElevationRad = scapulaUpwardWorldRad * 0.5;
-  const scapulaRelativeRad = scapulaUpwardWorldRad - clavicleElevationRad;
-  const glenohumeralAbductionRad = totalRad - scapulaUpwardWorldRad;
-  const humeralExternalRotY = 0.44 * smoothstep(30, 120, angleDeg);
+  const scapulaRelativeZ = scapulaUpwardWorldRad - clavicleElevationRad;
+  const scapulaTiltX = -0.22 * smoothstep(25, 130, flexionDeg);
+  const glenohumeralAbductionRad = abdRad - scapulaUpwardWorldRad;
+  const glenohumeralFlexionRad = -flexRad - scapulaTiltX;
+  const humeralExternalRotY =
+    0.44 * smoothstep(30, 120, abductionDeg) + 0.14 * smoothstep(60, 145, flexionDeg);
   return {
-    totalRad,
     clavicleElevationRad,
     scapulaUpwardWorldRad,
-    scapulaRelativeRad,
+    scapulaRelativeZ,
+    scapulaTiltX,
     glenohumeralAbductionRad,
+    glenohumeralFlexionRad,
     humeralExternalRotY,
+  };
+}
+
+export function computeElbowKinematics(angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    flexionRad: -rad,
+    carryingConvergenceZ: -0.09 * Math.sin(rad),
   };
 }
 
@@ -109,42 +125,58 @@ export function transformPatellaPoint(point: Vec3, weight: number, angleDeg: num
   return rotateX(point, LEFT_TROCHLEA_CENTER, kinematics.patellaArcRad * weight);
 }
 
-export function transformGlenohumeralPoint(point: Vec3, weight: number, angleDeg: number): Vec3 {
-  const s = computeShoulderKinematics(angleDeg);
+export function transformGlenohumeralPoint(point: Vec3, weight: number, abductionDeg: number, flexionDeg = 0): Vec3 {
+  const s = computeShoulderKinematics(abductionDeg, flexionDeg);
   const pivot = LEFT_JOINT_PIVOTS.shoulder;
   const spun = rotateY(point, pivot, s.humeralExternalRotY * weight);
-  return rotateZ(spun, pivot, s.glenohumeralAbductionRad * weight);
+  const flexed = rotateX(spun, pivot, s.glenohumeralFlexionRad * weight);
+  return rotateZ(flexed, pivot, s.glenohumeralAbductionRad * weight);
 }
 
-export function inverseGlenohumeralPoint(point: Vec3, weight: number, angleDeg: number): Vec3 {
-  const s = computeShoulderKinematics(angleDeg);
+export function inverseGlenohumeralPoint(point: Vec3, weight: number, abductionDeg: number, flexionDeg = 0): Vec3 {
+  const s = computeShoulderKinematics(abductionDeg, flexionDeg);
   const pivot = LEFT_JOINT_PIVOTS.shoulder;
   const unAbducted = rotateZ(point, pivot, -s.glenohumeralAbductionRad * weight);
-  return rotateY(unAbducted, pivot, -s.humeralExternalRotY * weight);
+  const unFlexed = rotateX(unAbducted, pivot, -s.glenohumeralFlexionRad * weight);
+  return rotateY(unFlexed, pivot, -s.humeralExternalRotY * weight);
 }
 
-export function transformWorldScapulaPoint(point: Vec3, weight: number, angleDeg: number): Vec3 {
-  const s = computeShoulderKinematics(angleDeg);
-  const acAtWeight = rotateZ(LEFT_AC_PIVOT, LEFT_SC_PIVOT, s.clavicleElevationRad * weight);
-  const afterClav = rotateZ(point, LEFT_SC_PIVOT, s.clavicleElevationRad * weight);
-  return rotateZ(afterClav, acAtWeight, s.scapulaRelativeRad * weight);
+export function transformWorldScapulaPoint(point: Vec3, weight: number, abductionDeg: number, flexionDeg = 0): Vec3 {
+  const s = computeShoulderKinematics(abductionDeg, flexionDeg);
+  const tilted = rotateX(point, LEFT_AC_PIVOT, s.scapulaTiltX * weight);
+  const rotated = rotateZ(tilted, LEFT_AC_PIVOT, s.scapulaRelativeZ * weight);
+  return rotateZ(rotated, LEFT_SC_PIVOT, s.clavicleElevationRad * weight);
 }
 
-export function transformWorldHumerusPoint(point: Vec3, weight: number, angleDeg: number): Vec3 {
-  const inScapula = transformGlenohumeralPoint(point, weight, angleDeg);
-  return transformWorldScapulaPoint(inScapula, weight, angleDeg);
+export function transformWorldHumerusPoint(point: Vec3, weight: number, abductionDeg: number, flexionDeg = 0): Vec3 {
+  const inScapula = transformGlenohumeralPoint(point, weight, abductionDeg, flexionDeg);
+  return transformWorldScapulaPoint(inScapula, weight, abductionDeg, flexionDeg);
+}
+
+export function transformElbowPoint(point: Vec3, weight: number, angleDeg: number): Vec3 {
+  const e = computeElbowKinematics(angleDeg);
+  const pivot = LEFT_JOINT_PIVOTS.elbow;
+  const converged = rotateZ(point, pivot, e.carryingConvergenceZ * weight);
+  return rotateX(converged, pivot, e.flexionRad * weight);
+}
+
+export function inverseElbowPoint(point: Vec3, weight: number, angleDeg: number): Vec3 {
+  const e = computeElbowKinematics(angleDeg);
+  const pivot = LEFT_JOINT_PIVOTS.elbow;
+  const unFlexed = rotateX(point, pivot, -e.flexionRad * weight);
+  return rotateZ(unFlexed, pivot, -e.carryingConvergenceZ * weight);
 }
 
 export function transformWorldPointForSegment(point: Vec3, segment: KinematicSegment, angles: Record<JointId, number>): Vec3 {
   switch (segment) {
     case "left-clavicle":
-      return rotateZ(point, LEFT_SC_PIVOT, computeShoulderKinematics(angles.shoulder).clavicleElevationRad);
+      return rotateZ(point, LEFT_SC_PIVOT, computeShoulderKinematics(angles.shoulder, angles["shoulder-flexion"]).clavicleElevationRad);
     case "left-scapula":
-      return transformWorldScapulaPoint(point, 1, angles.shoulder);
+      return transformWorldScapulaPoint(point, 1, angles.shoulder, angles["shoulder-flexion"]);
     case "left-upper-arm":
-      return transformWorldHumerusPoint(point, 1, angles.shoulder);
+      return transformWorldHumerusPoint(point, 1, angles.shoulder, angles["shoulder-flexion"]);
     case "left-forearm":
-      return transformWorldHumerusPoint(rotateX(point, LEFT_JOINT_PIVOTS.elbow, -(angles.elbow * Math.PI) / 180), 1, angles.shoulder);
+      return transformWorldHumerusPoint(transformElbowPoint(point, 1, angles.elbow), 1, angles.shoulder, angles["shoulder-flexion"]);
     case "left-thigh":
       return rotateX(point, LEFT_JOINT_PIVOTS.hip, -(angles.hip * Math.PI) / 180);
     case "left-patella":
@@ -226,11 +258,12 @@ export function createSegmentRoots(): KinematicSegmentRoots {
   const clavicleRoot = namedGroup("left-clavicle-root", negativeVec3(LEFT_SC_PIVOT));
   claviclePivot.add(clavicleRoot);
   const scapulaPivot = namedGroup("left-scapula-pivot", subtractVec3(LEFT_AC_PIVOT, LEFT_SC_PIVOT));
+  scapulaPivot.rotation.order = "ZXY";
   claviclePivot.add(scapulaPivot);
   const scapulaRoot = namedGroup("left-scapula-root", negativeVec3(LEFT_AC_PIVOT));
   scapulaPivot.add(scapulaRoot);
   const shoulderPivot = namedGroup("left-shoulder-pivot", subtractVec3(shoulder, LEFT_AC_PIVOT));
-  shoulderPivot.rotation.order = "ZYX";
+  shoulderPivot.rotation.order = "ZXY";
   scapulaPivot.add(shoulderPivot);
   const upperArmRoot = namedGroup("left-upper-arm-root", negativeVec3(shoulder));
   shoulderPivot.add(upperArmRoot);
@@ -292,16 +325,21 @@ export function segmentRootFor(roots: KinematicSegmentRoots, segment: KinematicS
 
 export function applyJointGroupTransforms(roots: KinematicPivotGroups, angles: Record<JointId, number>) {
   const knee = computeKneeKinematics(angles.knee);
-  const shoulder = computeShoulderKinematics(angles.shoulder);
+  const shoulder = computeShoulderKinematics(angles.shoulder, angles["shoulder-flexion"]);
+  const elbow = computeElbowKinematics(angles.elbow);
   const hip = LEFT_JOINT_PIVOTS.hip;
   const kneePivot = LEFT_JOINT_PIVOTS.knee;
 
   roots.claviclePivot.rotation.z = shoulder.clavicleElevationRad;
-  roots.scapulaPivot.rotation.z = shoulder.scapulaRelativeRad;
-  roots.shoulderPivot.rotation.order = "ZYX";
+  roots.scapulaPivot.rotation.order = "ZXY";
+  roots.scapulaPivot.rotation.x = shoulder.scapulaTiltX;
+  roots.scapulaPivot.rotation.z = shoulder.scapulaRelativeZ;
+  roots.shoulderPivot.rotation.order = "ZXY";
   roots.shoulderPivot.rotation.y = shoulder.humeralExternalRotY;
+  roots.shoulderPivot.rotation.x = shoulder.glenohumeralFlexionRad;
   roots.shoulderPivot.rotation.z = shoulder.glenohumeralAbductionRad;
-  roots.elbowPivot.rotation.x = -(angles.elbow * Math.PI) / 180;
+  roots.elbowPivot.rotation.x = elbow.flexionRad;
+  roots.elbowPivot.rotation.z = elbow.carryingConvergenceZ;
   roots.hipPivot.rotation.x = -(angles.hip * Math.PI) / 180;
   roots.patellaPivot.position.set(
     LEFT_TROCHLEA_CENTER[0] - hip[0],

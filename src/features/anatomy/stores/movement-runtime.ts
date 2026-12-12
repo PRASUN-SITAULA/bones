@@ -3,6 +3,7 @@ import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
 const initialAngles = (): Record<JointId, number> => ({
   knee: 0,
   shoulder: 0,
+  "shoulder-flexion": 0,
   elbow: 0,
   hip: 0,
   ankle: 0,
