@@ -11,6 +11,7 @@ import {
 import { ArticulatedLimbGroups } from "@/features/anatomy/scene/articulated-limb-groups";
 import { BodyParts3DModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-model";
 import { BodyParts3DMuscleModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-muscle-model";
+import { SchematicJointLigaments, SCHEMATIC_JOINT_LIGAMENT_BASE_IDS } from "@/features/anatomy/scene/schematic-joint-ligaments";
 import { SchematicTrunkMuscles } from "@/features/anatomy/scene/schematic-trunk-muscles";
 import { DynamicConnectorMesh } from "@/features/anatomy/scene/dynamic-connector-mesh";
 import { HraKneeLigamentModelWithFallback } from "@/features/anatomy/scene/hra-ligament-model";
@@ -102,7 +103,8 @@ export function SkeletonModel() {
       && !(umLowerLimbLoaded && isUmLowerLimbStructure(structure))
       && !(bp3dMusclesLoaded && isBodyParts3DMuscleStructure(structure))
       && parsed.baseId !== "rectus-abdominis"
-      && parsed.baseId !== "latissimus-dorsi";
+      && parsed.baseId !== "latissimus-dorsi"
+      && !SCHEMATIC_JOINT_LIGAMENT_BASE_IDS.has(parsed.baseId);
   };
   const schematicStructures = ANATOMICAL_STRUCTURES.filter(isSchematicAvailable);
   const staticStructures = schematicStructures.filter((structure) => segmentForStructureId(structure.id) === "static");
@@ -132,6 +134,7 @@ export function SkeletonModel() {
       <UmLowerLimbModelWithFallback onReady={setUmLowerLimbLoaded} />
       <BodyParts3DMuscleModelWithFallback onReady={setBp3dMusclesLoaded} />
       <SchematicTrunkMuscles />
+      <SchematicJointLigaments />
       {renderStructures(staticStructures)}
       <ArticulatedLimbGroups
         clavicle={renderStructures(articulatedBySegment["left-clavicle"])}
