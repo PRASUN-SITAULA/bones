@@ -6,7 +6,6 @@ import { AnatomyLabels, HoverTooltip } from "@/features/anatomy/scene/anatomy-la
 import { AttachmentMarkers } from "@/features/anatomy/scene/attachment-markers";
 import { SkeletonModel } from "@/features/anatomy/scene/skeleton-model";
 import {
-  BODYPARTS3D_MUSCLES_URL,
   BODYPARTS3D_SKELETON_URL,
   HRA_LIGAMENTS_URL,
   UM_LOWER_LIMB_URL,
@@ -88,8 +87,18 @@ function ShadowMapInvalidator() {
     const gl = get().gl;
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
-    const unsubscribe = useAnatomyViewerStore.subscribe(() => {
-      gl.shadowMap.needsUpdate = true;
+    const unsubscribe = useAnatomyViewerStore.subscribe((state, previous) => {
+      if (
+        state.jointAngles !== previous.jointAngles
+        || state.movementPlaying !== previous.movementPlaying
+        || state.hiddenIds !== previous.hiddenIds
+        || state.isolatedId !== previous.isolatedId
+        || state.layerVisibility !== previous.layerVisibility
+        || state.muscleLayerVisibility !== previous.muscleLayerVisibility
+        || state.superficialMuscleMode !== previous.superficialMuscleMode
+      ) {
+        gl.shadowMap.needsUpdate = true;
+      }
     });
     return () => {
       unsubscribe();
@@ -271,7 +280,6 @@ function AnatomyContactShadows() {
   useGLTF(BODYPARTS3D_SKELETON_URL);
   useGLTF(HRA_LIGAMENTS_URL);
   useGLTF(UM_LOWER_LIMB_URL);
-  useGLTF(BODYPARTS3D_MUSCLES_URL);
   const movementPlaying = useAnatomyViewerStore((state) => state.movementPlaying);
   const shadowVersion = useAnatomyViewerStore((state) => state.movementPlaying
     ? "playing"
@@ -309,7 +317,7 @@ export function AnatomyScene() {
       role="img"
       aria-label="Interactive 3D human anatomy viewer using BodyParts3D skeletal meshes. Drag to rotate, scroll to zoom, right-drag or arrow keys to pan, shift-scroll or W/S to move along the vertical Y-axis, and click anatomical structures to select them."
       camera={{ position: [0, 1.05, DEFAULT_DISTANCE], fov: 42, near: 0.05, far: 80 }}
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       frameloop="demand"
       shadows
       gl={{ antialias: true, preserveDrawingBuffer: true }}
@@ -318,7 +326,7 @@ export function AnatomyScene() {
       <color attach="background" args={["#0B0E13"]} />
       <fog attach="fog" args={["#0B0E13", 6.5, 11]} />
       <ambientLight intensity={0.45} />
-      <directionalLight position={[3.5, 5, 4]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} />
+      <directionalLight position={[3.5, 5, 4]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} />
       <directionalLight position={[-4, 2, -3]} intensity={0.42} color="#9CCFFF" />
       <pointLight position={[0, 2.4, 2.2]} intensity={0.35} color="#E7D5B2" />
       <SkeletonModel />

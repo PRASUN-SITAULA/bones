@@ -5,14 +5,13 @@ import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-
 
 type AnatomyState = ReturnType<typeof useAnatomyViewerStore.getState>;
 
-function presentationStateChanged(state: AnatomyState, previous: AnatomyState) {
+function fullPresentationChanged(state: AnatomyState, previous: AnatomyState) {
   return state.selectedIds !== previous.selectedIds
     || state.hiddenIds !== previous.hiddenIds
     || state.isolatedId !== previous.isolatedId
     || state.activeRegionId !== previous.activeRegionId
     || state.viewMode !== previous.viewMode
     || state.layerVisibility !== previous.layerVisibility
-    || state.hoveredId !== previous.hoveredId
     || state.muscleLayerVisibility !== previous.muscleLayerVisibility
     || state.superficialMuscleMode !== previous.superficialMuscleMode
     || state.showAttachments !== previous.showAttachments;
@@ -26,13 +25,25 @@ export function useRealMeshPresentation(entries: RealMeshEntry[]) {
     const applyAll = () => {
       const state = useAnatomyViewerStore.getState();
       for (const entry of entries) applyRealMeshPresentation(entry, state);
-      get().gl.shadowMap.needsUpdate = true;
       invalidate();
     };
 
     applyAll();
+    get().gl.shadowMap.needsUpdate = true;
     return useAnatomyViewerStore.subscribe((state, previous) => {
-      if (presentationStateChanged(state, previous)) applyAll();
+      if (fullPresentationChanged(state, previous)) {
+        applyAll();
+        return;
+      }
+      if (state.hoveredId === previous.hoveredId) return;
+      let matched = false;
+      for (const entry of entries) {
+        if (entry.structure.id === state.hoveredId || entry.structure.id === previous.hoveredId) {
+          applyRealMeshPresentation(entry, state);
+          matched = true;
+        }
+      }
+      if (matched) invalidate();
     });
   }, [entries, invalidate, get]);
 }

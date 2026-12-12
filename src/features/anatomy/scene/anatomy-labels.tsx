@@ -1,6 +1,6 @@
 import { Html } from "@react-three/drei";
 import { anchorForStructure } from "@/features/anatomy/data/bodyparts3d-asset";
-import { ANATOMICAL_STRUCTURES, STRUCTURE_TYPE_COLORS } from "@/features/anatomy/data/mock-structures";
+import { ANATOMICAL_STRUCTURES, structureById, STRUCTURE_TYPE_COLORS } from "@/features/anatomy/data/mock-structures";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 
 export function AnatomyLabels() {
@@ -12,10 +12,12 @@ export function AnatomyLabels() {
 
   if (labelMode === "off") return null;
 
+  const hiddenSet = new Set(hiddenIds);
+  const selectedSet = new Set(selectedIds);
   const structures = ANATOMICAL_STRUCTURES.filter((structure) => {
-    if (!layerVisibility[structure.type] || hiddenIds.includes(structure.id)) return false;
+    if (!layerVisibility[structure.type] || hiddenSet.has(structure.id)) return false;
     if (isolatedId && isolatedId !== structure.id) return false;
-    return labelMode === "all" || selectedIds.includes(structure.id);
+    return labelMode === "all" || selectedSet.has(structure.id);
   });
 
   return (
@@ -39,7 +41,7 @@ export function AnatomyLabels() {
 
 export function HoverTooltip() {
   const hoveredId = useAnatomyViewerStore((state) => state.hoveredId);
-  const structure = ANATOMICAL_STRUCTURES.find((candidate) => candidate.id === hoveredId);
+  const structure = hoveredId ? structureById.get(hoveredId) : undefined;
   if (!structure) return null;
   return (
     <Html position={anchorForStructure(structure)} center zIndexRange={[40, 0]}>

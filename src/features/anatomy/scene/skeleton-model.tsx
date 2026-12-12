@@ -67,17 +67,6 @@ function MovementAnimator() {
   return null;
 }
 
-function ProceduralBoneFallback() {
-  const boneStructures = ANATOMICAL_STRUCTURES.filter(isRealBoneStructure);
-  return (
-    <group>
-      {boneStructures.map((structure) => (
-        <StructureMesh key={structure.id} structure={structure} />
-      ))}
-    </group>
-  );
-}
-
 function renderStructures(structures: AnatomicalStructure[]) {
   return structures.map((structure) => <StructureMesh key={structure.id} structure={structure} />);
 }
@@ -126,7 +115,7 @@ export function SkeletonModel() {
   return (
     <group>
       <MovementAnimator />
-      <BodyParts3DModelWithFallback fallback={<ProceduralBoneFallback />} />
+      <BodyParts3DModelWithFallback />
       <HraKneeLigamentModelWithFallback
         onReady={setHraKneeLoaded}
         excludeStructuresReplacedByUm={umLowerLimbLoaded}

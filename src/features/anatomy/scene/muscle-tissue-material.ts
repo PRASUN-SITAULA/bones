@@ -9,7 +9,7 @@ function smoothstep(edge0: number, edge1: number, value: number) {
 }
 
 function createMuscleTextures() {
-  const size = 512;
+  const size = 256;
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -87,17 +87,12 @@ export function createMuscleTissueMaterial() {
     muscleTexture = textures.texture;
     muscleBumpTexture = textures.bumpTexture;
   }
-  return new THREE.MeshPhysicalMaterial({
+  return new THREE.MeshStandardMaterial({
     color: MUSCLE_NATURAL_BASE_COLOR,
     map: muscleTexture,
     bumpMap: muscleBumpTexture,
     bumpScale: 0.008,
     roughness: 0.56,
     metalness: 0.02,
-    clearcoat: 0.08,
-    clearcoatRoughness: 0.55,
-    sheen: 0.22,
-    sheenColor: new THREE.Color("#f0b8b8"),
-    sheenRoughness: 0.72,
   });
 }

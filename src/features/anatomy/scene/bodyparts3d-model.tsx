@@ -116,10 +116,10 @@ class BodyParts3DErrorBoundary extends Component<
   }
 }
 
-export function BodyParts3DModelWithFallback({ fallback }: { fallback: ReactNode }) {
+export function BodyParts3DModelWithFallback() {
   return (
-    <BodyParts3DErrorBoundary fallback={fallback}>
-      <Suspense fallback={fallback}>
+    <BodyParts3DErrorBoundary fallback={null}>
+      <Suspense fallback={null}>
         <BodyParts3DModel />
       </Suspense>
     </BodyParts3DErrorBoundary>

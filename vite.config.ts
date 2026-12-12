@@ -25,4 +25,16 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (/node_modules[\\/]three[\\/]/.test(id) || /node_modules[\\/]@react-three[\\/]/.test(id)) {
+            return "three-vendor";
+          }
+          return undefined;
+        },
+      },
+    },
+  },
 });
