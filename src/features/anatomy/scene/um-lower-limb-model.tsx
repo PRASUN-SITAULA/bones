@@ -8,16 +8,12 @@ import { createConnectiveTissueMaterial, LIGAMENT_NATURAL_BASE_COLOR, TENDON_NAT
 import {
   applyJointGroupTransforms,
   createSegmentRoots,
-  LEFT_JOINT_PIVOTS,
-  rotatePointAroundX,
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
-  transformKneePoint,
-  transformPatellaPoint,
-  type JointId,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -30,39 +26,16 @@ import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { Vec3 } from "@/features/anatomy/types/anatomy";
 
-function ensureFloatNormals(mesh: THREE.Mesh) {
-  const normal = mesh.geometry.getAttribute("normal");
-  if (!normal || normal.array instanceof Float32Array) return;
-  const values = new Float32Array(normal.count * 3);
-  for (let index = 0; index < normal.count; index += 1) {
-    values[index * 3] = normal.getX(index);
-    values[index * 3 + 1] = normal.getY(index);
-    values[index * 3 + 2] = normal.getZ(index);
-  }
-  mesh.geometry.setAttribute("normal", new THREE.BufferAttribute(values, 3));
-}
-
-type UmDeformationKind = "knee-ligament" | "quadriceps-tendon" | "patellar-ligament" | "achilles";
-
-interface DeformationData {
-  kind: UmDeformationKind;
-  attribute: THREE.BufferAttribute;
-  basePositions: Float32Array;
-  minY: number;
-  maxY: number;
-  lastAngle: number;
-}
-
-interface UmMeshEntry extends RealMeshEntry {
-  deformation?: DeformationData;
-}
+type UmSkinKind = "knee-ligament" | "quadriceps-tendon" | "patellar-ligament" | "achilles";
 
 interface PreparedUmModel {
   roots: KinematicSegmentRoots;
-  entries: UmMeshEntry[];
+  entries: RealMeshEntry[];
+  rig: AnatomicalRig;
+  skinnedRoot: THREE.Group;
 }
 
-function deformationKindFor(structureId: string): UmDeformationKind | null {
+function skinKindFor(structureId: string): UmSkinKind | null {
   const parsed = parseSidedId(structureId);
   if (parsed.side !== "left") return null;
   if (["acl", "pcl", "mcl", "lcl"].includes(parsed.baseId)) return "knee-ligament";
@@ -71,7 +44,6 @@ function deformationKindFor(structureId: string): UmDeformationKind | null {
   if (parsed.baseId === "achilles") return "achilles";
   return null;
 }
-
 
 const KNEE_LIGAMENT_AXES: Record<string, { from: Vec3; to: Vec3 }> = {
   "acl-left": { from: [0.256, -0.288, -0.118], to: [0.232, -0.342, -0.052] },
@@ -90,107 +62,87 @@ function axisProgress(point: Vec3, from: Vec3, to: Vec3) {
   return Math.max(0, Math.min(1, dot / lengthSq));
 }
 
+function meshYRange(mesh: THREE.Mesh) {
+  const position = mesh.geometry.getAttribute("position");
+  let minY = Number.POSITIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
+  for (let index = 0; index < position.count; index += 1) {
+    const y = position.getY(index);
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
+  }
+  return { minY, maxY };
+}
+
+function umSkinWeights(kind: UmSkinKind, structureId: string, mesh: THREE.Mesh) {
+  const { minY, maxY } = kind === "achilles" ? meshYRange(mesh) : { minY: 0, maxY: 0 };
+  return (point: Vec3): [RigBoneIndex, number][] => {
+    if (kind === "knee-ligament") {
+      const axis = KNEE_LIGAMENT_AXES[structureId];
+      const t = axis ? axisProgress(point, axis.from, axis.to) : 0;
+      const w = smoothstep(0.08, 0.92, t);
+      return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+    }
+    if (kind === "quadriceps-tendon") {
+      const w = smoothstep(-0.02, -0.24, point[1]);
+      return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.patella, w]];
+    }
+    if (kind === "patellar-ligament") {
+      const w = smoothstep(-0.348, -0.455, point[1]);
+      return [[RIG_BONE.patella, 1 - w], [RIG_BONE.lowerLeg, w]];
+    }
+    const longitudinal = Math.max(0, Math.min(1, (maxY - point[1]) / Math.max(maxY - minY, 0.0001)));
+    const w = smoothstep(0.08, 0.92, longitudinal);
+    return [[RIG_BONE.lowerLeg, 1 - w], [RIG_BONE.foot, w]];
+  };
+}
+
 function prepareUmScene(sourceScene: THREE.Group): PreparedUmModel {
   const clonedScene = sourceScene.clone(true);
   const roots = createSegmentRoots();
-  const entries: UmMeshEntry[] = [];
+  const entries: RealMeshEntry[] = [];
+  const rig = createAnatomicalRig();
+  const skinnedRoot = new THREE.Group();
+  skinnedRoot.name = "um-skinned-root";
+  skinnedRoot.add(rig.rootBone);
 
   for (const child of [...clonedScene.children]) {
     const anatomyId = anatomyIdFromObject(child);
     const structure = anatomyId ? structureById.get(anatomyId) : undefined;
     const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
-    const deformationKind = anatomyId ? deformationKindFor(anatomyId) : null;
-    segmentRootFor(roots, segment).add(child);
+    const skinKind = anatomyId ? skinKindFor(anatomyId) : null;
+    if (!skinKind) {
+      segmentRootFor(roots, segment).add(child);
+    }
 
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh) || !structure) return;
+      const material = createConnectiveTissueMaterial(structure.type === "ligament" ? "ligament" : "tendon");
+      if (skinKind && anatomyId) {
+        const skinned = buildSkinnedMesh(object, material, rig, (point) => umSkinWeights(skinKind, anatomyId, object)(point));
+        skinned.userData.anatomyId = anatomyId;
+        skinnedRoot.add(skinned);
+        entries.push({
+          mesh: skinned,
+          material,
+          structure,
+          naturalBaseColor: structure.type === "ligament" ? LIGAMENT_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
+        });
+        return;
+      }
       object.castShadow = true;
       object.receiveShadow = true;
-      ensureFloatNormals(object);
-      const material = createConnectiveTissueMaterial(structure.type === "ligament" ? "ligament" : "tendon");
       object.material = material;
-      const entry: UmMeshEntry = {
+      entries.push({
         mesh: object,
         material,
         structure,
         naturalBaseColor: structure.type === "ligament" ? LIGAMENT_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
-      };
-
-      if (deformationKind) {
-        object.geometry = object.geometry.clone();
-        const attribute = object.geometry.getAttribute("position");
-        if (attribute instanceof THREE.BufferAttribute && attribute.array instanceof Float32Array) {
-          const basePositions = new Float32Array(attribute.array);
-          let minY = Number.POSITIVE_INFINITY;
-          let maxY = Number.NEGATIVE_INFINITY;
-          for (let index = 1; index < basePositions.length; index += 3) {
-            minY = Math.min(minY, basePositions[index]);
-            maxY = Math.max(maxY, basePositions[index]);
-          }
-          entry.deformation = {
-            kind: deformationKind,
-            attribute,
-            basePositions,
-            minY,
-            maxY,
-            lastAngle: Number.NaN,
-          };
-        }
-      }
-      entries.push(entry);
+      });
     });
   }
 
-  return { roots, entries };
-}
-
-function longitudinalFor(deformation: DeformationData, y: number) {
-  return Math.max(0, Math.min(1, (deformation.maxY - y) / Math.max(deformation.maxY - deformation.minY, 0.0001)));
-}
-
-function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-}
-
-function applyUmDeformation(entry: UmMeshEntry, angles: Record<JointId, number>) {
-  const deformation = entry.deformation;
-  if (!deformation) return;
-  const angle = deformation.kind === "achilles" ? angles.ankle : angles.knee;
-  if (Math.abs(angle - deformation.lastAngle) < 0.01) return;
-  deformation.lastAngle = angle;
-
-  const positions = deformation.attribute.array;
-  if (!(positions instanceof Float32Array)) return;
-  const base = deformation.basePositions;
-
-  for (let index = 0; index < base.length; index += 3) {
-    const point: Vec3 = [base[index], base[index + 1], base[index + 2]];
-    const longitudinal = longitudinalFor(deformation, point[1]);
-    let transformed: Vec3 = point;
-    if (deformation.kind === "knee-ligament") {
-      const axis = KNEE_LIGAMENT_AXES[entry.structure.id];
-      const t = axis ? axisProgress(point, axis.from, axis.to) : longitudinal;
-      transformed = transformKneePoint(point, smoothstep(0.08, 0.92, t), angle);
-    } else if (deformation.kind === "quadriceps-tendon") {
-      transformed = transformPatellaPoint(point, smoothstep(-0.02, -0.24, point[1]), angle);
-    } else if (deformation.kind === "patellar-ligament") {
-      const patellaPosition = transformPatellaPoint(point, 1, angle);
-      const tibiaPosition = transformKneePoint(point, 1, angle);
-      transformed = lerpVec3(patellaPosition, tibiaPosition, smoothstep(-0.348, -0.455, point[1]));
-    } else {
-      transformed = rotatePointAroundX(
-        point,
-        LEFT_JOINT_PIVOTS.ankle,
-        (angle * Math.PI / 180) * smoothstep(0.08, 0.92, longitudinal),
-      );
-    }
-    positions[index] = transformed[0];
-    positions[index + 1] = transformed[1];
-    positions[index + 2] = transformed[2];
-  }
-  deformation.attribute.needsUpdate = true;
-  entry.mesh.geometry.computeVertexNormals();
-  (entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
+  return { roots, entries, rig, skinnedRoot };
 }
 
 export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => void }) {
@@ -211,7 +163,7 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
     applyJointGroupTransforms(prepared.roots, angles);
-    for (const entry of prepared.entries) applyUmDeformation(entry, angles);
+    applyAnatomicalRigPose(prepared.rig, angles);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
     }
@@ -252,6 +204,7 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.skinnedRoot} {...interactionProps} />
       </group>
     </Bvh>
   );

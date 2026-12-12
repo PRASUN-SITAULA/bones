@@ -11,11 +11,9 @@ import {
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
-  transformKneePoint,
-  transformPatellaPoint,
-  type JointId,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -27,33 +25,13 @@ import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 
-function ensureFloatNormals(mesh: THREE.Mesh) {
-  const normal = mesh.geometry.getAttribute("normal");
-  if (!normal || normal.array instanceof Float32Array) return;
-  const values = new Float32Array(normal.count * 3);
-  for (let index = 0; index < normal.count; index += 1) {
-    values[index * 3] = normal.getX(index);
-    values[index * 3 + 1] = normal.getY(index);
-    values[index * 3 + 2] = normal.getZ(index);
-  }
-  mesh.geometry.setAttribute("normal", new THREE.BufferAttribute(values, 3));
-}
-
-interface DeformationData {
-  attribute: THREE.BufferAttribute;
-  basePositions: Float32Array;
-  minY: number;
-  maxY: number;
-  lastAngle: number;
-}
-
-interface HraMeshEntry extends RealMeshEntry {
-  deformation?: DeformationData;
-}
+type HraMeshEntry = RealMeshEntry;
 
 interface PreparedHraModel {
   roots: KinematicSegmentRoots;
   entries: HraMeshEntry[];
+  rig: AnatomicalRig;
+  skinnedRoot: THREE.Group;
 }
 
 const HRA_STRUCTURES_REPLACED_BY_UM = new Set([
@@ -74,91 +52,66 @@ function isDeformableKneeLigament(structureId: string) {
   return parsed.side === "left" && ["acl", "pcl", "mcl", "lcl", "patellar-ligament"].includes(parsed.baseId);
 }
 
+function hraSkinWeights(structureId: string, mesh: THREE.Mesh) {
+  const position = mesh.geometry.getAttribute("position");
+  let minY = Number.POSITIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
+  for (let index = 0; index < position.count; index += 1) {
+    const y = position.getY(index);
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
+  }
+  const yRange = Math.max(maxY - minY, 0.0001);
+  const isPatellar = structureId === "patellar-ligament-left";
+  return (point: [number, number, number]): [RigBoneIndex, number][] => {
+    const longitudinal = Math.max(0, Math.min(1, (maxY - point[1]) / yRange));
+    const w = smoothstep(0.08, 0.92, longitudinal);
+    return isPatellar
+      ? [[RIG_BONE.patella, 1 - w], [RIG_BONE.lowerLeg, w]]
+      : [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+  };
+}
+
 function prepareHraScene(sourceScene: THREE.Group, excludeStructuresReplacedByUm: boolean): PreparedHraModel {
   const clonedScene = sourceScene.clone(true);
   const roots = createSegmentRoots();
   const entries: HraMeshEntry[] = [];
+  const rig = createAnatomicalRig();
+  const skinnedRoot = new THREE.Group();
+  skinnedRoot.name = "hra-skinned-root";
+  skinnedRoot.add(rig.rootBone);
 
   for (const child of [...clonedScene.children]) {
     const anatomyId = anatomyIdFromObject(child);
     if (excludeStructuresReplacedByUm && anatomyId && HRA_STRUCTURES_REPLACED_BY_UM.has(anatomyId)) continue;
     const structure = anatomyId ? structureById.get(anatomyId) : undefined;
     const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
-    const deformable = anatomyId ? isDeformableKneeLigament(anatomyId) : false;
-    segmentRootFor(roots, segment).add(child);
+    const skinned = anatomyId ? isDeformableKneeLigament(anatomyId) : false;
+    if (!skinned) {
+      segmentRootFor(roots, segment).add(child);
+    }
 
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh) || !structure) return;
-      object.castShadow = true;
-      object.receiveShadow = true;
-      ensureFloatNormals(object);
       const material = new THREE.MeshStandardMaterial({
         roughness: 0.54,
         metalness: 0.02,
       });
-      object.material = material;
-      const entry: HraMeshEntry = { mesh: object, material, structure };
-
-      if (deformable) {
-        object.geometry = object.geometry.clone();
-        const attribute = object.geometry.getAttribute("position");
-        if (attribute instanceof THREE.BufferAttribute && attribute.array instanceof Float32Array) {
-          const basePositions = new Float32Array(attribute.array);
-          let minY = Number.POSITIVE_INFINITY;
-          let maxY = Number.NEGATIVE_INFINITY;
-          for (let index = 1; index < basePositions.length; index += 3) {
-            minY = Math.min(minY, basePositions[index]);
-            maxY = Math.max(maxY, basePositions[index]);
-          }
-          entry.deformation = {
-            attribute,
-            basePositions,
-            minY,
-            maxY,
-            lastAngle: Number.NaN,
-          };
-        }
+      if (skinned && anatomyId) {
+        const skinnedMesh = buildSkinnedMesh(object, material, rig, (point) => hraSkinWeights(anatomyId, object)(point));
+        skinnedMesh.userData.anatomyId = anatomyId;
+        skinnedRoot.add(skinnedMesh);
+        entries.push({ mesh: skinnedMesh, material, structure });
+        return;
       }
-      entries.push(entry);
+      object.castShadow = true;
+      object.receiveShadow = true;
+      object.material = material;
+      entries.push({ mesh: object, material, structure });
     });
   }
 
-  return { roots, entries };
-}
-
-function applyKneeDeformation(entry: HraMeshEntry, angles: Record<JointId, number>) {
-  const kneeAngle = angles.knee;
-  const deformation = entry.deformation;
-  if (!deformation) return;
-  if (Math.abs(kneeAngle - deformation.lastAngle) < 0.01) return;
-  deformation.lastAngle = kneeAngle;
-
-  const positions = deformation.attribute.array;
-  if (!(positions instanceof Float32Array)) return;
-  const base = deformation.basePositions;
-  const yRange = Math.max(deformation.maxY - deformation.minY, 0.0001);
-
-  for (let index = 0; index < base.length; index += 3) {
-    const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
-    const longitudinal = Math.max(0, Math.min(1, (deformation.maxY - point[1]) / yRange));
-    let transformed = transformKneePoint(point, smoothstep(0.08, 0.92, longitudinal), kneeAngle);
-    if (entry.structure.id === "patellar-ligament-left") {
-      const weight = smoothstep(0.08, 0.92, longitudinal);
-      const patellaPosition = transformPatellaPoint(point, 1, kneeAngle);
-      const tibiaPosition = transformKneePoint(point, 1, kneeAngle);
-      transformed = [
-        patellaPosition[0] + (tibiaPosition[0] - patellaPosition[0]) * weight,
-        patellaPosition[1] + (tibiaPosition[1] - patellaPosition[1]) * weight,
-        patellaPosition[2] + (tibiaPosition[2] - patellaPosition[2]) * weight,
-      ];
-    }
-    positions[index] = transformed[0];
-    positions[index + 1] = transformed[1];
-    positions[index + 2] = transformed[2];
-  }
-  deformation.attribute.needsUpdate = true;
-  entry.mesh.geometry.computeVertexNormals();
-  (entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
+  return { roots, entries, rig, skinnedRoot };
 }
 
 function applyMeniscusGlide(entries: HraMeshEntry[], rollbackZ: number) {
@@ -195,7 +148,7 @@ export function HraKneeLigamentModel({
     const angles = resolveJointAngles(state);
     applyJointGroupTransforms(prepared.roots, angles);
     const meniscusRollbackZ = computeKneeKinematics(angles.knee).meniscusRollbackZ;
-    for (const entry of prepared.entries) applyKneeDeformation(entry, angles);
+    applyAnatomicalRigPose(prepared.rig, angles);
     applyMeniscusGlide(prepared.entries, meniscusRollbackZ);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
@@ -237,6 +190,7 @@ export function HraKneeLigamentModel({
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.skinnedRoot} {...interactionProps} />
       </group>
     </Bvh>
   );

@@ -232,4 +232,4 @@ Do not copy changing values into this file. Use these owners:
   not describe cross-dataset registration or motion as clinically validated.
 - The anatomy canvas uses `frameloop="demand"`. Preserve explicit invalidation for store, camera, and shadow updates when changing scene code.
 - Knee playback keeps the per-frame angle in `movementRuntime` and synchronizes Zustand at low frequency for UI. Do not make heavy model components subscribe to per-frame angle changes.
-- HRA ligament deformation mutates vertices dynamically and must refit its existing BVH after deformation; do not rebuild bounds trees every frame.
+- Soft-tissue deformation uses GPU skeletal animation: `THREE.SkinnedMesh` + `THREE.Skeleton` driven by `src/features/anatomy/scene/anatomical-rig.ts` (`createAnatomicalRig` / `applyAnatomicalRigPose` / `buildSkinnedMesh`) with pre-computed per-vertex `skinIndex`/`skinWeight` attributes. Do not reintroduce CPU per-frame vertex mutation, `computeVertexNormals()`, or BVH refitting for skinned meshes; rigid meshes (bones, right-side soft tissues, meniscus) stay regular `THREE.Mesh` under `<Bvh firstHitOnly>`.

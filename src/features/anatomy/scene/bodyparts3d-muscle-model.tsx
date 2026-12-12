@@ -9,22 +9,12 @@ import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/feature
 import {
   applyJointGroupTransforms,
   createSegmentRoots,
-  inverseElbowPoint,
-  inverseGlenohumeralPoint,
-  LEFT_JOINT_PIVOTS,
-  rotatePointAroundX,
-  rotatePointAroundY,
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
-  transformElbowPoint,
-  transformGlenohumeralPoint,
-  transformKneePoint,
-  transformPatellaPoint,
-  transformWorldHumerusPoint,
-  transformWorldScapulaPoint,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -35,22 +25,9 @@ import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
-import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
 import type { Vec3 } from "@/features/anatomy/types/anatomy";
 
-function ensureFloatNormals(mesh: THREE.Mesh) {
-  const normal = mesh.geometry.getAttribute("normal");
-  if (!normal || normal.array instanceof Float32Array) return;
-  const values = new Float32Array(normal.count * 3);
-  for (let index = 0; index < normal.count; index += 1) {
-    values[index * 3] = normal.getX(index);
-    values[index * 3 + 1] = normal.getY(index);
-    values[index * 3 + 2] = normal.getZ(index);
-  }
-  mesh.geometry.setAttribute("normal", new THREE.BufferAttribute(values, 3));
-}
-
-type MuscleDeformationKind =
+type MuscleSkinKind =
   | "knee-gastrocnemius"
   | "knee-gracilis"
   | "knee-hamstring-tendons"
@@ -68,29 +45,14 @@ type MuscleDeformationKind =
   | "neck-scm"
   | "ankle";
 
-interface DeformationData {
-  kind: MuscleDeformationKind;
-  attribute: THREE.BufferAttribute;
-  basePositions: Float32Array;
-  centerX: number;
-  centerZ: number;
-  minY: number;
-  maxY: number;
-  lastAngleA: number;
-  lastAngleB: number;
-  lastAngleC: number;
-}
-
-interface BodyPartsMuscleMeshEntry extends RealMeshEntry {
-  deformation?: DeformationData;
-}
-
 interface PreparedBodyPartsMuscleModel {
   roots: KinematicSegmentRoots;
-  entries: BodyPartsMuscleMeshEntry[];
+  entries: RealMeshEntry[];
+  rig: AnatomicalRig;
+  skinnedRoot: THREE.Group;
 }
 
-function deformationKindFor(structureId: string): MuscleDeformationKind | null {
+function skinKindFor(structureId: string): MuscleSkinKind | null {
   const parsed = parseSidedId(structureId);
   if (parsed.baseId === "sternocleidomastoid") return "neck-scm";
   if (parsed.side !== "left") return null;
@@ -112,80 +74,6 @@ function deformationKindFor(structureId: string): MuscleDeformationKind | null {
   return null;
 }
 
-function prepareBodyPartsMuscleScene(sourceScene: THREE.Group): PreparedBodyPartsMuscleModel {
-  const clonedScene = sourceScene.clone(true);
-  const roots = createSegmentRoots();
-  const entries: BodyPartsMuscleMeshEntry[] = [];
-
-  for (const child of [...clonedScene.children]) {
-    const anatomyId = anatomyIdFromObject(child);
-    const structure = anatomyId ? structureById.get(anatomyId) : undefined;
-    const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
-    const deformationKind = anatomyId ? deformationKindFor(anatomyId) : null;
-    segmentRootFor(roots, segment).add(child);
-
-    child.traverse((object) => {
-      if (!(object instanceof THREE.Mesh) || !structure) return;
-      object.castShadow = true;
-      object.receiveShadow = true;
-      ensureFloatNormals(object);
-      const material = structure.type === "muscle" ? createMuscleTissueMaterial() : createConnectiveTissueMaterial();
-      object.material = material;
-      const entry: BodyPartsMuscleMeshEntry = {
-        mesh: object,
-        material,
-        structure,
-        naturalBaseColor: structure.type === "muscle" ? MUSCLE_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR,
-      };
-
-      if (deformationKind) {
-        object.geometry = object.geometry.clone();
-        const attribute = object.geometry.getAttribute("position");
-        if (attribute instanceof THREE.BufferAttribute && attribute.array instanceof Float32Array) {
-          const basePositions = new Float32Array(attribute.array);
-          let minY = Number.POSITIVE_INFINITY;
-          let maxY = Number.NEGATIVE_INFINITY;
-          let xTotal = 0;
-          let zTotal = 0;
-          let count = 0;
-          for (let index = 0; index < basePositions.length; index += 3) {
-            minY = Math.min(minY, basePositions[index + 1]);
-            maxY = Math.max(maxY, basePositions[index + 1]);
-            xTotal += basePositions[index];
-            zTotal += basePositions[index + 2];
-            count += 1;
-          }
-          entry.deformation = {
-            kind: deformationKind,
-            attribute,
-            basePositions,
-            centerX: xTotal / Math.max(count, 1),
-            centerZ: zTotal / Math.max(count, 1),
-            minY,
-            maxY,
-            lastAngleA: Number.NaN,
-            lastAngleB: Number.NaN,
-            lastAngleC: Number.NaN,
-          };
-        }
-      }
-      entries.push(entry);
-    });
-  }
-
-  return { roots, entries };
-}
-
-function longitudinalFor(deformation: DeformationData, y: number) {
-  return Math.max(0, Math.min(1, (deformation.maxY - y) / Math.max(deformation.maxY - deformation.minY, 0.0001)));
-}
-
-function finishDeformation(entry: BodyPartsMuscleMeshEntry, deformation: DeformationData) {
-  deformation.attribute.needsUpdate = true;
-  entry.mesh.geometry.computeVertexNormals();
-  (entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
-}
-
 function proximalElbowWeightFor(structureId: string, y: number) {
   if (structureId === "brachioradialis-left") return smoothstep(1.68, 1.88, y);
   if (structureId === "extensor-carpi-radialis-longus-left") return smoothstep(1.68, 1.86, y);
@@ -193,141 +81,135 @@ function proximalElbowWeightFor(structureId: string, y: number) {
   return smoothstep(1.68, 1.80, y);
 }
 
-function applyMuscleDeformation(
-  entry: BodyPartsMuscleMeshEntry,
-  angles: Record<JointId, number>,
-) {
-  const deformation = entry.deformation;
-  if (!deformation) return;
-  const kind = deformation.kind;
-  const knee = angles.knee;
-  const shoulderAbd = angles.shoulder;
-  const shoulderFlex = angles["shoulder-flexion"];
-  const elbow = angles.elbow;
-  const ankle = angles.ankle;
-
-  let angleA = 0;
-  let angleB = 0;
-  let angleC = 0;
-  if (kind.startsWith("shoulder-")) {
-    angleA = shoulderAbd;
-    angleB = shoulderFlex;
-  } else if (kind.startsWith("arm-")) {
-    angleA = elbow;
-    angleB = shoulderAbd;
-    angleC = shoulderFlex;
-  } else if (kind === "forearm-elbow-proximal" || kind === "forearm-wrist-distal") {
-    angleA = elbow;
-    angleB = angles.wrist;
-  } else if (kind === "neck-scm") {
-    angleA = angles.neck;
-  } else if (kind.startsWith("knee-")) {
-    angleA = knee;
-  } else {
-    angleA = ankle;
+function meshYRange(mesh: THREE.Mesh) {
+  const position = mesh.geometry.getAttribute("position");
+  let minY = Number.POSITIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
+  for (let index = 0; index < position.count; index += 1) {
+    const y = position.getY(index);
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
   }
-  if (
-    Math.abs(angleA - deformation.lastAngleA) < 0.01
-    && Math.abs(angleB - deformation.lastAngleB) < 0.01
-    && Math.abs(angleC - deformation.lastAngleC) < 0.01
-  ) return;
-  deformation.lastAngleA = angleA;
-  deformation.lastAngleB = angleB;
-  deformation.lastAngleC = angleC;
+  return { minY, maxY };
+}
 
-  const positions = deformation.attribute.array;
-  if (!(positions instanceof Float32Array)) return;
-  const base = deformation.basePositions;
-  const isBiceps = entry.structure.id.startsWith("biceps-muscle-");
-  const ankleRad = (ankle * Math.PI) / 180;
-
-  for (let index = 0; index < base.length; index += 3) {
-    const point: Vec3 = [base[index], base[index + 1], base[index + 2]];
-    const longitudinal = longitudinalFor(deformation, point[1]);
-    let transformed: Vec3 = point;
+function muscleSkinWeights(kind: MuscleSkinKind, structureId: string, mesh: THREE.Mesh) {
+  const { minY, maxY } = kind === "ankle" ? meshYRange(mesh) : { minY: 0, maxY: 0 };
+  const yRange = Math.max(maxY - minY, 0.0001);
+  return (point: Vec3): [RigBoneIndex, number][] => {
     switch (kind) {
-      case "knee-gastrocnemius":
-        transformed = transformKneePoint(point, smoothstep(-0.16, -0.42, point[1]), knee);
-        break;
-      case "knee-gracilis":
-        transformed = transformKneePoint(point, smoothstep(-0.18, -0.42, point[1]), knee);
-        break;
-      case "knee-hamstring-tendons":
-        transformed = transformKneePoint(point, smoothstep(-0.20, -0.40, point[1]), knee);
-        break;
-      case "knee-quadriceps":
-        transformed = point[1] < -0.02
-          ? transformPatellaPoint(point, smoothstep(-0.02, -0.24, point[1]), knee)
-          : point;
-        break;
-      case "shoulder-deltoid":
-        transformed = transformGlenohumeralPoint(point, smoothstep(2.68, 2.32, point[1]), shoulderAbd, shoulderFlex);
-        break;
-      case "shoulder-rotator-cuff":
-        transformed = transformGlenohumeralPoint(point, smoothstep(0.445, 0.545, point[0]), shoulderAbd, shoulderFlex);
-        break;
-      case "shoulder-biceps-tendon":
-        transformed = transformGlenohumeralPoint(point, smoothstep(2.66, 2.46, point[1]), shoulderAbd, shoulderFlex);
-        break;
-      case "shoulder-pectoralis":
-        transformed = transformWorldHumerusPoint(point, smoothstep(0.30, 0.52, point[0]), shoulderAbd, shoulderFlex);
-        break;
-      case "shoulder-trapezius":
-        transformed = transformWorldScapulaPoint(point, smoothstep(0.18, 0.44, point[0]), shoulderAbd, shoulderFlex);
-        break;
-      case "shoulder-serratus":
-        transformed = transformWorldScapulaPoint(point, smoothstep(-0.12, -0.28, point[2]), shoulderAbd, shoulderFlex);
-        break;
+      case "knee-gastrocnemius": {
+        const w = smoothstep(-0.16, -0.42, point[1]);
+        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+      }
+      case "knee-gracilis": {
+        const w = smoothstep(-0.18, -0.42, point[1]);
+        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+      }
+      case "knee-hamstring-tendons": {
+        const w = smoothstep(-0.20, -0.40, point[1]);
+        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+      }
+      case "knee-quadriceps": {
+        const w = point[1] < -0.02 ? smoothstep(-0.02, -0.24, point[1]) : 0;
+        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.patella, w]];
+      }
+      case "shoulder-deltoid": {
+        const w = smoothstep(2.68, 2.32, point[1]);
+        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+      }
+      case "shoulder-rotator-cuff": {
+        const w = smoothstep(0.445, 0.545, point[0]);
+        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+      }
+      case "shoulder-biceps-tendon": {
+        const w = smoothstep(2.66, 2.46, point[1]);
+        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+      }
+      case "shoulder-pectoralis": {
+        const w = smoothstep(0.30, 0.52, point[0]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.humerus, w]];
+      }
+      case "shoulder-trapezius": {
+        const w = smoothstep(0.18, 0.44, point[0]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.scapula, w]];
+      }
+      case "shoulder-serratus": {
+        const w = smoothstep(-0.12, -0.28, point[2]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.scapula, w]];
+      }
       case "arm-biceps": {
-        const wProx = smoothstep(2.46, 2.66, point[1]);
-        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAbd, shoulderFlex) : point;
-        const wDist = smoothstep(1.94, 1.68, point[1]);
-        if (wDist > 0) p = transformElbowPoint(p, wDist, elbow);
-        transformed = p;
-        break;
+        const wScap = smoothstep(2.46, 2.66, point[1]);
+        const wFore = smoothstep(1.94, 1.68, point[1]);
+        const wHum = Math.max(0, 1 - wScap - wFore);
+        return [[RIG_BONE.scapula, wScap], [RIG_BONE.humerus, wHum], [RIG_BONE.forearm, wFore]];
       }
       case "arm-triceps": {
-        const wProx = smoothstep(0.50, 0.43, point[0]) * smoothstep(2.42, 2.58, point[1]);
-        let p: Vec3 = wProx > 0 ? inverseGlenohumeralPoint(point, wProx, shoulderAbd, shoulderFlex) : point;
-        const wDist = smoothstep(1.92, 1.76, point[1]);
-        if (wDist > 0) p = transformElbowPoint(p, wDist, elbow);
-        transformed = p;
-        break;
+        const wScap = smoothstep(0.50, 0.43, point[0]) * smoothstep(2.42, 2.58, point[1]);
+        const wFore = smoothstep(1.92, 1.76, point[1]);
+        const wHum = Math.max(0, 1 - wScap - wFore);
+        return [[RIG_BONE.scapula, wScap], [RIG_BONE.humerus, wHum], [RIG_BONE.forearm, wFore]];
       }
-      case "forearm-elbow-proximal":
+      case "forearm-elbow-proximal": {
+        const wHum = proximalElbowWeightFor(structureId, point[1]);
+        const wHand = smoothstep(1.14, 0.96, point[1]);
+        const wFore = Math.max(0, 1 - wHum - wHand);
+        return [[RIG_BONE.humerus, wHum], [RIG_BONE.forearm, wFore], [RIG_BONE.hand, wHand]];
+      }
       case "forearm-wrist-distal": {
-        let p: Vec3 = point;
-        if (kind === "forearm-elbow-proximal") {
-          const wProx = proximalElbowWeightFor(entry.structure.id, point[1]);
-          if (wProx > 0) p = inverseElbowPoint(point, wProx, elbow);
-        }
-        const wWrist = smoothstep(1.14, 0.96, point[1]);
-        if (wWrist > 0) p = rotatePointAroundX(p, LEFT_JOINT_PIVOTS.wrist, -(angles.wrist * Math.PI / 180) * wWrist);
-        transformed = p;
-        break;
+        const w = smoothstep(1.14, 0.96, point[1]);
+        return [[RIG_BONE.forearm, 1 - w], [RIG_BONE.hand, w]];
       }
-      case "neck-scm":
-        transformed = rotatePointAroundY(point, LEFT_JOINT_PIVOTS.neck, (angles.neck * Math.PI / 180) * smoothstep(2.74, 3.08, point[1]));
-        break;
-      default:
-        transformed = rotatePointAroundX(point, LEFT_JOINT_PIVOTS.ankle, ankleRad * smoothstep(0.55, 0.98, longitudinal));
-        break;
+      case "neck-scm": {
+        const w = smoothstep(2.74, 3.08, point[1]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.neck, w]];
+      }
+      default: {
+        const longitudinal = Math.max(0, Math.min(1, (maxY - point[1]) / yRange));
+        const w = smoothstep(0.55, 0.98, longitudinal);
+        return [[RIG_BONE.lowerLeg, 1 - w], [RIG_BONE.foot, w]];
+      }
+    }
+  };
+}
+
+function prepareBodyPartsMuscleScene(sourceScene: THREE.Group): PreparedBodyPartsMuscleModel {
+  const clonedScene = sourceScene.clone(true);
+  const roots = createSegmentRoots();
+  const entries: RealMeshEntry[] = [];
+  const rig = createAnatomicalRig();
+  const skinnedRoot = new THREE.Group();
+  skinnedRoot.name = "bodyparts3d-muscle-skinned-root";
+  skinnedRoot.add(rig.rootBone);
+
+  for (const child of [...clonedScene.children]) {
+    const anatomyId = anatomyIdFromObject(child);
+    const structure = anatomyId ? structureById.get(anatomyId) : undefined;
+    const segment = anatomyId ? segmentForStructureId(anatomyId) : "static";
+    const skinKind = anatomyId ? skinKindFor(anatomyId) : null;
+    if (!skinKind) {
+      segmentRootFor(roots, segment).add(child);
     }
 
-    let x = transformed[0];
-    let z = transformed[2];
-    if (isBiceps) {
-      const belly = Math.sin(smoothstep(1.88, 2.40, point[1]) * Math.PI);
-      const flexFactor = Math.min(Math.max(elbow, 0) / 120, 1);
-      const bulge = 1 + 0.08 * belly * flexFactor;
-      x = deformation.centerX + (x - deformation.centerX) * bulge;
-      z = deformation.centerZ + (z - deformation.centerZ) * bulge + 0.012 * belly * flexFactor;
-    }
-    positions[index] = x;
-    positions[index + 1] = transformed[1];
-    positions[index + 2] = z;
+    child.traverse((object) => {
+      if (!(object instanceof THREE.Mesh) || !structure) return;
+      const material = structure.type === "muscle" ? createMuscleTissueMaterial() : createConnectiveTissueMaterial();
+      const naturalBaseColor = structure.type === "muscle" ? MUSCLE_NATURAL_BASE_COLOR : TENDON_NATURAL_BASE_COLOR;
+      if (skinKind && anatomyId) {
+        const skinnedMesh = buildSkinnedMesh(object, material, rig, (point) => muscleSkinWeights(skinKind, anatomyId, object)(point));
+        skinnedMesh.userData.anatomyId = anatomyId;
+        skinnedRoot.add(skinnedMesh);
+        entries.push({ mesh: skinnedMesh, material, structure, naturalBaseColor });
+        return;
+      }
+      object.castShadow = true;
+      object.receiveShadow = true;
+      object.material = material;
+      entries.push({ mesh: object, material, structure, naturalBaseColor });
+    });
   }
-  finishDeformation(entry, deformation);
+
+  return { roots, entries, rig, skinnedRoot };
 }
 
 export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean) => void }) {
@@ -348,7 +230,7 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
     applyJointGroupTransforms(prepared.roots, angles);
-    for (const entry of prepared.entries) applyMuscleDeformation(entry, angles);
+    applyAnatomicalRigPose(prepared.rig, angles);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
     }
@@ -389,6 +271,7 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.skinnedRoot} {...interactionProps} />
       </group>
     </Bvh>
   );

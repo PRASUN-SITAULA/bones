@@ -6,7 +6,8 @@ import { structureById } from "@/features/anatomy/data/mock-structures";
 import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/muscle-tissue-material";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import { anatomyIdFromObject, applyRealMeshPresentation, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
-import { smoothstep, transformWorldHumerusPoint } from "@/features/anatomy/scene/joint-kinematics";
+import { smoothstep } from "@/features/anatomy/scene/joint-kinematics";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE } from "@/features/anatomy/scene/anatomical-rig";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -119,39 +120,15 @@ function latissimusSections(side: StructureSide): LoftSection[] {
   return sections;
 }
 
-interface LatissimusDeformation {
-  entry: RealMeshEntry;
-  attribute: THREE.BufferAttribute;
-  basePositions: Float32Array;
-  lastAbd: number;
-  lastFlex: number;
-}
-
-function deformLatissimusInsertion(deformation: LatissimusDeformation, abductionDeg: number, flexionDeg: number) {
-  if (Math.abs(abductionDeg - deformation.lastAbd) < 0.01 && Math.abs(flexionDeg - deformation.lastFlex) < 0.01) return;
-  deformation.lastAbd = abductionDeg;
-  deformation.lastFlex = flexionDeg;
-
-  const positions = deformation.attribute.array;
-  if (!(positions instanceof Float32Array)) return;
-  const base = deformation.basePositions;
-  for (let index = 0; index < base.length; index += 3) {
-    const point: [number, number, number] = [base[index], base[index + 1], base[index + 2]];
-    const transformed = transformWorldHumerusPoint(point, smoothstep(2.10, 2.44, point[1]), abductionDeg, flexionDeg);
-    positions[index] = transformed[0];
-    positions[index + 1] = transformed[1];
-    positions[index + 2] = transformed[2];
-  }
-  deformation.attribute.needsUpdate = true;
-  deformation.entry.mesh.geometry.computeVertexNormals();
-  (deformation.entry.mesh.geometry as THREE.BufferGeometry & { boundsTree?: { refit: () => void } }).boundsTree?.refit();
-}
-
 export function SchematicTrunkMuscles() {
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setHoveredId = useAnatomyViewerStore((state) => state.setHoveredId);
-  const entries = useMemo(() => {
+  const prepared = useMemo(() => {
     const result: RealMeshEntry[] = [];
+    const rig = createAnatomicalRig();
+    const skinnedRoot = new THREE.Group();
+    skinnedRoot.name = "trunk-muscle-skinned-root";
+    skinnedRoot.add(rig.rootBone);
     for (const side of ["left", "right"] as const) {
       for (const baseId of ["rectus-abdominis", "latissimus-dorsi"] as const) {
         const id = `${baseId}-${side}`;
@@ -161,40 +138,35 @@ export function SchematicTrunkMuscles() {
         const material = createMuscleTissueMaterial();
         material.side = THREE.DoubleSide;
         const mesh = new THREE.Mesh(geometry, material);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
         mesh.userData.anatomyId = id;
         mesh.name = `schematic-${id}`;
+        if (id === "latissimus-dorsi-left") {
+          const skinned = buildSkinnedMesh(mesh, material, rig, (point) => {
+            const w = smoothstep(2.10, 2.44, point[1]);
+            return [[RIG_BONE.root, 1 - w], [RIG_BONE.humerus, w]];
+          });
+          skinned.userData.anatomyId = id;
+          skinnedRoot.add(skinned);
+          result.push({ mesh: skinned, material, structure, naturalBaseColor: MUSCLE_NATURAL_BASE_COLOR });
+          continue;
+        }
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
         result.push({ mesh, material, structure, naturalBaseColor: MUSCLE_NATURAL_BASE_COLOR });
       }
     }
-    return result;
+    return { entries: result, rig, skinnedRoot };
   }, []);
+  const entries = prepared.entries;
 
   useRealMeshPresentation(entries);
-
-  const latissimusDeformation = useMemo((): LatissimusDeformation | null => {
-    const entry = entries.find((candidate) => candidate.structure.id === "latissimus-dorsi-left");
-    if (!entry) return null;
-    const attribute = entry.mesh.geometry.getAttribute("position");
-    if (!(attribute instanceof THREE.BufferAttribute) || !(attribute.array instanceof Float32Array)) return null;
-    return {
-      entry,
-      attribute,
-      basePositions: new Float32Array(attribute.array),
-      lastAbd: Number.NaN,
-      lastFlex: Number.NaN,
-    };
-  }, [entries]);
 
   const overlayAnglesRef = useRef<number[]>(createOverlayAngleTracker());
 
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    if (latissimusDeformation) {
-      deformLatissimusInsertion(latissimusDeformation, angles.shoulder, angles["shoulder-flexion"]);
-    }
+    applyAnatomicalRigPose(prepared.rig, angles);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(entries, state, applyRealMeshPresentation);
     }
@@ -226,7 +198,8 @@ export function SchematicTrunkMuscles() {
         onPointerOver={handlePointerOver}
         onPointerOut={handlePointerOut}
       >
-        {entries.map((entry) => <primitive key={entry.structure.id} object={entry.mesh} />)}
+        {entries.filter((entry) => !(entry.mesh instanceof THREE.SkinnedMesh)).map((entry) => <primitive key={entry.structure.id} object={entry.mesh} />)}
+        <primitive object={prepared.skinnedRoot} />
       </group>
     </Bvh>
   );
