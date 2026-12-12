@@ -131,6 +131,17 @@ def muscle_structure_definitions() -> dict[str, dict[str, object]]:
         add("hand-lumbricals", ["set of lumbricals of {side} hand"])
         add("hand-interossei", ["set of dorsal interossei of {side} hand", "set of palmar interossei of {side} hand"])
 
+        add("supraspinatus", ["{side} supraspinatus"])
+        add("infraspinatus", ["{side} infraspinatus muscle"])
+        add("teres-minor", ["{side} teres minor"])
+        add("subscapularis", ["{side} subscapularis"])
+        add("teres-major", ["{side} teres major"])
+        add("pectoralis-minor", ["{side} pectoralis minor"])
+        add("iliopsoas", ["{side} psoas major", "{side} iliacus"])
+        add("piriformis", ["{side} piriformis"])
+        add("sartorius", ["{side} sartorius"])
+        add("tensor-fasciae-latae", ["{side} tensor fasciae latae"])
+
         add("abductor-hallucis", ["{side} abductor hallucis"])
         add("flexor-digitorum-brevis", ["{side} flexor digitorum brevis"])
         add("abductor-digiti-minimi-foot", ["abductor digiti minimi of {side} foot"])

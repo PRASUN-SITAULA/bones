@@ -43,6 +43,12 @@ type MuscleSkinKind =
   | "forearm-elbow-proximal"
   | "forearm-wrist-distal"
   | "neck-scm"
+  | "cuff-deep"
+  | "pectoralis-minor"
+  | "iliopsoas"
+  | "piriformis"
+  | "sartorius"
+  | "tensor-fasciae-latae"
   | "ankle";
 
 interface PreparedBodyPartsMuscleModel {
@@ -70,6 +76,12 @@ function skinKindFor(structureId: string): MuscleSkinKind | null {
   if (parsed.baseId === "triceps-brachii") return "arm-triceps";
   if (["brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-digitorum", "extensor-carpi-ulnaris", "flexor-carpi-radialis", "flexor-digitorum-superficialis"].includes(parsed.baseId)) return "forearm-elbow-proximal";
   if (parsed.baseId === "flexor-digitorum-profundus") return "forearm-wrist-distal";
+  if (["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "teres-major"].includes(parsed.baseId)) return "cuff-deep";
+  if (parsed.baseId === "pectoralis-minor") return "pectoralis-minor";
+  if (parsed.baseId === "iliopsoas") return "iliopsoas";
+  if (parsed.baseId === "piriformis") return "piriformis";
+  if (parsed.baseId === "sartorius") return "sartorius";
+  if (parsed.baseId === "tensor-fasciae-latae") return "tensor-fasciae-latae";
   if (["soleus", "tibialis-anterior"].includes(parsed.baseId)) return "ankle";
   return null;
 }
@@ -159,6 +171,32 @@ function muscleSkinWeights(kind: MuscleSkinKind, structureId: string, mesh: THRE
       case "forearm-wrist-distal": {
         const w = smoothstep(1.14, 0.96, point[1]);
         return [[RIG_BONE.forearm, 1 - w], [RIG_BONE.hand, w]];
+      }
+      case "cuff-deep": {
+        const w = smoothstep(0.42, 0.54, point[0]);
+        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+      }
+      case "pectoralis-minor": {
+        const w = smoothstep(2.42, 2.68, point[1]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.scapula, w]];
+      }
+      case "iliopsoas": {
+        const w = smoothstep(1.22, 0.90, point[1]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
+      }
+      case "piriformis": {
+        const w = smoothstep(0.18, 0.36, point[0]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
+      }
+      case "sartorius": {
+        const wRoot = smoothstep(1.10, 1.32, point[1]);
+        const wLow = smoothstep(-0.20, -0.44, point[1]);
+        const wThigh = Math.max(0, 1 - wRoot - wLow);
+        return [[RIG_BONE.root, wRoot], [RIG_BONE.thigh, wThigh], [RIG_BONE.lowerLeg, wLow]];
+      }
+      case "tensor-fasciae-latae": {
+        const w = smoothstep(1.22, 0.96, point[1]);
+        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
       }
       case "neck-scm": {
         const w = smoothstep(2.74, 3.08, point[1]);

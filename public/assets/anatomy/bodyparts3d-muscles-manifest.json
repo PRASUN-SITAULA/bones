@@ -3,7 +3,7 @@
   "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
   "license": "CC BY 4.0",
   "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
-  "generatedAt": "2026-12-05T09:14:45.610596+00:00",
+  "generatedAt": "2026-12-12T12:52:11.884489+00:00",
   "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
   "geometryCompression": "EXT_meshopt_compression; meshes above 6,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, texture coordinates are meshopt-compressed floats, and triangle indices are narrowed/meshopt-compressed",
   "skeletonTransform": {
@@ -2015,6 +2015,340 @@
         }
       ],
       "elementCount": 2
+    },
+    {
+      "structureId": "supraspinatus-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1506M",
+          "conceptId": "FMA32545",
+          "conceptName": "left supraspinatus",
+          "nodeName": "supraspinatus-left:FJ1506M",
+          "vertexCount": 445,
+          "triangleCount": 878,
+          "bounds": [
+            [
+              0.201171875,
+              2.623046875,
+              -0.302734375
+            ],
+            [
+              0.59375,
+              2.7333984375,
+              -0.05419921875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "infraspinatus-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1500M",
+          "conceptId": "FMA32548",
+          "conceptName": "left infraspinatus muscle",
+          "nodeName": "infraspinatus-left:FJ1500M",
+          "vertexCount": 435,
+          "triangleCount": 866,
+          "bounds": [
+            [
+              0.18994140625,
+              2.30517578125,
+              -0.35498046875
+            ],
+            [
+              0.595703125,
+              2.69775390625,
+              -0.1005859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "teres-minor-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1508M",
+          "conceptId": "FMA32554",
+          "conceptName": "left teres minor",
+          "nodeName": "teres-minor-left:FJ1508M",
+          "vertexCount": 255,
+          "triangleCount": 506,
+          "bounds": [
+            [
+              0.33203125,
+              2.349609375,
+              -0.3046875
+            ],
+            [
+              0.6005859375,
+              2.6533203125,
+              -0.09033203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "subscapularis-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1504M",
+          "conceptId": "FMA13415",
+          "conceptName": "left subscapularis",
+          "nodeName": "subscapularis-left:FJ1504M",
+          "vertexCount": 990,
+          "triangleCount": 2092,
+          "bounds": [
+            [
+              0.19921875,
+              2.26953125,
+              -0.3349609375
+            ],
+            [
+              0.5234375,
+              2.67822265625,
+              -0.02880859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "teres-major-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1507M",
+          "conceptId": "FMA32552",
+          "conceptName": "left teres major",
+          "nodeName": "teres-major-left:FJ1507M",
+          "vertexCount": 545,
+          "triangleCount": 1042,
+          "bounds": [
+            [
+              0.271484375,
+              2.251953125,
+              -0.3486328125
+            ],
+            [
+              0.54296875,
+              2.5537109375,
+              -0.0927734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "pectoralis-minor-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1456M",
+          "conceptId": "FMA13376",
+          "conceptName": "left pectoralis minor",
+          "nodeName": "pectoralis-minor-left:FJ1456M",
+          "vertexCount": 3020,
+          "triangleCount": 5998,
+          "bounds": [
+            [
+              0.2197265625,
+              2.22705078125,
+              -0.09033203125
+            ],
+            [
+              0.41015625,
+              2.68408203125,
+              0.20166015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "iliopsoas-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1431M",
+          "conceptId": "FMA22343",
+          "conceptName": "left psoas major",
+          "nodeName": "iliopsoas-left:FJ1431M",
+          "vertexCount": 2468,
+          "triangleCount": 4900,
+          "bounds": [
+            [
+              0.0234375,
+              0.8197021484375,
+              -0.17626953125
+            ],
+            [
+              0.3585205078125,
+              1.965576171875,
+              0.033203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1422M",
+          "conceptId": "FMA22323",
+          "conceptName": "left iliacus",
+          "nodeName": "iliopsoas-left:FJ1422M",
+          "vertexCount": 1459,
+          "triangleCount": 2862,
+          "bounds": [
+            [
+              0.229248046875,
+              0.8153076171875,
+              -0.197509765625
+            ],
+            [
+              0.401123046875,
+              1.52197265625,
+              0.064453125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "piriformis-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1428M",
+          "conceptId": "FMA22341",
+          "conceptName": "left piriformis",
+          "nodeName": "piriformis-left:FJ1428M",
+          "vertexCount": 554,
+          "triangleCount": 1092,
+          "bounds": [
+            [
+              0.080322265625,
+              1.04296875,
+              -0.3056640625
+            ],
+            [
+              0.431884765625,
+              1.252197265625,
+              -0.11669921875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "sartorius-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1434M",
+          "conceptId": "FMA22355",
+          "conceptName": "left sartorius",
+          "nodeName": "sartorius-left:FJ1434M",
+          "vertexCount": 1736,
+          "triangleCount": 3444,
+          "bounds": [
+            [
+              0.065093994140625,
+              -0.633544921875,
+              -0.078887939453125
+            ],
+            [
+              0.41357421875,
+              1.3447265625,
+              0.10064697265625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "tensor-fasciae-latae-left",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1438M",
+          "conceptId": "FMA22426",
+          "conceptName": "left tensor fasciae latae",
+          "nodeName": "tensor-fasciae-latae-left:FJ1438M",
+          "vertexCount": 627,
+          "triangleCount": 1254,
+          "bounds": [
+            [
+              0.404052734375,
+              0.8973388671875,
+              -0.0478515625
+            ],
+            [
+              0.50439453125,
+              1.398193359375,
+              0.07666015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
     },
     {
       "structureId": "abductor-hallucis-left",
@@ -4411,6 +4745,340 @@
       "elementCount": 2
     },
     {
+      "structureId": "supraspinatus-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1506",
+          "conceptId": "FMA32544",
+          "conceptName": "right supraspinatus",
+          "nodeName": "supraspinatus-right:FJ1506",
+          "vertexCount": 445,
+          "triangleCount": 878,
+          "bounds": [
+            [
+              -0.59423828125,
+              2.623046875,
+              -0.302734375
+            ],
+            [
+              -0.201171875,
+              2.7333984375,
+              -0.05419921875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "infraspinatus-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1500",
+          "conceptId": "FMA32547",
+          "conceptName": "right infraspinatus muscle",
+          "nodeName": "infraspinatus-right:FJ1500",
+          "vertexCount": 435,
+          "triangleCount": 866,
+          "bounds": [
+            [
+              -0.59619140625,
+              2.30517578125,
+              -0.35498046875
+            ],
+            [
+              -0.18994140625,
+              2.69775390625,
+              -0.1005859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "teres-minor-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1508",
+          "conceptId": "FMA32553",
+          "conceptName": "right teres minor",
+          "nodeName": "teres-minor-right:FJ1508",
+          "vertexCount": 255,
+          "triangleCount": 506,
+          "bounds": [
+            [
+              -0.6005859375,
+              2.349609375,
+              -0.3046875
+            ],
+            [
+              -0.33251953125,
+              2.6533203125,
+              -0.09033203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "subscapularis-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1504",
+          "conceptId": "FMA13414",
+          "conceptName": "right subscapularis",
+          "nodeName": "subscapularis-right:FJ1504",
+          "vertexCount": 990,
+          "triangleCount": 2092,
+          "bounds": [
+            [
+              -0.5234375,
+              2.26953125,
+              -0.3349609375
+            ],
+            [
+              -0.19921875,
+              2.67822265625,
+              -0.02880859375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "teres-major-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1507",
+          "conceptId": "FMA32551",
+          "conceptName": "right teres major",
+          "nodeName": "teres-major-right:FJ1507",
+          "vertexCount": 545,
+          "triangleCount": 1042,
+          "bounds": [
+            [
+              -0.54296875,
+              2.251953125,
+              -0.3486328125
+            ],
+            [
+              -0.271484375,
+              2.5537109375,
+              -0.0927734375
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "pectoralis-minor-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1456",
+          "conceptId": "FMA13375",
+          "conceptName": "right pectoralis minor",
+          "nodeName": "pectoralis-minor-right:FJ1456",
+          "vertexCount": 3020,
+          "triangleCount": 6000,
+          "bounds": [
+            [
+              -0.41015625,
+              2.22705078125,
+              -0.09033203125
+            ],
+            [
+              -0.2197265625,
+              2.68408203125,
+              0.20166015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "iliopsoas-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1431",
+          "conceptId": "FMA22342",
+          "conceptName": "right psoas major",
+          "nodeName": "iliopsoas-right:FJ1431",
+          "vertexCount": 2468,
+          "triangleCount": 4900,
+          "bounds": [
+            [
+              -0.358642578125,
+              0.8197021484375,
+              -0.17626953125
+            ],
+            [
+              -0.023681640625,
+              1.965576171875,
+              0.033203125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        },
+        {
+          "elementId": "FJ1422",
+          "conceptId": "FMA22322",
+          "conceptName": "right iliacus",
+          "nodeName": "iliopsoas-right:FJ1422",
+          "vertexCount": 1459,
+          "triangleCount": 2862,
+          "bounds": [
+            [
+              -0.401123046875,
+              0.8153076171875,
+              -0.197509765625
+            ],
+            [
+              -0.229248046875,
+              1.52197265625,
+              0.064453125
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "piriformis-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1428",
+          "conceptId": "FMA22340",
+          "conceptName": "right piriformis",
+          "nodeName": "piriformis-right:FJ1428",
+          "vertexCount": 554,
+          "triangleCount": 1092,
+          "bounds": [
+            [
+              -0.43212890625,
+              1.04296875,
+              -0.3056640625
+            ],
+            [
+              -0.080322265625,
+              1.252197265625,
+              -0.11669921875
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "sartorius-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1434",
+          "conceptId": "FMA22354",
+          "conceptName": "right sartorius",
+          "nodeName": "sartorius-right:FJ1434",
+          "vertexCount": 1736,
+          "triangleCount": 3444,
+          "bounds": [
+            [
+              -0.41357421875,
+              -0.633544921875,
+              -0.078887939453125
+            ],
+            [
+              -0.065155029296875,
+              1.3447265625,
+              0.10064697265625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "tensor-fasciae-latae-right",
+      "sourceRole": "muscle",
+      "elements": [
+        {
+          "elementId": "FJ1438",
+          "conceptId": "FMA22425",
+          "conceptName": "right tensor fasciae latae",
+          "nodeName": "tensor-fasciae-latae-right:FJ1438",
+          "vertexCount": 627,
+          "triangleCount": 1254,
+          "bounds": [
+            [
+              -0.50439453125,
+              0.8973388671875,
+              -0.0478515625
+            ],
+            [
+              -0.404052734375,
+              1.398193359375,
+              0.07666015625
+            ]
+          ],
+          "sourceRole": "muscle",
+          "processing": [
+            "fiber-aligned UVs"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
       "structureId": "abductor-hallucis-right",
       "sourceRole": "muscle",
       "elements": [
@@ -4806,8 +5474,8 @@
       "elementCount": 7
     }
   ],
-  "structureCount": 96,
-  "meshCount": 170,
-  "triangleCount": 424356,
+  "structureCount": 116,
+  "meshCount": 192,
+  "triangleCount": 474226,
   "limitations": "Myotendinous clipping, distal quadriceps tapering, and cross-dataset tendon continuity are educational visual adaptations rather than clinically validated anatomy."
 }

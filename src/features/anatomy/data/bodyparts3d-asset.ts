@@ -1,5 +1,6 @@
 import { BODYPARTS3D_CENTERS } from "@/features/anatomy/data/bodyparts3d-generated";
 import { BODYPARTS3D_MUSCLE_CENTERS } from "@/features/anatomy/data/bodyparts3d-muscles-generated";
+import { BODYPARTS3D_VESSEL_CENTERS, BODYPARTS3D_VESSEL_IDS, BODYPARTS3D_VESSEL_ROLES } from "@/features/anatomy/data/bodyparts3d-vessels-generated";
 import { HRA_LIGAMENT_CENTERS } from "@/features/anatomy/data/hra-ligaments-generated";
 import { UM_LOWER_LIMB_CENTERS } from "@/features/anatomy/data/um-lower-limb-generated";
 import type { AnatomicalStructure, Vec3 } from "@/features/anatomy/types/anatomy";
@@ -12,6 +13,8 @@ export const UM_LOWER_LIMB_URL = "/assets/anatomy/um-lower-limb-soft-tissues.glb
 export const UM_LOWER_LIMB_MANIFEST_URL = "/assets/anatomy/um-lower-limb-manifest.json";
 export const BODYPARTS3D_MUSCLES_URL = "/assets/anatomy/bodyparts3d-muscles.glb";
 export const BODYPARTS3D_MUSCLES_MANIFEST_URL = "/assets/anatomy/bodyparts3d-muscles-manifest.json";
+export const BODYPARTS3D_VESSELS_URL = "/assets/anatomy/bodyparts3d-vessels.glb";
+export const BODYPARTS3D_VESSELS_MANIFEST_URL = "/assets/anatomy/bodyparts3d-vessels-manifest.json";
 export const BODYPARTS3D_ATTRIBUTION =
   "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International";
 export const HRA_ATTRIBUTION =
@@ -153,6 +156,26 @@ export const BODYPARTS3D_MUSCLE_STRUCTURE_IDS = new Set([
   "soleus-right",
   "spinalis-thoracis-left",
   "spinalis-thoracis-right",
+  "supraspinatus-left",
+  "supraspinatus-right",
+  "infraspinatus-left",
+  "infraspinatus-right",
+  "teres-minor-left",
+  "teres-minor-right",
+  "subscapularis-left",
+  "subscapularis-right",
+  "teres-major-left",
+  "teres-major-right",
+  "pectoralis-minor-left",
+  "pectoralis-minor-right",
+  "iliopsoas-left",
+  "iliopsoas-right",
+  "piriformis-left",
+  "piriformis-right",
+  "sartorius-left",
+  "sartorius-right",
+  "tensor-fasciae-latae-left",
+  "tensor-fasciae-latae-right",
   "sternocleidomastoid-left",
   "sternocleidomastoid-right",
   "thenar-muscles-left",
@@ -220,10 +243,21 @@ export function isUmLowerLimbStructure(structure: AnatomicalStructure): boolean 
   return isUmLowerLimbStructureId(structure.id);
 }
 
+const realVesselIdSet = new Set<string>(BODYPARTS3D_VESSEL_IDS);
+
+export function isRealVesselStructure(structure: Pick<AnatomicalStructure, "id" | "type">): boolean {
+  return structure.type === "vessel" && realVesselIdSet.has(structure.id);
+}
+
+export function vesselRoleForId(id: string): "artery" | "vein" | undefined {
+  return BODYPARTS3D_VESSEL_ROLES[id];
+}
+
 export function anchorForStructure(structure: AnatomicalStructure): Vec3 {
   if (isRealBoneStructure(structure)) return BODYPARTS3D_CENTERS[structure.id] ?? structure.anchor;
   if (isBodyParts3DMuscleStructure(structure)) return BODYPARTS3D_MUSCLE_CENTERS[structure.id] ?? structure.anchor;
   if (isUmLowerLimbStructure(structure)) return UM_LOWER_LIMB_CENTERS[structure.id] ?? structure.anchor;
   if (isHraKneeStructure(structure)) return HRA_LIGAMENT_CENTERS[structure.id] ?? structure.anchor;
+  if (isRealVesselStructure(structure)) return BODYPARTS3D_VESSEL_CENTERS[structure.id] ?? structure.anchor;
   return structure.anchor;
 }

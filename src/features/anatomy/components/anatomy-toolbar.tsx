@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUp,
   Bone,
+  HeartPulse,
   BicepsFlexed,
   Camera,
   ChevronDown,
@@ -117,6 +118,7 @@ export function AnatomyToolbar() {
     { type: "ligament", label: "Show or hide ligaments", icon: <Link className="size-3.5" aria-hidden="true" /> },
     { type: "tendon", label: "Show or hide tendons", icon: <Spline className="size-3.5" aria-hidden="true" /> },
     { type: "muscle", label: "Show or hide muscles", icon: <BicepsFlexed className="size-3.5" aria-hidden="true" /> },
+    { type: "vessel", label: "Show or hide vessels", icon: <HeartPulse className="size-3.5" aria-hidden="true" /> },
   ];
 
   const captureScreenshot = () => {

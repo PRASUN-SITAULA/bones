@@ -38,7 +38,7 @@ Adaptations: selected STL structures were extracted, duplicate STL vertices were
 
 ## BodyParts3D muscles and upper/posterior tendon extractions
 
-Deltoid, pectoralis major, trapezius, serratus anterior, external oblique, erector spinae, sternocleidomastoid, biceps brachii, triceps brachii, forearm flexor/extensor groups, intrinsic hand and foot muscles, rotator cuff, gluteal, hip adductor, quadriceps, hamstring, gastrocnemius, soleus, and tibialis anterior meshes, together with selected long-head biceps, rotator-cuff, and distal hamstring tendon continuations, are extracted from BodyParts3D 4.0 (`isa_BP3D_4.0_obj_99.zip`), licensed under CC BY 4.0 by The Database Center for Life Science.
+Deltoid, pectoralis major, trapezius, serratus anterior, external oblique, erector spinae, sternocleidomastoid, biceps brachii, triceps brachii, forearm flexor/extensor groups, rotator cuff, gluteal, hip adductor, quadriceps, hamstring, gastrocnemius, soleus, and tibialis anterior meshes, together with selected long-head biceps, rotator-cuff, and distal hamstring tendon continuations, are extracted from BodyParts3D 4.0 (`isa_BP3D_4.0_obj_99.zip`), licensed under CC BY 4.0 by The Database Center for Life Science.
 
 - License: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
 - Dataset: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
@@ -47,3 +47,15 @@ Deltoid, pectoralis major, trapezius, serratus anterior, external oblique, erect
 Adaptations: muscle and myotendinous geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, geometry was split into muscle and tendon portions with exact triangle-plane clipping and closed caps, clipped laterally for rotator-cuff insertions, distally tapered for quadriceps convergence into the Universiti Malaya quadriceps tendon, assigned fiber-aligned texture coordinates for procedural shading, exported as glTF binary, simplified to at most 6,000 triangles per high-resolution mesh, and meshopt-compressed. The quadriceps taper and cross-dataset tendon continuity are educational visual adaptations, not clinically validated anatomy.
 
 <!-- /bodyparts3d-muscle-attribution -->
+
+## BodyParts3D vascular system extractions
+
+Aorta, vena cava, subclavian, axillary, brachial, radial, ulnar, iliac, femoral, and popliteal artery meshes, together with subclavian, brachial, iliac, and femoral vein meshes, are extracted from BodyParts3D 4.0 (`isa_BP3D_4.0_obj_99.zip`), licensed under CC BY 4.0 by The Database Center for Life Science.
+
+- License: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- Dataset: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+- License terms: https://creativecommons.org/licenses/by/4.0/
+
+Adaptations: vascular geometry was transformed with the same normalization as the BodyParts3D skeleton, duplicate source vertices were welded, normals were recomputed, meshes were exported as glTF binary, simplified to at most 4,000 triangles per mesh, and meshopt-compressed. Vessel paths are educational visual representations, not clinically validated anatomy.
+
+<!-- /bodyparts3d-vessel-attribution -->

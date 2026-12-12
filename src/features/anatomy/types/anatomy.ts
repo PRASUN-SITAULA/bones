@@ -5,6 +5,7 @@ export type StructureType =
   | "ligament"
   | "tendon"
   | "muscle"
+  | "vessel"
   | "joint"
   | "cartilage"
   | "landmark";

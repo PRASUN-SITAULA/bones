@@ -1,0 +1,1132 @@
+{
+  "asset": "bodyparts3d-vessels.glb",
+  "sourceVersion": "BodyParts3D 4.0 isa_BP3D_4.0_obj_99",
+  "license": "CC BY 4.0",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "generatedAt": "2026-12-12T12:53:30.924985+00:00",
+  "coordinateTransform": "millimeters/Z-up converted to normalized Y-up application coordinates using the exact skeleton-derived scale and centering transform",
+  "geometryCompression": "EXT_meshopt_compression; meshes above 4,000 triangles are meshopt-simplified, positions use a lossy 14-bit exponential filter, normals use 8-bit octahedral normalized bytes, and triangle indices are narrowed/meshopt-compressed",
+  "skeletonTransform": {
+    "scale": 3.152190019170354,
+    "centerX": 1.0500000000024379e-05,
+    "centerZ": 0.1090215,
+    "sourceMinY": -0.0704799,
+    "targetBoundsY": [
+      -1.72,
+      3.66
+    ]
+  },
+  "structures": [
+    {
+      "structureId": "aorta",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ3411",
+          "conceptId": "FMA3768",
+          "conceptName": "arch of aorta",
+          "nodeName": "aorta:FJ3411",
+          "vertexCount": 337,
+          "triangleCount": 670,
+          "bounds": [
+            [
+              -0.021484375,
+              2.54296875,
+              -0.1865234375
+            ],
+            [
+              0.10986328125,
+              2.65380859375,
+              0.0888671875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ1931",
+          "conceptId": "FMA87217",
+          "conceptName": "descending thoracic aorta",
+          "nodeName": "aorta:FJ1931",
+          "vertexCount": 1147,
+          "triangleCount": 2290,
+          "bounds": [
+            [
+              0.0048828125,
+              2.060546875,
+              -0.1728515625
+            ],
+            [
+              0.09423828125,
+              2.59912109375,
+              -0.029296875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ1932",
+          "conceptId": "FMA3789",
+          "conceptName": "abdominal aorta",
+          "nodeName": "aorta:FJ1932",
+          "vertexCount": 1137,
+          "triangleCount": 2270,
+          "bounds": [
+            [
+              -0.0029296875,
+              1.49267578125,
+              -0.08349609375
+            ],
+            [
+              0.06298828125,
+              2.0830078125,
+              0.074951171875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "vena-cava",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ3645",
+          "conceptId": "FMA4720",
+          "conceptName": "superior vena cava",
+          "nodeName": "vena-cava:FJ3645",
+          "vertexCount": 301,
+          "triangleCount": 598,
+          "bounds": [
+            [
+              -0.083984375,
+              2.5205078125,
+              -0.01708984375
+            ],
+            [
+              -0.01318359375,
+              2.630859375,
+              0.0576171875
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3441",
+          "conceptId": "FMA10951",
+          "conceptName": "inferior vena cava",
+          "nodeName": "vena-cava:FJ3441",
+          "vertexCount": 707,
+          "triangleCount": 1410,
+          "bounds": [
+            [
+              -0.08447265625,
+              1.95361328125,
+              -0.01708984375
+            ],
+            [
+              -0.0126953125,
+              2.2548828125,
+              0.05517578125
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3659",
+          "conceptId": "FMA10951",
+          "conceptName": "inferior vena cava",
+          "nodeName": "vena-cava:FJ3659",
+          "vertexCount": 837,
+          "triangleCount": 1670,
+          "bounds": [
+            [
+              -0.074951171875,
+              1.49951171875,
+              -0.0107421875
+            ],
+            [
+              -0.006591796875,
+              1.953857421875,
+              0.062255859375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 3
+    },
+    {
+      "structureId": "subclavian-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ3479",
+          "conceptId": "FMA4694",
+          "conceptName": "left subclavian artery",
+          "nodeName": "subclavian-artery-left:FJ3479",
+          "vertexCount": 325,
+          "triangleCount": 646,
+          "bounds": [
+            [
+              0.0556640625,
+              2.623046875,
+              -0.06982421875
+            ],
+            [
+              0.27294921875,
+              2.77783203125,
+              -0.0107421875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "axillary-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2216",
+          "conceptId": "FMA22656",
+          "conceptName": "left axillary artery",
+          "nodeName": "axillary-artery-left:FJ2216",
+          "vertexCount": 902,
+          "triangleCount": 1800,
+          "bounds": [
+            [
+              0.24267578125,
+              2.46826171875,
+              -0.09130859375
+            ],
+            [
+              0.4775390625,
+              2.7255859375,
+              -0.00830078125
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "brachial-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2219",
+          "conceptId": "FMA22692",
+          "conceptName": "left brachial artery",
+          "nodeName": "brachial-artery-left:FJ2219",
+          "vertexCount": 1737,
+          "triangleCount": 3470,
+          "bounds": [
+            [
+              0.45068359375,
+              1.71923828125,
+              -0.11572265625
+            ],
+            [
+              0.685302734375,
+              2.51904296875,
+              -0.063232421875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "radial-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2242",
+          "conceptId": "FMA22734",
+          "conceptName": "left radial artery",
+          "nodeName": "radial-artery-left:FJ2242",
+          "vertexCount": 2002,
+          "triangleCount": 4000,
+          "bounds": [
+            [
+              0.67333984375,
+              0.9962158203125,
+              -0.08154296875
+            ],
+            [
+              0.8809814453125,
+              1.7314453125,
+              0.05712890625
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "ulnar-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2258",
+          "conceptId": "FMA22798",
+          "conceptName": "left ulnar artery",
+          "nodeName": "ulnar-artery-left:FJ2258",
+          "vertexCount": 2002,
+          "triangleCount": 4000,
+          "bounds": [
+            [
+              0.665283203125,
+              1.007080078125,
+              -0.100830078125
+            ],
+            [
+              0.768310546875,
+              1.7314453125,
+              0.0693359375
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "iliac-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ3464",
+          "conceptId": "FMA14766",
+          "conceptName": "left common iliac artery",
+          "nodeName": "iliac-artery-left:FJ3464",
+          "vertexCount": 126,
+          "triangleCount": 248,
+          "bounds": [
+            [
+              0.0029296875,
+              1.344482421875,
+              -0.057861328125
+            ],
+            [
+              0.11328125,
+              1.54296875,
+              0.065185546875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3466",
+          "conceptId": "FMA18807",
+          "conceptName": "left external iliac artery",
+          "nodeName": "iliac-artery-left:FJ3466",
+          "vertexCount": 233,
+          "triangleCount": 462,
+          "bounds": [
+            [
+              0.08056640625,
+              1.054931640625,
+              -0.097412109375
+            ],
+            [
+              0.206298828125,
+              1.3779296875,
+              0.138427734375
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "femoral-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2074",
+          "conceptId": "FMA70250",
+          "conceptName": "left femoral artery",
+          "nodeName": "femoral-artery-left:FJ2074",
+          "vertexCount": 372,
+          "triangleCount": 740,
+          "bounds": [
+            [
+              0.11932373046875,
+              -0.01495361328125,
+              -0.074432373046875
+            ],
+            [
+              0.207733154296875,
+              1.119873046875,
+              0.107177734375
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "popliteal-artery-left",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2086",
+          "conceptId": "FMA77381",
+          "conceptName": "left popliteal artery",
+          "nodeName": "popliteal-artery-left:FJ2086",
+          "vertexCount": 2002,
+          "triangleCount": 4000,
+          "bounds": [
+            [
+              0.176055908203125,
+              -0.6048583984375,
+              -0.177490234375
+            ],
+            [
+              0.302001953125,
+              0.017608642578125,
+              -0.041778564453125
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "subclavian-vein-left",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ3486",
+          "conceptId": "FMA4763",
+          "conceptName": "left subclavian vein",
+          "nodeName": "subclavian-vein-left:FJ3486",
+          "vertexCount": 219,
+          "triangleCount": 434,
+          "bounds": [
+            [
+              0.06103515625,
+              2.67919921875,
+              -0.01123046875
+            ],
+            [
+              0.296875,
+              2.7685546875,
+              0.0380859375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "brachial-vein-left",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ2313",
+          "conceptId": "FMA22936",
+          "conceptName": "left medial brachial vein",
+          "nodeName": "brachial-vein-left:FJ2313",
+          "vertexCount": 1428,
+          "triangleCount": 2852,
+          "bounds": [
+            [
+              0.47265625,
+              1.71240234375,
+              -0.0830078125
+            ],
+            [
+              0.687744140625,
+              2.39501953125,
+              -0.037109375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "iliac-vein-left",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ3465",
+          "conceptId": "FMA21388",
+          "conceptName": "left common iliac vein",
+          "nodeName": "iliac-vein-left:FJ3465",
+          "vertexCount": 217,
+          "triangleCount": 430,
+          "bounds": [
+            [
+              -0.047607421875,
+              1.341064453125,
+              -0.101318359375
+            ],
+            [
+              0.082763671875,
+              1.544677734375,
+              0.04443359375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3484",
+          "conceptId": "FMA18886",
+          "conceptName": "left external iliac vein",
+          "nodeName": "iliac-vein-left:FJ3484",
+          "vertexCount": 337,
+          "triangleCount": 670,
+          "bounds": [
+            [
+              0.043212890625,
+              1.037841796875,
+              -0.12841796875
+            ],
+            [
+              0.18017578125,
+              1.35546875,
+              0.130859375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3522",
+          "conceptId": "FMA18886",
+          "conceptName": "left external iliac vein",
+          "nodeName": "iliac-vein-left:FJ3522",
+          "vertexCount": 86,
+          "triangleCount": 168,
+          "bounds": [
+            [
+              0.0244140625,
+              1.299560546875,
+              -0.1298828125
+            ],
+            [
+              0.057373046875,
+              1.3828125,
+              -0.046875
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3523",
+          "conceptId": "FMA18886",
+          "conceptName": "left external iliac vein",
+          "nodeName": "iliac-vein-left:FJ3523",
+          "vertexCount": 95,
+          "triangleCount": 186,
+          "bounds": [
+            [
+              0.033935546875,
+              1.235595703125,
+              -0.156494140625
+            ],
+            [
+              0.057373046875,
+              1.31298828125,
+              -0.109375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3524",
+          "conceptId": "FMA18886",
+          "conceptName": "left external iliac vein",
+          "nodeName": "iliac-vein-left:FJ3524",
+          "vertexCount": 58,
+          "triangleCount": 112,
+          "bounds": [
+            [
+              0.036376953125,
+              1.260498046875,
+              -0.18408203125
+            ],
+            [
+              0.0634765625,
+              1.309814453125,
+              -0.11474609375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 5
+    },
+    {
+      "structureId": "femoral-vein-left",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ2102",
+          "conceptId": "FMA21189",
+          "conceptName": "left femoral vein",
+          "nodeName": "femoral-vein-left:FJ2102",
+          "vertexCount": 331,
+          "triangleCount": 658,
+          "bounds": [
+            [
+              0.1004638671875,
+              0.026458740234375,
+              -0.07904052734375
+            ],
+            [
+              0.233062744140625,
+              1.04541015625,
+              0.144287109375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "subclavian-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ3579",
+          "conceptId": "FMA3953",
+          "conceptName": "right subclavian artery",
+          "nodeName": "subclavian-artery-right:FJ3579",
+          "vertexCount": 228,
+          "triangleCount": 452,
+          "bounds": [
+            [
+              -0.25927734375,
+              2.69775390625,
+              -0.04638671875
+            ],
+            [
+              -0.03076171875,
+              2.76708984375,
+              0.01025390625
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "axillary-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2268",
+          "conceptId": "FMA22655",
+          "conceptName": "right axillary artery",
+          "nodeName": "axillary-artery-right:FJ2268",
+          "vertexCount": 915,
+          "triangleCount": 1826,
+          "bounds": [
+            [
+              -0.4775390625,
+              2.4677734375,
+              -0.09130859375
+            ],
+            [
+              -0.24267578125,
+              2.7255859375,
+              -0.00830078125
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "brachial-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2271",
+          "conceptId": "FMA22691",
+          "conceptName": "right brachial artery",
+          "nodeName": "brachial-artery-right:FJ2271",
+          "vertexCount": 1558,
+          "triangleCount": 3112,
+          "bounds": [
+            [
+              -0.685546875,
+              1.71923828125,
+              -0.11572265625
+            ],
+            [
+              -0.45068359375,
+              2.51904296875,
+              -0.063232421875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "radial-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2294",
+          "conceptId": "FMA22733",
+          "conceptName": "right radial artery",
+          "nodeName": "radial-artery-right:FJ2294",
+          "vertexCount": 2002,
+          "triangleCount": 4000,
+          "bounds": [
+            [
+              -0.881103515625,
+              0.99609375,
+              -0.08154296875
+            ],
+            [
+              -0.67333984375,
+              1.7314453125,
+              0.05712890625
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "ulnar-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2310",
+          "conceptId": "FMA22797",
+          "conceptName": "right ulnar artery",
+          "nodeName": "ulnar-artery-right:FJ2310",
+          "vertexCount": 2002,
+          "triangleCount": 4000,
+          "bounds": [
+            [
+              -0.768310546875,
+              1.00732421875,
+              -0.10107421875
+            ],
+            [
+              -0.665283203125,
+              1.7314453125,
+              0.069580078125
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "iliac-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ3565",
+          "conceptId": "FMA14765",
+          "conceptName": "right common iliac artery",
+          "nodeName": "iliac-artery-right:FJ3565",
+          "vertexCount": 112,
+          "triangleCount": 220,
+          "bounds": [
+            [
+              -0.1181640625,
+              1.35009765625,
+              -0.012451171875
+            ],
+            [
+              0.031982421875,
+              1.54296875,
+              0.06640625
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3567",
+          "conceptId": "FMA18806",
+          "conceptName": "right external iliac artery",
+          "nodeName": "iliac-artery-right:FJ3567",
+          "vertexCount": 200,
+          "triangleCount": 396,
+          "bounds": [
+            [
+              -0.193115234375,
+              1.035400390625,
+              -0.098388671875
+            ],
+            [
+              -0.086669921875,
+              1.3818359375,
+              0.11181640625
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "femoral-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2143",
+          "conceptId": "FMA70249",
+          "conceptName": "right femoral artery",
+          "nodeName": "femoral-artery-right:FJ2143",
+          "vertexCount": 378,
+          "triangleCount": 752,
+          "bounds": [
+            [
+              -0.2086181640625,
+              -0.014984130859375,
+              -0.07415771484375
+            ],
+            [
+              -0.11895751953125,
+              1.119384765625,
+              0.10693359375
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "popliteal-artery-right",
+      "sourceRole": "artery",
+      "elements": [
+        {
+          "elementId": "FJ2170",
+          "conceptId": "FMA77380",
+          "conceptName": "right popliteal artery",
+          "nodeName": "popliteal-artery-right:FJ2170",
+          "vertexCount": 2002,
+          "triangleCount": 4000,
+          "bounds": [
+            [
+              -0.3021240234375,
+              -0.6048583984375,
+              -0.177490234375
+            ],
+            [
+              -0.1761474609375,
+              0.01763916015625,
+              -0.041717529296875
+            ]
+          ],
+          "sourceRole": "artery",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "subclavian-vein-right",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ3587",
+          "conceptId": "FMA4755",
+          "conceptName": "right subclavian vein",
+          "nodeName": "subclavian-vein-right:FJ3587",
+          "vertexCount": 186,
+          "triangleCount": 368,
+          "bounds": [
+            [
+              -0.27392578125,
+              2.6875,
+              -0.00146484375
+            ],
+            [
+              -0.0703125,
+              2.7626953125,
+              0.0400390625
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "brachial-vein-right",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ2341",
+          "conceptId": "FMA22935",
+          "conceptName": "right medial brachial vein",
+          "nodeName": "brachial-vein-right:FJ2341",
+          "vertexCount": 1287,
+          "triangleCount": 2570,
+          "bounds": [
+            [
+              -0.687744140625,
+              1.71240234375,
+              -0.0830078125
+            ],
+            [
+              -0.47314453125,
+              2.39501953125,
+              -0.037109375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    },
+    {
+      "structureId": "iliac-vein-right",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ3566",
+          "conceptId": "FMA21387",
+          "conceptName": "right common iliac vein",
+          "nodeName": "iliac-vein-right:FJ3566",
+          "vertexCount": 181,
+          "triangleCount": 358,
+          "bounds": [
+            [
+              -0.113037109375,
+              1.341064453125,
+              -0.065185546875
+            ],
+            [
+              -0.01123046875,
+              1.542724609375,
+              0.04541015625
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        },
+        {
+          "elementId": "FJ3568",
+          "conceptId": "FMA18885",
+          "conceptName": "right external iliac vein",
+          "nodeName": "iliac-vein-right:FJ3568",
+          "vertexCount": 364,
+          "triangleCount": 724,
+          "bounds": [
+            [
+              -0.164306640625,
+              1.01025390625,
+              -0.146728515625
+            ],
+            [
+              -0.078125,
+              1.356689453125,
+              0.13427734375
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 2
+    },
+    {
+      "structureId": "femoral-vein-right",
+      "sourceRole": "vein",
+      "elements": [
+        {
+          "elementId": "FJ2144",
+          "conceptId": "FMA21188",
+          "conceptName": "right femoral vein",
+          "nodeName": "femoral-vein-right:FJ2144",
+          "vertexCount": 331,
+          "triangleCount": 658,
+          "bounds": [
+            [
+              -0.23260498046875,
+              0.026458740234375,
+              -0.07867431640625
+            ],
+            [
+              -0.100830078125,
+              1.04541015625,
+              0.14404296875
+            ]
+          ],
+          "sourceRole": "vein",
+          "processing": [
+            "vertex weld",
+            "recomputed normals"
+          ]
+        }
+      ],
+      "elementCount": 1
+    }
+  ],
+  "structureCount": 26,
+  "meshCount": 37,
+  "triangleCount": 57220,
+  "limitations": "Vessel paths are educational visual representations rather than clinically validated anatomy."
+}

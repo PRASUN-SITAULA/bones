@@ -215,6 +215,56 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     0.8681,
     0.0749
   ],
+  "supraspinatus-left": [
+    0.3976,
+    2.6784,
+    -0.1784
+  ],
+  "infraspinatus-left": [
+    0.3929,
+    2.5015,
+    -0.2279
+  ],
+  "teres-minor-left": [
+    0.4664,
+    2.5015,
+    -0.1975
+  ],
+  "subscapularis-left": [
+    0.3614,
+    2.4739,
+    -0.1818
+  ],
+  "teres-major-left": [
+    0.4072,
+    2.403,
+    -0.2207
+  ],
+  "pectoralis-minor-left": [
+    0.315,
+    2.4555,
+    0.0557
+  ],
+  "iliopsoas-left": [
+    0.2123,
+    1.3905,
+    -0.0666
+  ],
+  "piriformis-left": [
+    0.2561,
+    1.1476,
+    -0.2111
+  ],
+  "sartorius-left": [
+    0.2393,
+    0.3556,
+    0.0109
+  ],
+  "tensor-fasciae-latae-left": [
+    0.4543,
+    1.1477,
+    0.0144
+  ],
   "abductor-hallucis-left": [
     0.2252,
     -1.6639,
@@ -454,6 +504,56 @@ export const BODYPARTS3D_MUSCLE_CENTERS: Record<string, [number, number, number]
     -0.8372,
     0.8681,
     0.0749
+  ],
+  "supraspinatus-right": [
+    -0.3977,
+    2.6783,
+    -0.1784
+  ],
+  "infraspinatus-right": [
+    -0.393,
+    2.5015,
+    -0.2279
+  ],
+  "teres-minor-right": [
+    -0.4665,
+    2.5015,
+    -0.1975
+  ],
+  "subscapularis-right": [
+    -0.3614,
+    2.4739,
+    -0.1818
+  ],
+  "teres-major-right": [
+    -0.4072,
+    2.403,
+    -0.2207
+  ],
+  "pectoralis-minor-right": [
+    -0.3151,
+    2.4555,
+    0.0557
+  ],
+  "iliopsoas-right": [
+    -0.2124,
+    1.3905,
+    -0.0666
+  ],
+  "piriformis-right": [
+    -0.2562,
+    1.1476,
+    -0.2111
+  ],
+  "sartorius-right": [
+    -0.2394,
+    0.3556,
+    0.0109
+  ],
+  "tensor-fasciae-latae-right": [
+    -0.4543,
+    1.1477,
+    0.0144
   ],
   "abductor-hallucis-right": [
     -0.2253,

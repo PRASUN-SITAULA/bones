@@ -11,6 +11,7 @@ import {
 import { ArticulatedLimbGroups } from "@/features/anatomy/scene/articulated-limb-groups";
 import { BodyParts3DModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-model";
 import { BodyParts3DMuscleModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-muscle-model";
+import { BodyParts3DVesselModelWithFallback } from "@/features/anatomy/scene/bodyparts3d-vessel-model";
 import { SchematicJointLigaments, SCHEMATIC_JOINT_LIGAMENT_BASE_IDS } from "@/features/anatomy/scene/schematic-joint-ligaments";
 import { SchematicTrunkMuscles } from "@/features/anatomy/scene/schematic-trunk-muscles";
 import { DynamicConnectorMesh } from "@/features/anatomy/scene/dynamic-connector-mesh";
@@ -75,6 +76,7 @@ export function SkeletonModel() {
   const [hraKneeLoaded, setHraKneeLoaded] = useState(false);
   const [umLowerLimbLoaded, setUmLowerLimbLoaded] = useState(false);
   const [bp3dMusclesLoaded, setBp3dMusclesLoaded] = useState(false);
+  const showVessels = useAnatomyViewerStore((state) => state.layerVisibility.vessel);
   const dynamicConnectorStructures = ANATOMICAL_STRUCTURES.filter((structure) => {
     if (!connectorSpecFor(structure.id)) return false;
     if (bp3dMusclesLoaded && isBodyParts3DMuscleStructure(structure)) return false;
@@ -124,6 +126,7 @@ export function SkeletonModel() {
       />
       <UmLowerLimbModelWithFallback onReady={setUmLowerLimbLoaded} />
       <BodyParts3DMuscleModelWithFallback onReady={setBp3dMusclesLoaded} />
+      {showVessels ? <BodyParts3DVesselModelWithFallback onReady={() => undefined} /> : null}
       <SchematicTrunkMuscles />
       <SchematicJointLigaments />
       {renderStructures(staticStructures)}

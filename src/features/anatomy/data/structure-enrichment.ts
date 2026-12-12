@@ -147,6 +147,16 @@ const BASE_ID_TO_JOINT: Record<string, JointId> = {
   soleus: "ankle",
   "tibialis-anterior": "ankle",
   sternocleidomastoid: "neck",
+  supraspinatus: "shoulder",
+  infraspinatus: "shoulder",
+  "teres-minor": "shoulder",
+  subscapularis: "shoulder",
+  "teres-major": "shoulder",
+  "pectoralis-minor": "shoulder",
+  iliopsoas: "hip",
+  piriformis: "hip",
+  sartorius: "hip",
+  "tensor-fasciae-latae": "hip",
 };
 
 export function getJointPrimeMovers(structure: AnatomicalStructure): JointPrimeMovers | null {
@@ -211,6 +221,22 @@ const MOVEMENT_BEHAVIOR_NOTES: Record<string, string> = {
   ptfl: "The posterior talofibular ligament is the strongest lateral ankle ligament, tightening in dorsiflexion.",
   "deltoid-ligament": "The deltoid ligament fans from the medial malleolus into the talus and calcaneus, resisting eversion across the medial ankle.",
   sternocleidomastoid: "Each sternocleidomastoid rotates the head to the opposite side: turning left activates the right SCM and lengthens the left. Rotate the neck and watch them trade roles.",
+  supraspinatus: "During shoulder abduction the supraspinatus initiates the first thirty degrees of elevation and tension rises through its tendon as it passes beneath the acromion.",
+  infraspinatus: "During shoulder movement the infraspinatus externally rotates the humeral head and provides posterior compression, lengthening as the shoulder internally rotates.",
+  "teres-minor": "The teres minor assists infraspinatus in external rotation and helps seat the humeral head during elevation.",
+  subscapularis: "The subscapularis internally rotates the humerus and forms the anterior cuff wall, tightening across the joint as the arm externally rotates.",
+  "teres-major": "The teres major adducts and extends the shoulder, stretching as the arm rises into abduction and forward flexion.",
+  "pectoralis-minor": "The pectoralis minor protracts the coracoid process during forward reaching and lengthens as the scapula upwardly rotates in elevation.",
+  iliopsoas: "During hip flexion the iliopsoas contracts as the prime mover lifting the thigh, and stretches posteriorly during hip extension and lunging.",
+  piriformis: "The piriformis externally rotates the extended hip and lengthens in flexion, where its function shifts toward abduction.",
+  sartorius: "The sartorius flexes both hip and knee, shortening during cross-legged postures and stretching when the hip extends with the knee straight.",
+  "tensor-fasciae-latae": "The tensor fasciae latae tensions the iliotibial band during hip flexion and abduction, stabilizing the lateral knee in single-leg stance.",
+  aorta: "The aorta does not deform with joint movement; it distributes pulsatile systemic flow from the heart to all arterial branches.",
+  "femoral-artery": "The femoral artery pulses within the femoral triangle and is gently compressed against the femoral head during forceful hip flexion.",
+  "popliteal-artery": "The popliteal artery passes deep behind the knee and is gently stretched taut in full extension and slackened in deep flexion.",
+  "brachial-artery": "The brachial artery courses medially along the humerus and becomes palpable in the cubital fossa during elbow extension.",
+  "radial-artery": "The radial artery runs along the lateral forearm; wrist extension straightens its course where the pulse is palpated.",
+
 };
 
 export function getMovementBehaviorNote(baseId: string): string | null {
@@ -296,6 +322,20 @@ const CLINICAL_NOTES: Record<string, { title: string; summary: string }[]> = {
   sternocleidomastoid: [
     { title: "Cervical strain / torticollis", summary: "Acute spasm or strain of the SCM and cervical muscles can lock the head in rotation and lateral flexion (wry neck), usually resolving with conservative care." },
   ],
+  supraspinatus: [{ title: "Supraspinatus impingement & tear", summary: "The most commonly torn cuff tendon; repetitive compression beneath the acromion causes painful arc syndrome and degenerative tears." }],
+  infraspinatus: [{ title: "Infraspinatus tendinopathy", summary: "Posterior cuff overload in throwing athletes produces posterior shoulder pain and weakened external rotation." }],
+  subscapularis: [{ title: "Subscapularis tear", summary: "Anterior cuff tears weaken internal rotation and may accompany biceps pulley instability after trauma." }],
+  "teres-major": [{ title: "Teres major strain", summary: "Forceful eccentric loading in throwing or pulling can strain the teres major near its humeral insertion." }],
+  iliopsoas: [{ title: "Iliopsoas strain & snapping hip", summary: "Hip flexor strains occur in sprinting and kicking; the tendon may snap audibly over the anterior hip capsule in snapping hip syndrome." }],
+  piriformis: [{ title: "Piriformis syndrome", summary: "Deep gluteal pain with sciatica-like radiation can occur when the piriformis irritates the adjacent sciatic nerve." }],
+  sartorius: [{ title: "Sartorius & ASIS avulsion", summary: "Adolescent athletes can avulse the anterior superior iliac spine apophysis where the sartorius originates during sprinting." }],
+  "tensor-fasciae-latae": [{ title: "Iliotibial band syndrome", summary: "TFL over-tension contributes to lateral knee pain in runners as the iliotibial band compresses the lateral femoral epicondyle." }],
+  aorta: [{ title: "Aortic aneurysm", summary: "Pathological dilation of the aortic wall, most often abdominal, risks rupture and is monitored by diameter on imaging." }],
+  "femoral-artery": [{ title: "Femoral artery access complications", summary: "The femoral artery is the standard catheterization access site; pseudoaneurysm and hematoma are recognized puncture complications." }],
+  "popliteal-artery": [{ title: "Popliteal artery entrapment", summary: "An aberrant medial gastrocnemius head can compress the artery during exercise, causing claudication in young athletes." }],
+  "brachial-artery": [{ title: "Brachial artery injury", summary: "Supracondylar humerus fractures in children can injure the brachial artery, threatening forearm perfusion." }],
+  "radial-artery": [{ title: "Radial artery catheterization", summary: "The radial artery is the preferred wrist access for coronary procedures because the dual palmar blood supply protects the hand." }],
+
 };
 
 export function getClinicalNotes(baseId: string): { title: string; summary: string }[] {

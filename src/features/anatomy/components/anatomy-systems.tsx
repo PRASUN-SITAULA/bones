@@ -12,6 +12,7 @@ const SYSTEM_ORDER: { type: StructureType; label: string; description: string }[
   { type: "ligament", label: "Ligament system", description: "Joint-stabilizing ligaments" },
   { type: "tendon", label: "Tendons", description: "Muscle-to-bone connectors" },
   { type: "muscle", label: "Muscles", description: "Superficial & deep muscular layers" },
+  { type: "vessel", label: "Vessels", description: "Major arteries & veins" },
   { type: "joint", label: "Joints", description: "Major articular regions" },
   { type: "cartilage", label: "Cartilage", description: "Menisci and cartilage structures" },
 ];

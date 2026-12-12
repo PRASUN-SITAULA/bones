@@ -7,14 +7,15 @@ export const SUPERFICIAL_MUSCLE_BASE_IDS = new Set([
   "extensor-carpi-radialis-longus", "extensor-digitorum", "extensor-carpi-ulnaris", "gluteus-maximus", "rectus-femoris",
   "vastus-lateralis", "vastus-medialis", "biceps-femoris", "semitendinosus", "adductor-longus", "gracilis",
   "gastrocnemius", "tibialis-anterior", "thenar-muscles", "hypothenar-muscles", "abductor-hallucis", "flexor-digitorum-brevis",
-  "abductor-digiti-minimi-foot",
+  "abductor-digiti-minimi-foot", "sartorius", "tensor-fasciae-latae",
 ]);
 
 export const DEEP_MUSCLE_BASE_IDS = new Set([
   "serratus-anterior", "iliocostalis", "longissimus-thoracis", "spinalis-thoracis", "flexor-digitorum-profundus",
   "extensor-carpi-radialis-brevis", "gluteus-medius", "gluteus-minimus", "vastus-intermedius", "semimembranosus",
   "adductor-brevis", "adductor-magnus", "soleus", "hand-lumbricals", "hand-interossei", "hallucis-deep-muscles",
-  "foot-lumbricals-interossei",
+  "foot-lumbricals-interossei", "supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "teres-major",
+  "pectoralis-minor", "iliopsoas", "piriformis",
 ]);
 
 export function muscleLayerForStructure(structure: AnatomicalStructure): MuscleLayer | null {

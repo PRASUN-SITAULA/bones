@@ -1,4 +1,5 @@
 import { isBodyParts3DMuscleStructureId, isHraKneeStructureId, isUmLowerLimbStructureId } from "@/features/anatomy/data/bodyparts3d-asset";
+import { BODYPARTS3D_VESSEL_CENTERS } from "@/features/anatomy/data/bodyparts3d-vessels-generated";
 import type {
   AnatomicalStructure,
   AttachmentPoint,
@@ -1424,6 +1425,106 @@ const muscleSeeds = [
   ...compactMuscle({ baseId: "latissimus-dorsi", name: "Latissimus Dorsi", region: "Back", treePath: ["Spine", "Latissimus Dorsi"], description: "The broad posterior back muscle extending, adducting, and medially rotating the arm.", location: "Lower posterior trunk sweeping superolaterally toward the proximal humerus.", functions: ["Extends the shoulder", "Adducts the arm", "Medially rotates the arm"], synonyms: ["lats"], related: ["pelvis", "thoracic-vertebrae", `humerus-{side}`, `trapezius-{side}`], movements: ["Pulling", "Shoulder extension"], anchor: [0.28, 1.82, -0.27], attachments: { origin: { bone: "lumbar-vertebrae", structureId: "lumbar-vertebrae", structureName: "Lumbar Vertebrae", landmark: "Thoracolumbar fascia and T7–L5 spinous processes", description: "Broad origin through the thoracolumbar fascia from lower thoracic and lumbar spinous processes and the iliac crest.", position: [0.06, 1.35, -0.33] }, insertion: { bone: "humerus", landmark: "Intertubercular sulcus of humerus", description: "Converging tendon inserts into the floor of the humeral intertubercular sulcus.", position: [0.49, 2.47, -0.1] } }, focusDistance: 1.3, referenceNote: "Schematic educational prototype geometry (not present in BodyParts3D 4.0); proportions are illustrative rather than diagnostic." }),
 ];
 
+
+const deepMuscleSeeds: AnatomicalStructure[] = [
+  ...compactMuscle({ baseId: "supraspinatus", name: "Supraspinatus", region: "Shoulder", treePath: ["Upper Limb", "Shoulder", "Supraspinatus"], description: "The rotator cuff muscle occupying the supraspinous fossa that initiates shoulder abduction.", location: "Posterior scapula above the scapular spine, passing beneath the acromion to the greater tubercle.", functions: ["Initiates shoulder abduction", "Compresses the humeral head into the glenoid"], synonyms: ["supraspinatus muscle"], related: ["scapula-{side}", "humerus-{side}", "rotator-cuff-{side}", "infraspinatus-{side}"], movements: ["Shoulder abduction"], anchor: [0.32, 2.62, -0.16], focusDistance: 0.9 }),
+  ...compactMuscle({ baseId: "infraspinatus", name: "Infraspinatus", region: "Shoulder", treePath: ["Upper Limb", "Shoulder", "Infraspinatus"], description: "The rotator cuff muscle covering the infraspinous fossa that externally rotates the shoulder.", location: "Posterior scapula below the scapular spine to the middle facet of the greater tubercle.", functions: ["Externally rotates the shoulder", "Stabilizes the humeral head"], synonyms: ["infraspinatus muscle"], related: ["scapula-{side}", "humerus-{side}", "rotator-cuff-{side}", "teres-minor-{side}"], movements: ["Shoulder external rotation"], anchor: [0.3, 2.52, -0.2], focusDistance: 0.9 }),
+  ...compactMuscle({ baseId: "teres-minor", name: "Teres Minor", region: "Shoulder", treePath: ["Upper Limb", "Shoulder", "Teres Minor"], description: "The small rotator cuff muscle along the lateral scapular border assisting external rotation.", location: "Lateral border of the scapula to the inferior facet of the greater tubercle.", functions: ["Externally rotates the shoulder", "Weakly adducts the shoulder"], synonyms: ["teres minor muscle"], related: ["scapula-{side}", "humerus-{side}", "rotator-cuff-{side}", "infraspinatus-{side}"], movements: ["Shoulder external rotation"], anchor: [0.34, 2.42, -0.18], focusDistance: 0.85 }),
+  ...compactMuscle({ baseId: "subscapularis", name: "Subscapularis", region: "Shoulder", treePath: ["Upper Limb", "Shoulder", "Subscapularis"], description: "The large anterior rotator cuff muscle filling the subscapular fossa that internally rotates the shoulder.", location: "Anterior surface of the scapula to the lesser tubercle of the humerus.", functions: ["Internally rotates the shoulder", "Stabilizes the anterior glenohumeral joint"], synonyms: ["subscapularis muscle"], related: ["scapula-{side}", "humerus-{side}", "rotator-cuff-{side}"], movements: ["Shoulder internal rotation"], anchor: [0.3, 2.5, -0.08], focusDistance: 0.9 }),
+  ...compactMuscle({ baseId: "teres-major", name: "Teres Major", region: "Shoulder", treePath: ["Upper Limb", "Shoulder", "Teres Major"], description: "The muscle from the inferior scapular angle that adducts and internally rotates the shoulder.", location: "Inferior angle of the scapula to the medial lip of the bicipital groove.", functions: ["Adducts the shoulder", "Internally rotates and extends the shoulder"], synonyms: ["teres major muscle"], related: ["scapula-{side}", "humerus-{side}", "latissimus-dorsi-{side}"], movements: ["Shoulder adduction", "Shoulder extension"], anchor: [0.32, 2.32, -0.16], focusDistance: 0.9 }),
+  ...compactMuscle({ baseId: "pectoralis-minor", name: "Pectoralis Minor", region: "Chest", treePath: ["Thorax", "Chest", "Pectoralis Minor"], description: "The thin anterior chest muscle beneath pectoralis major that protracts and depresses the scapula.", location: "Ribs three to five to the coracoid process of the scapula.", functions: ["Protracts and depresses the scapula", "Assists scapular rotation"], synonyms: ["pectoralis minor muscle"], related: ["scapula-{side}", "pectoralis-major-{side}", "ribs-{side}"], movements: ["Scapular protraction"], anchor: [0.14, 2.42, 0.12], focusDistance: 0.85 }),
+  ...compactMuscle({ baseId: "iliopsoas", name: "Iliopsoas", region: "Hip", treePath: ["Lower Limb", "Hip", "Iliopsoas"], description: "The combined psoas major and iliacus forming the primary hip flexor, passing anterior to the hip capsule.", location: "Lumbar spine and iliac fossa converging to the lesser trochanter.", functions: ["Flexes the hip", "Stabilizes the lumbar spine"], synonyms: ["iliopsoas muscle", "psoas"], related: ["pelvis", "femur-{side}", "rectus-femoris-{side}"], movements: ["Hip flexion", "Trunk flexion"], anchor: [0.14, 1.28, 0.02], focusDistance: 1 }),
+  ...compactMuscle({ baseId: "piriformis", name: "Piriformis", region: "Hip", treePath: ["Lower Limb", "Hip", "Piriformis"], description: "The deep gluteal muscle running through the greater sciatic foramen that externally rotates the hip.", location: "Anterior sacrum to the superior border of the greater trochanter.", functions: ["Externally rotates the hip", "Abducts the hip when flexed"], synonyms: ["piriformis muscle"], related: ["pelvis", "femur-{side}", "gluteus-maximus-{side}"], movements: ["Hip external rotation"], anchor: [0.12, 1.02, -0.14], focusDistance: 0.85 }),
+  ...compactMuscle({ baseId: "sartorius", name: "Sartorius", region: "Thigh", treePath: ["Lower Limb", "Thigh", "Sartorius"], description: "The long strap muscle crossing the thigh obliquely from the anterior superior iliac spine to the medial knee.", location: "ASIS spiraling across the anterior thigh to the pes anserinus insertion on the medial tibia.", functions: ["Flexes, abducts, and externally rotates the hip", "Flexes the knee"], synonyms: ["sartorius muscle", "tailor muscle"], related: ["pelvis", "femur-{side}", "tibia-{side}", "gracilis-{side}"], movements: ["Hip flexion", "Knee flexion", "Cross-legged posture"], anchor: [0.22, 0.6, 0.1], focusDistance: 1.1 }),
+  ...compactMuscle({ baseId: "tensor-fasciae-latae", name: "Tensor Fasciae Latae", region: "Hip", treePath: ["Lower Limb", "Hip", "Tensor Fasciae Latae"], description: "The small anterolateral hip muscle tensing the iliotibial band to stabilize the knee in stance.", location: "Iliac crest near the ASIS blending into the iliotibial tract.", functions: ["Flexes and abducts the hip", "Tenses the iliotibial band"], synonyms: ["tensor fasciae latae muscle", "TFL"], related: ["pelvis", "gluteus-medius-{side}", "rectus-femoris-{side}"], movements: ["Hip flexion", "Hip abduction"], anchor: [0.34, 1.08, 0.06], focusDistance: 0.9 }),
+];
+
+const vesselStructures: AnatomicalStructure[] = (() => {
+  const vesselNote = "Vascular geometry derives from the BodyParts3D reference dataset; educational use only.";
+  const midline = (partial: Omit<AnatomicalStructure, "anatomicalNotes" | "side">): AnatomicalStructure => ({
+    ...partial,
+    side: "bilateral",
+    anatomicalNotes: [vesselNote, "Major midline vessel in the anatomical position."],
+  });
+  const bilateralVessel = ({ baseId, name, region, treePath, description, location, functions, synonyms, related, anchor, focusDistance = 0.9 }: {
+    baseId: string;
+    name: string;
+    region: string;
+    treePath: string[];
+    description: string;
+    location: string;
+    functions: string[];
+    synonyms: string[];
+    related: string[];
+    anchor: Vec3;
+    focusDistance?: number;
+  }): AnatomicalStructure[] => bilateralStructure({
+    baseId,
+    name,
+    type: "vessel",
+    region,
+    treePath,
+    description,
+    location,
+    functions,
+    secondaryFunctions: [],
+    synonyms,
+    related: (side) => related.map((item) => item.replaceAll("{side}", side)),
+    movements: [],
+    anchor: (side) => sidedPosition(side, anchor[0], anchor[1], anchor[2]),
+    focusDistance,
+  });
+  const center = (id: string, fallback: Vec3): Vec3 => BODYPARTS3D_VESSEL_CENTERS[id] ?? fallback;
+  return [
+    midline({
+      id: "aorta",
+      name: "Aorta",
+      type: "vessel",
+      region: "Thorax",
+      treePath: ["Vascular", "Major Trunks", "Aorta"],
+      description: "The largest artery in the body, arching out of the heart and descending through the thorax and abdomen.",
+      location: "From the left ventricle through the aortic arch down the posterior thoracic and abdominal wall.",
+      functions: ["Distributes oxygenated blood to the systemic circulation"],
+      secondaryFunctions: ["Buffers pulsatile cardiac output"],
+      synonyms: ["aortic arch", "thoracic aorta", "abdominal aorta"],
+      attachmentPoints: undefined,
+      relatedStructures: ["vena-cava", "subclavian-artery-left", "subclavian-artery-right", "iliac-artery-left"],
+      movements: [],
+      anchor: center("aorta", [0.04, 2.07, -0.05]),
+      focusDistance: 1.4,
+    }),
+    midline({
+      id: "vena-cava",
+      name: "Vena Cava",
+      type: "vessel",
+      region: "Thorax",
+      treePath: ["Vascular", "Major Trunks", "Vena Cava"],
+      description: "The superior and inferior venae cavae returning systemic venous blood to the right atrium.",
+      location: "Superior vena cava descending from the thoracic inlet and inferior vena cava ascending through the abdomen into the heart.",
+      functions: ["Returns deoxygenated blood to the right atrium"],
+      secondaryFunctions: ["Central venous capacitance"],
+      synonyms: ["superior vena cava", "inferior vena cava", "SVC", "IVC"],
+      attachmentPoints: undefined,
+      relatedStructures: ["aorta", "subclavian-vein-left", "subclavian-vein-right", "iliac-vein-left"],
+      movements: [],
+      anchor: center("vena-cava", [0.05, 1.9, 0.02]),
+      focusDistance: 1.4,
+    }),
+    ...bilateralVessel({ baseId: "subclavian-artery", name: "Subclavian Artery", region: "Shoulder", treePath: ["Vascular", "Upper Limb Vessels", "Subclavian Artery"], description: "The artery arching beneath the clavicle to supply the upper limb, continuing as the axillary artery.", location: "From the aortic arch or brachiocephalic trunk beneath the clavicle to the first rib.", functions: ["Supplies arterial blood to the upper limb"], synonyms: ["subclavian arterial trunk"], related: ["clavicle-{side}", "axillary-artery-{side}", "subclavian-vein-{side}"], anchor: center("subclavian-artery-left", [0.2, 2.62, 0.02]) }),
+    ...bilateralVessel({ baseId: "axillary-artery", name: "Axillary Artery", region: "Shoulder", treePath: ["Vascular", "Upper Limb Vessels", "Axillary Artery"], description: "The continuation of the subclavian artery through the axilla, becoming the brachial artery.", location: "Axilla from the first rib to the lower border of teres major.", functions: ["Supplies the shoulder and arm"], synonyms: ["axillary arterial trunk"], related: ["subclavian-artery-{side}", "brachial-artery-{side}", "humerus-{side}"], anchor: center("axillary-artery-left", [0.38, 2.5, -0.02]) }),
+    ...bilateralVessel({ baseId: "brachial-artery", name: "Brachial Artery", region: "Arm", treePath: ["Vascular", "Upper Limb Vessels", "Brachial Artery"], description: "The main artery of the arm, palpable in the cubital fossa and used for blood pressure measurement.", location: "Medial upper arm alongside the humerus, bifurcating at the elbow.", functions: ["Supplies the arm and forearm"], synonyms: ["brachial arterial trunk"], related: ["axillary-artery-{side}", "radial-artery-{side}", "ulnar-artery-{side}", "humerus-{side}"], anchor: center("brachial-artery-left", [0.62, 2.2, -0.06]) }),
+    ...bilateralVessel({ baseId: "radial-artery", name: "Radial Artery", region: "Forearm", treePath: ["Vascular", "Upper Limb Vessels", "Radial Artery"], description: "The lateral forearm artery palpated at the wrist for pulse measurement.", location: "Lateral forearm along the radius to the anatomical snuffbox.", functions: ["Supplies the lateral forearm and hand"], synonyms: ["radial arterial trunk"], related: ["brachial-artery-{side}", "ulnar-artery-{side}", "radius-{side}"], anchor: center("radial-artery-left", [0.7, 1.5, -0.04]) }),
+    ...bilateralVessel({ baseId: "ulnar-artery", name: "Ulnar Artery", region: "Forearm", treePath: ["Vascular", "Upper Limb Vessels", "Ulnar Artery"], description: "The medial forearm artery forming the superficial palmar arch of the hand.", location: "Medial forearm along the ulna into the palm.", functions: ["Supplies the medial forearm and hand"], synonyms: ["ulnar arterial trunk"], related: ["brachial-artery-{side}", "radial-artery-{side}", "ulna-{side}"], anchor: center("ulnar-artery-left", [0.66, 1.5, -0.02]) }),
+    ...bilateralVessel({ baseId: "iliac-artery", name: "Iliac Artery", region: "Pelvis", treePath: ["Vascular", "Lower Limb Vessels", "Iliac Artery"], description: "The common and external iliac arteries carrying blood from the aortic bifurcation into the thigh.", location: "Pelvis from the aortic bifurcation along the pelvic brim to the inguinal ligament.", functions: ["Supplies the pelvis and lower limb"], synonyms: ["common iliac artery", "external iliac artery"], related: ["aorta", "femoral-artery-{side}", "iliac-vein-{side}", "pelvis"], anchor: center("iliac-artery-left", [0.1, 1.24, 0.0]) }),
+    ...bilateralVessel({ baseId: "femoral-artery", name: "Femoral Artery", region: "Thigh", treePath: ["Vascular", "Lower Limb Vessels", "Femoral Artery"], description: "The main artery of the thigh, palpable at the femoral triangle below the inguinal ligament.", location: "Anterior thigh within the femoral triangle and adductor canal.", functions: ["Supplies the thigh and leg"], synonyms: ["common femoral artery"], related: ["iliac-artery-{side}", "popliteal-artery-{side}", "femoral-vein-{side}", "femur-{side}"], anchor: center("femoral-artery-left", [0.24, 0.8, 0.04]) }),
+    ...bilateralVessel({ baseId: "popliteal-artery", name: "Popliteal Artery", region: "Knee", treePath: ["Vascular", "Lower Limb Vessels", "Popliteal Artery"], description: "The continuation of the femoral artery behind the knee, branching into the tibial arteries.", location: "Popliteal fossa posterior to the knee joint.", functions: ["Supplies the knee, leg, and foot"], synonyms: ["popliteal arterial trunk"], related: ["femoral-artery-{side}", "tibia-{side}", "gastrocnemius-{side}"], anchor: center("popliteal-artery-left", [0.26, -0.35, -0.1]) }),
+    ...bilateralVessel({ baseId: "subclavian-vein", name: "Subclavian Vein", region: "Shoulder", treePath: ["Vascular", "Upper Limb Vessels", "Subclavian Vein"], description: "The major vein draining the upper limb beneath the clavicle into the brachiocephalic vein.", location: "Anterior to the subclavian artery beneath the clavicle.", functions: ["Drains venous blood from the upper limb"], synonyms: ["subclavian venous trunk"], related: ["clavicle-{side}", "subclavian-artery-{side}", "vena-cava"], anchor: center("subclavian-vein-left", [0.18, 2.6, 0.04]) }),
+    ...bilateralVessel({ baseId: "brachial-vein", name: "Brachial Vein", region: "Arm", treePath: ["Vascular", "Upper Limb Vessels", "Brachial Vein"], description: "The deep vein accompanying the brachial artery, draining the arm toward the axillary vein.", location: "Medial upper arm alongside the brachial artery.", functions: ["Drains venous blood from the arm"], synonyms: ["medial brachial vein"], related: ["subclavian-vein-{side}", "brachial-artery-{side}"], anchor: center("brachial-vein-left", [0.6, 2.2, -0.04]) }),
+    ...bilateralVessel({ baseId: "iliac-vein", name: "Iliac Vein", region: "Pelvis", treePath: ["Vascular", "Lower Limb Vessels", "Iliac Vein"], description: "The common and external iliac veins draining the lower limb toward the inferior vena cava.", location: "Pelvis posterior to the iliac arteries, joining at the sacroiliac level.", functions: ["Drains venous blood from the lower limb and pelvis"], synonyms: ["common iliac vein", "external iliac vein"], related: ["vena-cava", "femoral-vein-{side}", "iliac-artery-{side}", "pelvis"], anchor: center("iliac-vein-left", [0.1, 1.24, 0.02]) }),
+    ...bilateralVessel({ baseId: "femoral-vein", name: "Femoral Vein", region: "Thigh", treePath: ["Vascular", "Lower Limb Vessels", "Femoral Vein"], description: "The deep vein of the thigh accompanying the femoral artery and draining into the external iliac vein.", location: "Medial thigh within the femoral triangle, medial to the femoral artery.", functions: ["Drains venous blood from the thigh and leg"], synonyms: ["common femoral vein"], related: ["iliac-vein-{side}", "femoral-artery-{side}", "femur-{side}"], anchor: center("femoral-vein-left", [0.22, 0.8, 0.02]) }),
+  ];
+})();
+
 const jointSeeds = [
   ...bilateralStructure({
     baseId: "shoulder-joint",
@@ -1539,6 +1640,8 @@ export const ANATOMICAL_STRUCTURES: AnatomicalStructure[] = [
   ...ligamentSeeds,
   ...tendonSeeds,
   ...muscleSeeds,
+  ...deepMuscleSeeds,
+  ...vesselStructures,
   ...jointSeeds,
   ...cartilageSeeds,
 ];
@@ -1550,6 +1653,7 @@ export const STRUCTURE_TYPE_COLORS: Record<StructureType, string> = {
   ligament: "#67D5B0",
   tendon: "#E6B76A",
   muscle: "#E78181",
+  vessel: "#C94A4A",
   joint: "#65B8FF",
   cartilage: "#8DD7E8",
   landmark: "#B8A6E8",
