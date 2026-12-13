@@ -58,6 +58,8 @@ export interface AnatomicalRegion {
 }
 
 export type CameraView = "front" | "back" | "left" | "right" | "top" | "bottom";
+
+export type ClippingAxis = "axial" | "sagittal" | "coronal";
 export type CameraControlMode = "orbit" | "pan";
 
 export interface CameraRequest {

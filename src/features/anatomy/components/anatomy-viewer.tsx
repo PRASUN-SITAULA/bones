@@ -2,6 +2,7 @@ import { AnatomyRegionSelector } from "@/features/anatomy/components/anatomy-reg
 import { AnatomyToolbar } from "@/features/anatomy/components/anatomy-toolbar";
 import { LearningModeOverlay } from "@/features/anatomy/components/learning-mode";
 import { MovementControls } from "@/features/anatomy/components/movement-controls";
+import { SlicerControls } from "@/features/anatomy/components/slicer-controls";
 import { AnatomyScene } from "@/features/anatomy/scene/anatomy-scene";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 
@@ -47,6 +48,7 @@ export function AnatomyViewer() {
         </div>
       </div>
       <AnatomyRegionSelector />
+      <SlicerControls />
       <MovementControls />
       <LearningModeOverlay />
       <AnatomyToolbar />

@@ -5,9 +5,11 @@ import { segmentForStructureId, transformWorldPointForSegment, type JointId } fr
 import { regionById } from "@/features/anatomy/data/mock-regions";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { movementRuntime } from "@/features/anatomy/stores/movement-runtime";
+import { SLICER_AXES } from "@/features/anatomy/data/slicer-planes";
 import type {
   ArticulationSide,
   CameraControlMode,
+  ClippingAxis,
   CameraRequest,
   CameraView,
   LabelMode,
@@ -101,6 +103,10 @@ interface AnatomyViewerState {
   articulationSide: ArticulationSide;
   musclePeel: number;
   showMuscleFibers: boolean;
+  clippingEnabled: boolean;
+  clippingAxis: ClippingAxis;
+  clippingPosition: number;
+  clippingInverted: boolean;
   theme: "dark" | "light";
   labelMode: LabelMode;
   viewMode: ViewMode;
@@ -141,6 +147,11 @@ interface AnatomyViewerState {
   setMusclePeel: (peel: number) => void;
   toggleShowRomGuide: () => void;
   toggleShowMuscleFibers: () => void;
+  setClippingEnabled: (enabled: boolean) => void;
+  setClippingAxis: (axis: ClippingAxis) => void;
+  setClippingPosition: (position: number) => void;
+  toggleClippingInverted: () => void;
+  alignCameraToSlice: () => void;
   toggleTheme: () => void;
   focusSelectedStructure: () => void;
 
@@ -269,6 +280,10 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   articulationSide: "left",
   musclePeel: 0,
   showMuscleFibers: false,
+  clippingEnabled: false,
+  clippingAxis: "axial",
+  clippingPosition: 0.35,
+  clippingInverted: false,
   theme: readStoredTheme(),
   labelMode: "selected",
   viewMode: "normal",
@@ -411,6 +426,36 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   toggleShowRomGuide: () => set((state) => ({ showRomGuide: !state.showRomGuide })),
 
   toggleShowMuscleFibers: () => set((state) => ({ showMuscleFibers: !state.showMuscleFibers })),
+
+  setClippingEnabled: (enabled) => set({ clippingEnabled: enabled }),
+
+  setClippingAxis: (axis) => set({
+    clippingAxis: axis,
+    clippingPosition: SLICER_AXES[axis].defaultPosition,
+  }),
+
+  setClippingPosition: (position) => {
+    const spec = SLICER_AXES[get().clippingAxis];
+    set({ clippingPosition: Math.max(spec.min, Math.min(spec.max, position)) });
+  },
+
+  toggleClippingInverted: () => set((state) => ({ clippingInverted: !state.clippingInverted })),
+
+  alignCameraToSlice: () => {
+    const state = get();
+    const view = state.clippingAxis === "axial"
+      ? state.clippingInverted ? "bottom" : "top"
+      : state.clippingAxis === "sagittal"
+        ? state.clippingInverted ? "right" : "left"
+        : state.clippingInverted ? "back" : "front";
+    set((current) => ({
+      cameraRequest: {
+        nonce: (current.cameraRequest?.nonce ?? 0) + 1,
+        kind: "view",
+        view,
+      },
+    }));
+  },
 
   toggleTheme: () => {
     const next = get().theme === "dark" ? "light" : "dark";

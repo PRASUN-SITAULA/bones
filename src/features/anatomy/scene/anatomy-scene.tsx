@@ -6,6 +6,7 @@ import { AnatomyLabels, HoverTooltip } from "@/features/anatomy/scene/anatomy-la
 import { AttachmentMarkers } from "@/features/anatomy/scene/attachment-markers";
 import { JointRomGuide } from "@/features/anatomy/scene/joint-rom-guide";
 import { MuscleFiberOverlay } from "@/features/anatomy/scene/muscle-fiber-overlay";
+import { CrossSectionSlicer } from "@/features/anatomy/scene/cross-section-slicer";
 import { SkeletonModel } from "@/features/anatomy/scene/skeleton-model";
 import {
   BODYPARTS3D_SKELETON_URL,
@@ -342,6 +343,7 @@ export function AnatomyScene() {
       <AttachmentMarkers />
       <JointRomGuide />
       <MuscleFiberOverlay />
+      <CrossSectionSlicer />
       <AnatomyLabels />
       <HoverTooltip />
       <group position={[0, -1.82, 0]}>

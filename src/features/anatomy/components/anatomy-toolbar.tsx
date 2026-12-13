@@ -21,6 +21,7 @@ import {
   Minimize,
   RotateCcw,
   ScanEye,
+  Scissors,
   Spline,
   Tag,
   Tags,
@@ -102,6 +103,8 @@ export function AnatomyToolbar() {
   const showMuscleFibers = useAnatomyViewerStore((state) => state.showMuscleFibers);
   const toggleShowMuscleFibers = useAnatomyViewerStore((state) => state.toggleShowMuscleFibers);
   const focusSelectedStructure = useAnatomyViewerStore((state) => state.focusSelectedStructure);
+  const clippingEnabled = useAnatomyViewerStore((state) => state.clippingEnabled);
+  const setClippingEnabled = useAnatomyViewerStore((state) => state.setClippingEnabled);
 
   useEffect(() => {
     const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -223,6 +226,9 @@ export function AnatomyToolbar() {
           </ToolbarButton>
           <ToolbarButton label={showMuscleFibers ? "Hide muscle fiber direction" : "Show muscle fiber direction"} active={showMuscleFibers} onClick={toggleShowMuscleFibers}>
             <Waves className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label={clippingEnabled ? "Hide cross-section slicer" : "Show cross-section slicer"} active={clippingEnabled} onClick={() => setClippingEnabled(!clippingEnabled)}>
+            <Scissors className="size-3.5" aria-hidden="true" />
           </ToolbarButton>
           <ToolbarButton label="Normal view" active={viewMode === "normal"} onClick={() => chooseViewMode("normal")}>
             <Eye className="size-3.5" aria-hidden="true" />
