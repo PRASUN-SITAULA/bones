@@ -101,6 +101,7 @@ function ShadowMapInvalidator() {
         || state.superficialMuscleMode !== previous.superficialMuscleMode
         || state.musclePeel !== previous.musclePeel
         || state.articulationSide !== previous.articulationSide
+        || state.activeNerveLesion !== previous.activeNerveLesion
       ) {
         gl.shadowMap.needsUpdate = true;
       }

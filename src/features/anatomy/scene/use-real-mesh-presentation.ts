@@ -17,7 +17,8 @@ function fullPresentationChanged(state: AnatomyState, previous: AnatomyState) {
     || state.showAttachments !== previous.showAttachments
     || state.showBiomechanics !== previous.showBiomechanics
     || state.musclePeel !== previous.musclePeel
-    || state.articulationSide !== previous.articulationSide;
+    || state.articulationSide !== previous.articulationSide
+    || state.activeNerveLesion !== previous.activeNerveLesion;
 }
 
 export function useRealMeshPresentation(entries: RealMeshEntry[]) {

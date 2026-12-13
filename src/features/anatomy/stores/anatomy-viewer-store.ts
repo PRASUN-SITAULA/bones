@@ -6,6 +6,7 @@ import { regionById } from "@/features/anatomy/data/mock-regions";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { movementRuntime } from "@/features/anatomy/stores/movement-runtime";
 import { SLICER_AXES } from "@/features/anatomy/data/slicer-planes";
+import { nerveLesionById, type NerveLesionId } from "@/features/anatomy/data/neurovascular-data";
 import type {
   ArticulationSide,
   CameraControlMode,
@@ -107,6 +108,8 @@ interface AnatomyViewerState {
   clippingAxis: ClippingAxis;
   clippingPosition: number;
   clippingInverted: boolean;
+  activeNerveLesion: NerveLesionId | null;
+  nerveLesionPanelOpen: boolean;
   theme: "dark" | "light";
   labelMode: LabelMode;
   viewMode: ViewMode;
@@ -152,6 +155,8 @@ interface AnatomyViewerState {
   setClippingPosition: (position: number) => void;
   toggleClippingInverted: () => void;
   alignCameraToSlice: () => void;
+  setActiveNerveLesion: (lesionId: NerveLesionId | null) => void;
+  setNerveLesionPanelOpen: (open: boolean) => void;
   toggleTheme: () => void;
   focusSelectedStructure: () => void;
 
@@ -284,6 +289,8 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   clippingAxis: "axial",
   clippingPosition: 0.35,
   clippingInverted: false,
+  activeNerveLesion: null,
+  nerveLesionPanelOpen: false,
   theme: readStoredTheme(),
   labelMode: "selected",
   viewMode: "normal",
@@ -456,6 +463,30 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
       },
     }));
   },
+
+  setActiveNerveLesion: (lesionId) => {
+    if (!lesionId) {
+      set({ activeNerveLesion: null });
+      return;
+    }
+    const lesion = nerveLesionById.get(lesionId);
+    set((state) => {
+      const side = state.articulationSide === "right" ? "right" : "left";
+      const firstMuscleBaseId = lesion?.affectedMuscles[0];
+      const muscleStructure = firstMuscleBaseId
+        ? structureById.get(`${firstMuscleBaseId}-${side}`) ?? structureById.get(`${firstMuscleBaseId}-${side === "left" ? "right" : "left"}`)
+        : undefined;
+      return {
+        activeNerveLesion: lesionId,
+        layerVisibility: state.layerVisibility.muscle ? state.layerVisibility : { ...state.layerVisibility, muscle: true },
+        cameraRequest: muscleStructure
+          ? cameraFocusRequest(state.cameraRequest, anchorForStructure(muscleStructure), muscleStructure.focusDistance)
+          : state.cameraRequest,
+      };
+    });
+  },
+
+  setNerveLesionPanelOpen: (open) => set({ nerveLesionPanelOpen: open }),
 
   toggleTheme: () => {
     const next = get().theme === "dark" ? "light" : "dark";

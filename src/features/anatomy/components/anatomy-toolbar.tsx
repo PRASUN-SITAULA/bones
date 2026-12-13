@@ -27,6 +27,7 @@ import {
   Tags,
   Target,
   Waves,
+  Zap,
 } from "lucide-react";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { CameraView, LabelMode, StructureType, ViewMode } from "@/features/anatomy/types/anatomy";
@@ -105,6 +106,9 @@ export function AnatomyToolbar() {
   const focusSelectedStructure = useAnatomyViewerStore((state) => state.focusSelectedStructure);
   const clippingEnabled = useAnatomyViewerStore((state) => state.clippingEnabled);
   const setClippingEnabled = useAnatomyViewerStore((state) => state.setClippingEnabled);
+  const nerveLesionPanelOpen = useAnatomyViewerStore((state) => state.nerveLesionPanelOpen);
+  const activeNerveLesion = useAnatomyViewerStore((state) => state.activeNerveLesion);
+  const setNerveLesionPanelOpen = useAnatomyViewerStore((state) => state.setNerveLesionPanelOpen);
 
   useEffect(() => {
     const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -229,6 +233,13 @@ export function AnatomyToolbar() {
           </ToolbarButton>
           <ToolbarButton label={clippingEnabled ? "Hide cross-section slicer" : "Show cross-section slicer"} active={clippingEnabled} onClick={() => setClippingEnabled(!clippingEnabled)}>
             <Scissors className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton
+            label={nerveLesionPanelOpen ? "Hide nerve lesion simulator" : "Show nerve lesion simulator"}
+            active={nerveLesionPanelOpen || activeNerveLesion !== null}
+            onClick={() => setNerveLesionPanelOpen(!nerveLesionPanelOpen)}
+          >
+            <Zap className="size-3.5" aria-hidden="true" />
           </ToolbarButton>
           <ToolbarButton label="Normal view" active={viewMode === "normal"} onClick={() => chooseViewMode("normal")}>
             <Eye className="size-3.5" aria-hidden="true" />

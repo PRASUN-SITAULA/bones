@@ -1,5 +1,7 @@
 import * as THREE from "three";
+import { nerveLesionById } from "@/features/anatomy/data/neurovascular-data";
 import { applyBiomechanicsToEntry, biomechanicsEligibleSide } from "@/features/anatomy/scene/biomechanics-overlay";
+import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { ANATOMY_SELECTION_COLOR, getStructureVisualPresentation } from "@/features/anatomy/scene/visual-presentation";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -52,6 +54,27 @@ export function applyRealMeshPresentation(
       : attachmentColor ?? (hovered || presentation.related ? baseColor : "#000000"),
   );
   entry.material.emissiveIntensity = presentation.selected ? 0.32 : attachmentColor ? 0.24 : hovered || presentation.related ? 0.18 : 0;
+
+  if (state.activeNerveLesion && entry.structure.type === "muscle" && !presentation.selected && !hovered) {
+    const lesion = nerveLesionById.get(state.activeNerveLesion);
+    const { baseId, side } = parseSidedId(entry.structure.id);
+    const sideMatches = state.articulationSide === "bilateral" || side === null || side === state.articulationSide;
+    if (lesion && sideMatches && lesion.affectedMuscles.includes(baseId)) {
+      entry.material.color.set("#E11D48");
+      entry.material.emissive.set("#E11D48");
+      entry.material.emissiveIntensity = 0.36;
+      entry.material.opacity = 1;
+      entry.material.transparent = false;
+      entry.material.depthWrite = true;
+      return;
+    }
+    if (lesion && presentation.visible) {
+      entry.material.opacity = Math.min(opacity, 0.24);
+      entry.material.transparent = true;
+      entry.material.depthWrite = false;
+    }
+  }
+
   if (
     state.showBiomechanics
     && !presentation.selected

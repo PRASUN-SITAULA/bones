@@ -1,10 +1,11 @@
-import { Bookmark, Bone, CircleDot, Move3d, X } from "lucide-react";
+import { Bookmark, Bone, CircleDot, Move3d, X, Zap } from "lucide-react";
 import { muscleLayerForStructure } from "@/features/anatomy/data/muscle-layers";
 import { getClinicalNotes, getJointPrimeMovers, getMovementBehaviorNote } from "@/features/anatomy/data/structure-enrichment";
 import { getConnectiveTissueStrain, getMuscleActivation } from "@/features/anatomy/scene/biomechanics-overlay";
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
 import { getMuscleFiberSpec } from "@/features/anatomy/data/muscle-fibers";
+import { getNeurovascularInfo, nerveLesionById, resolveVesselStructureId } from "@/features/anatomy/data/neurovascular-data";
 import { AttachmentView } from "@/features/anatomy/components/attachment-view";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { AnatomicalStructure } from "@/features/anatomy/types/anatomy";
@@ -57,6 +58,10 @@ function StructureTypeBadge({ structure }: { structure: AnatomicalStructure }) {
 
 function OverviewTab({ structure }: { structure: AnatomicalStructure }) {
   const clinicalNotes = getClinicalNotes(parseSidedId(structure.id).baseId);
+  const neurovascular = getNeurovascularInfo(structure.id);
+  const activeNerveLesion = useAnatomyViewerStore((state) => state.activeNerveLesion);
+  const setActiveNerveLesion = useAnatomyViewerStore((state) => state.setActiveNerveLesion);
+  const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   return (
     <div className="space-y-3">
       <DetailSection title="Description">
@@ -70,6 +75,53 @@ function OverviewTab({ structure }: { structure: AnatomicalStructure }) {
           <p className="text-xs leading-relaxed text-muted-foreground">{structure.associatedJoint ?? "Not specified"}</p>
         </DetailSection>
       </div>
+      {neurovascular ? (
+        <DetailSection title="Innervation & blood supply (O-I-A-N-B)">
+          <div className="space-y-2.5">
+            <div>
+              <div className="mb-0.5 flex items-center gap-2">
+                <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">Innervation</span>
+                <span className="rounded-full border border-border bg-background/40 px-1.5 py-px font-heading text-[9px] text-muted-foreground">{neurovascular.roots}</span>
+              </div>
+              <p className="text-xs leading-relaxed text-foreground/90">{neurovascular.nerve}</p>
+            </div>
+            <div>
+              <div className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">Arterial supply</div>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{neurovascular.arteries.join(", ")}</p>
+              {neurovascular.vesselIds.length > 0 ? (
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {neurovascular.vesselIds.map((baseVesselId) => {
+                    const vesselId = resolveVesselStructureId(baseVesselId, structure.side);
+                    const vessel = structureById.get(vesselId);
+                    return (
+                      <button
+                        key={baseVesselId}
+                        type="button"
+                        className="cursor-pointer rounded-full border border-border bg-background/40 px-2 py-0.5 text-[10px] text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                        onClick={() => selectStructure(vesselId, { focus: true })}
+                      >
+                        {vessel?.name ?? vesselId}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+            {neurovascular.lesionId ? (
+              <button
+                type="button"
+                className="flex cursor-pointer items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[11px] text-primary transition-colors hover:bg-primary/20"
+                onClick={() => setActiveNerveLesion(activeNerveLesion === neurovascular.lesionId ? null : neurovascular.lesionId ?? null)}
+              >
+                <Zap className="size-3" aria-hidden="true" />
+                {activeNerveLesion === neurovascular.lesionId
+                  ? "Clear lesion simulation"
+                  : `Simulate ${nerveLesionById.get(neurovascular.lesionId)?.name ?? "nerve lesion"}`}
+              </button>
+            ) : null}
+          </div>
+        </DetailSection>
+      ) : null}
       <DetailSection title="Anatomical notes">
         <ul className="space-y-2">
           {structure.anatomicalNotes.map((note) => (
