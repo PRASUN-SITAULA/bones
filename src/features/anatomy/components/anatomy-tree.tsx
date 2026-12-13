@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Crosshair } from "lucide-react";
 import { ANATOMICAL_REGIONS } from "@/features/anatomy/data/mock-regions";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -73,6 +73,26 @@ function TreeNode({ node, depth, expanded, toggleExpanded }: {
       >
         <ChevronRight className={cn("size-3.5 shrink-0 transition-transform", isOpen && "rotate-90")} aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate">{node.label}</span>
+        {regionId ? (
+          <span
+            role="button"
+            tabIndex={0}
+            aria-label={`Zoom to ${node.label}`}
+            className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground/60 transition-colors hover:bg-primary/15 hover:text-primary"
+            onClick={(event) => {
+              event.stopPropagation();
+              focusRegion(regionId);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.stopPropagation();
+                focusRegion(regionId);
+              }
+            }}
+          >
+            <Crosshair className="size-3" aria-hidden="true" />
+          </span>
+        ) : null}
         <span className="font-heading text-[10px] text-muted-foreground/70">{leafCount}</span>
       </button>
       {isOpen ? (

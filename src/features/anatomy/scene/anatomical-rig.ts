@@ -7,9 +7,13 @@ import {
   LEFT_JOINT_PIVOTS,
   LEFT_SC_PIVOT,
   LEFT_TROCHLEA_CENTER,
+  mirrorX,
+  RIGHT_AC_PIVOT,
+  RIGHT_SC_PIVOT,
+  RIGHT_TROCHLEA_CENTER,
   type JointId,
 } from "@/features/anatomy/scene/joint-kinematics";
-import type { Vec3 } from "@/features/anatomy/types/anatomy";
+import type { ArticulationSide, Vec3 } from "@/features/anatomy/types/anatomy";
 
 export const RIG_BONE = {
   root: 0,
@@ -23,7 +27,55 @@ export const RIG_BONE = {
   patella: 8,
   lowerLeg: 9,
   foot: 10,
+  rightClavicle: 11,
+  rightScapula: 12,
+  rightHumerus: 13,
+  rightForearm: 14,
+  rightHand: 15,
+  rightThigh: 16,
+  rightPatella: 17,
+  rightLowerLeg: 18,
+  rightFoot: 19,
 } as const;
+
+export interface LimbBoneIndices {
+  clavicle: RigBoneIndex;
+  scapula: RigBoneIndex;
+  humerus: RigBoneIndex;
+  forearm: RigBoneIndex;
+  hand: RigBoneIndex;
+  thigh: RigBoneIndex;
+  patella: RigBoneIndex;
+  lowerLeg: RigBoneIndex;
+  foot: RigBoneIndex;
+}
+
+export function sideBones(side: "left" | "right"): LimbBoneIndices {
+  if (side === "right") {
+    return {
+      clavicle: RIG_BONE.rightClavicle,
+      scapula: RIG_BONE.rightScapula,
+      humerus: RIG_BONE.rightHumerus,
+      forearm: RIG_BONE.rightForearm,
+      hand: RIG_BONE.rightHand,
+      thigh: RIG_BONE.rightThigh,
+      patella: RIG_BONE.rightPatella,
+      lowerLeg: RIG_BONE.rightLowerLeg,
+      foot: RIG_BONE.rightFoot,
+    };
+  }
+  return {
+    clavicle: RIG_BONE.clavicle,
+    scapula: RIG_BONE.scapula,
+    humerus: RIG_BONE.humerus,
+    forearm: RIG_BONE.forearm,
+    hand: RIG_BONE.hand,
+    thigh: RIG_BONE.thigh,
+    patella: RIG_BONE.patella,
+    lowerLeg: RIG_BONE.lowerLeg,
+    foot: RIG_BONE.foot,
+  };
+}
 
 export type RigBoneIndex = (typeof RIG_BONE)[keyof typeof RIG_BONE];
 
@@ -32,6 +84,7 @@ export interface AnatomicalRig {
   bones: THREE.Bone[];
   skeleton: THREE.Skeleton;
   lastAngles: number[];
+  lastSide: ArticulationSide | null;
 }
 
 function subtractVec3(a: Vec3, b: Vec3): Vec3 {
@@ -77,15 +130,84 @@ export function createAnatomicalRig(): AnatomicalRig {
   const foot = namedBone("rig-foot", subtractVec3(ankle, knee));
   lowerLeg.add(foot);
 
-  const bones = [rootBone, neck, clavicle, scapula, humerus, forearm, hand, thigh, patella, lowerLeg, foot];
+  const rShoulder = mirrorX(shoulder);
+  const rElbow = mirrorX(elbow);
+  const rWrist = mirrorX(wrist);
+  const rHip = mirrorX(hip);
+  const rKnee = mirrorX(knee);
+  const rAnkle = mirrorX(ankle);
+
+  const rightClavicle = namedBone("rig-right-clavicle", RIGHT_SC_PIVOT);
+  rootBone.add(rightClavicle);
+  const rightScapula = namedBone("rig-right-scapula", subtractVec3(RIGHT_AC_PIVOT, RIGHT_SC_PIVOT));
+  rightScapula.rotation.order = "ZXY";
+  rightClavicle.add(rightScapula);
+  const rightHumerus = namedBone("rig-right-humerus", subtractVec3(rShoulder, RIGHT_AC_PIVOT));
+  rightHumerus.rotation.order = "ZXY";
+  rightScapula.add(rightHumerus);
+  const rightForearm = namedBone("rig-right-forearm", subtractVec3(rElbow, rShoulder));
+  rightHumerus.add(rightForearm);
+  const rightHand = namedBone("rig-right-hand", subtractVec3(rWrist, rElbow));
+  rightForearm.add(rightHand);
+  const rightThigh = namedBone("rig-right-thigh", rHip);
+  rootBone.add(rightThigh);
+  const rightPatella = namedBone("rig-right-patella", subtractVec3(RIGHT_TROCHLEA_CENTER, rHip));
+  rightThigh.add(rightPatella);
+  const rightLowerLeg = namedBone("rig-right-lower-leg", subtractVec3(rKnee, rHip));
+  rightThigh.add(rightLowerLeg);
+  const rightFoot = namedBone("rig-right-foot", subtractVec3(rAnkle, rKnee));
+  rightLowerLeg.add(rightFoot);
+
+  const bones = [
+    rootBone, neck, clavicle, scapula, humerus, forearm, hand, thigh, patella, lowerLeg, foot,
+    rightClavicle, rightScapula, rightHumerus, rightForearm, rightHand, rightThigh, rightPatella, rightLowerLeg, rightFoot,
+  ];
   rootBone.updateMatrixWorld(true);
   const skeleton = new THREE.Skeleton(bones);
-  return { rootBone, bones, skeleton, lastAngles: new Array<number>(9).fill(Number.NaN) };
+  return { rootBone, bones, skeleton, lastAngles: new Array<number>(9).fill(Number.NaN), lastSide: null };
 }
 
-export function applyAnatomicalRigPose(rig: AnatomicalRig, angles: Record<JointId, number>): boolean {
+function poseLimbBones(
+  bones: THREE.Bone[],
+  indices: LimbBoneIndices,
+  angles: Record<JointId, number>,
+  mirrorSign: 1 | -1,
+  hipPosition: Vec3,
+  kneePivotPosition: Vec3,
+) {
+  const knee = computeKneeKinematics(angles.knee);
+  const shoulder = computeShoulderKinematics(angles.shoulder, angles["shoulder-flexion"]);
+  const elbow = computeElbowKinematics(angles.elbow);
+
+  bones[indices.clavicle].rotation.z = shoulder.clavicleElevationRad * mirrorSign;
+  bones[indices.scapula].rotation.order = "ZXY";
+  bones[indices.scapula].rotation.x = shoulder.scapulaTiltX;
+  bones[indices.scapula].rotation.z = shoulder.scapulaRelativeZ * mirrorSign;
+  bones[indices.humerus].rotation.order = "ZXY";
+  bones[indices.humerus].rotation.y = shoulder.humeralExternalRotY * mirrorSign;
+  bones[indices.humerus].rotation.x = shoulder.glenohumeralFlexionRad;
+  bones[indices.humerus].rotation.z = shoulder.glenohumeralAbductionRad * mirrorSign;
+  bones[indices.forearm].rotation.x = elbow.flexionRad;
+  bones[indices.forearm].rotation.z = elbow.carryingConvergenceZ * mirrorSign;
+  bones[indices.hand].rotation.x = -(angles.wrist * Math.PI) / 180;
+  bones[indices.thigh].rotation.x = -(angles.hip * Math.PI) / 180;
+  bones[indices.thigh].rotation.z = ((angles["hip-abduction"] * Math.PI) / 180) * mirrorSign;
+  bones[indices.patella].rotation.x = knee.patellaArcRad;
+  bones[indices.lowerLeg].position.set(
+    kneePivotPosition[0] - hipPosition[0],
+    kneePivotPosition[1] - hipPosition[1] + knee.rollbackY,
+    kneePivotPosition[2] - hipPosition[2] + knee.rollbackZ,
+  );
+  bones[indices.lowerLeg].rotation.x = knee.flexionRad;
+  bones[indices.lowerLeg].rotation.y = knee.internalRotY * mirrorSign;
+  bones[indices.foot].rotation.x = (angles.ankle * Math.PI) / 180;
+}
+
+const ZERO_ANGLES: Record<JointId, number> = { knee: 0, shoulder: 0, "shoulder-flexion": 0, elbow: 0, wrist: 0, hip: 0, "hip-abduction": 0, ankle: 0, neck: 0 };
+
+export function applyAnatomicalRigPose(rig: AnatomicalRig, angles: Record<JointId, number>, side: ArticulationSide = "left"): boolean {
   const keys = [angles.knee, angles.shoulder, angles["shoulder-flexion"], angles.elbow, angles.wrist, angles.hip, angles["hip-abduction"], angles.ankle, angles.neck];
-  let changed = false;
+  let changed = rig.lastSide !== side;
   for (let index = 0; index < keys.length; index += 1) {
     if (Number.isNaN(rig.lastAngles[index]) || Math.abs(keys[index] - rig.lastAngles[index]) >= 0.001) {
       changed = true;
@@ -93,37 +215,19 @@ export function applyAnatomicalRigPose(rig: AnatomicalRig, angles: Record<JointI
     rig.lastAngles[index] = keys[index];
   }
   if (!changed) return false;
+  rig.lastSide = side;
 
-  const knee = computeKneeKinematics(angles.knee);
-  const shoulder = computeShoulderKinematics(angles.shoulder, angles["shoulder-flexion"]);
-  const elbow = computeElbowKinematics(angles.elbow);
-  const hip = LEFT_JOINT_PIVOTS.hip;
-  const kneePivot = LEFT_JOINT_PIVOTS.knee;
   const bones = rig.bones;
-
   bones[RIG_BONE.neck].rotation.y = (angles.neck * Math.PI) / 180;
-  bones[RIG_BONE.clavicle].rotation.z = shoulder.clavicleElevationRad;
-  bones[RIG_BONE.scapula].rotation.order = "ZXY";
-  bones[RIG_BONE.scapula].rotation.x = shoulder.scapulaTiltX;
-  bones[RIG_BONE.scapula].rotation.z = shoulder.scapulaRelativeZ;
-  bones[RIG_BONE.humerus].rotation.order = "ZXY";
-  bones[RIG_BONE.humerus].rotation.y = shoulder.humeralExternalRotY;
-  bones[RIG_BONE.humerus].rotation.x = shoulder.glenohumeralFlexionRad;
-  bones[RIG_BONE.humerus].rotation.z = shoulder.glenohumeralAbductionRad;
-  bones[RIG_BONE.forearm].rotation.x = elbow.flexionRad;
-  bones[RIG_BONE.forearm].rotation.z = elbow.carryingConvergenceZ;
-  bones[RIG_BONE.hand].rotation.x = -(angles.wrist * Math.PI) / 180;
-  bones[RIG_BONE.thigh].rotation.x = -(angles.hip * Math.PI) / 180;
-  bones[RIG_BONE.thigh].rotation.z = (angles["hip-abduction"] * Math.PI) / 180;
-  bones[RIG_BONE.patella].rotation.x = knee.patellaArcRad;
-  bones[RIG_BONE.lowerLeg].position.set(
-    kneePivot[0] - hip[0],
-    kneePivot[1] - hip[1] + knee.rollbackY,
-    kneePivot[2] - hip[2] + knee.rollbackZ,
+  poseLimbBones(bones, sideBones("left"), side === "right" ? ZERO_ANGLES : angles, 1, LEFT_JOINT_PIVOTS.hip, LEFT_JOINT_PIVOTS.knee);
+  poseLimbBones(
+    bones,
+    sideBones("right"),
+    side === "left" ? ZERO_ANGLES : angles,
+    -1,
+    mirrorX(LEFT_JOINT_PIVOTS.hip),
+    mirrorX(LEFT_JOINT_PIVOTS.knee),
   );
-  bones[RIG_BONE.lowerLeg].rotation.x = knee.flexionRad;
-  bones[RIG_BONE.lowerLeg].rotation.y = knee.internalRotY;
-  bones[RIG_BONE.foot].rotation.x = (angles.ankle * Math.PI) / 180;
 
   rig.rootBone.updateMatrixWorld(true);
   return true;

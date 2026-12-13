@@ -7,6 +7,52 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --background: #EDF1F7;
+  --foreground: #17202B;
+  --card: #F7FAFD;
+  --card-foreground: #17202B;
+  --popover: #F7FAFD;
+  --popover-foreground: #17202B;
+  --primary: #1D6FB8;
+  --primary-foreground: #F4FAFF;
+  --secondary: #E2E9F1;
+  --secondary-foreground: #17202B;
+  --muted: #E4EAF1;
+  --muted-foreground: #4E5D6E;
+  --accent: #E4EAF1;
+  --accent-foreground: #17202B;
+  --destructive: #C0392B;
+  --border: #C6D0DC;
+  --input: #C6D0DC;
+  --ring: #1D6FB8;
+  --sidebar: #E4EAF1;
+  --sidebar-foreground: #17202B;
+  --sidebar-primary: #1D6FB8;
+  --sidebar-primary-foreground: #F4FAFF;
+  --sidebar-accent: #E4EAF1;
+  --sidebar-accent-foreground: #17202B;
+  --sidebar-border: #C6D0DC;
+  --sidebar-ring: #1D6FB8;
+  --chart-1: #A98B54;
+  --chart-2: #1F9E78;
+  --chart-3: #C0872F;
+  --chart-4: #C0392B;
+  --chart-5: #1D6FB8;
+  --bone: #A98B54;
+  --ligament: #1F9E78;
+  --tendon: #C0872F;
+  --muscle: #C0392B;
+  --joint: #1D6FB8;
+  --cartilage: #2D8FA3;
+  --elevated: #FFFFFF;
+  --panel: #F5F8FB;
+  --panel-secondary: #E8EEF5;
+  --text-secondary: #4E5D6E;
+  --text-muted: #6B7B8C;
+  --radius: 0.375rem;
+}
+
+.dark {
   --background: #0B0E13;
   --foreground: #E8EDF3;
   --card: #151B23;
@@ -51,6 +97,7 @@
   --text-muted: #687586;
   --radius: 0.375rem;
 }
+
 
 @theme inline {
   --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;

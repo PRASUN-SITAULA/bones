@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { AnatomyLabels, HoverTooltip } from "@/features/anatomy/scene/anatomy-labels";
 import { AttachmentMarkers } from "@/features/anatomy/scene/attachment-markers";
 import { JointRomGuide } from "@/features/anatomy/scene/joint-rom-guide";
+import { MuscleFiberOverlay } from "@/features/anatomy/scene/muscle-fiber-overlay";
 import { SkeletonModel } from "@/features/anatomy/scene/skeleton-model";
 import {
   BODYPARTS3D_SKELETON_URL,
@@ -97,6 +98,8 @@ function ShadowMapInvalidator() {
         || state.layerVisibility !== previous.layerVisibility
         || state.muscleLayerVisibility !== previous.muscleLayerVisibility
         || state.superficialMuscleMode !== previous.superficialMuscleMode
+        || state.musclePeel !== previous.musclePeel
+        || state.articulationSide !== previous.articulationSide
       ) {
         gl.shadowMap.needsUpdate = true;
       }
@@ -278,6 +281,7 @@ class ContactShadowsErrorBoundary extends Component<{ children: ReactNode }, { h
 }
 
 function AnatomyContactShadows() {
+  const theme = useAnatomyViewerStore((state) => state.theme);
   useGLTF(BODYPARTS3D_SKELETON_URL);
   useGLTF(HRA_LIGAMENTS_URL);
   useGLTF(UM_LOWER_LIMB_URL);
@@ -292,6 +296,8 @@ function AnatomyContactShadows() {
       state.muscleLayerVisibility.superficial,
       state.muscleLayerVisibility.deep,
       state.superficialMuscleMode,
+      state.musclePeel,
+      state.articulationSide,
     ].join("|"));
 
   return (
@@ -299,7 +305,7 @@ function AnatomyContactShadows() {
       key={shadowVersion}
       frames={movementPlaying ? Infinity : 1}
       position={[0, -1.8, 0]}
-      opacity={0.38}
+      opacity={theme === "dark" ? 0.5 : 0.32}
       scale={6}
       blur={2.4}
       far={4}
@@ -312,6 +318,8 @@ function AnatomyContactShadows() {
 
 export function AnatomyScene() {
   const clearSelection = useAnatomyViewerStore((state) => state.clearSelection);
+  const theme = useAnatomyViewerStore((state) => state.theme);
+  const sceneBackground = theme === "dark" ? "#0B0E13" : "#E8EEF5";
 
   return (
     <Canvas
@@ -324,8 +332,8 @@ export function AnatomyScene() {
       gl={{ antialias: true, preserveDrawingBuffer: true }}
       onPointerMissed={() => clearSelection()}
     >
-      <color attach="background" args={["#0B0E13"]} />
-      <fog attach="fog" args={["#0B0E13", 6.5, 11]} />
+      <color attach="background" args={[sceneBackground]} />
+      <fog attach="fog" args={[sceneBackground, 6.5, 11]} />
       <ambientLight intensity={0.45} />
       <directionalLight position={[3.5, 5, 4]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} />
       <directionalLight position={[-4, 2, -3]} intensity={0.42} color="#9CCFFF" />
@@ -333,6 +341,7 @@ export function AnatomyScene() {
       <SkeletonModel />
       <AttachmentMarkers />
       <JointRomGuide />
+      <MuscleFiberOverlay />
       <AnatomyLabels />
       <HoverTooltip />
       <group position={[0, -1.82, 0]}>

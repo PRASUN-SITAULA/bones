@@ -28,6 +28,8 @@ export function AnatomySystems() {
   const setMuscleLayerVisibility = useAnatomyViewerStore((state) => state.setMuscleLayerVisibility);
   const superficialMuscleMode = useAnatomyViewerStore((state) => state.superficialMuscleMode);
   const setSuperficialMuscleMode = useAnatomyViewerStore((state) => state.setSuperficialMuscleMode);
+  const musclePeel = useAnatomyViewerStore((state) => state.musclePeel);
+  const setMusclePeel = useAnatomyViewerStore((state) => state.setMusclePeel);
 
   const toggleExpanded = (type: StructureType) => {
     setExpandedTypes((current) => {
@@ -95,6 +97,23 @@ export function AnatomySystems() {
                   {(["solid", "faded", "hidden"] as const).map((mode) => (
                     <button key={mode} type="button" className={cn("cursor-pointer rounded px-1.5 py-1 text-[10px] capitalize text-muted-foreground", superficialMuscleMode === mode && "bg-primary/15 text-primary")} onClick={() => setSuperficialMuscleMode(mode)}>{mode}</button>
                   ))}
+                </div>
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="micro-heading">Peel depth</span>
+                    <span className="font-heading text-[10px] text-muted-foreground">
+                      {musclePeel === 0 ? "Full" : musclePeel < 0.55 ? "Deep only" : musclePeel < 1 ? "Bare" : "Bare"} · {Math.round(musclePeel * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={Math.round(musclePeel * 100)}
+                    aria-label="Muscle peel depth"
+                    className="h-1.5 w-full cursor-pointer accent-primary"
+                    onChange={(event) => setMusclePeel(Number(event.target.value) / 100)}
+                  />
                 </div>
               </div>
             ) : null}

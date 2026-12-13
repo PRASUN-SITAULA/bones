@@ -110,6 +110,15 @@ export function SkeletonModel() {
     "left-patella": [],
     "left-lower-leg": [],
     "left-foot": [],
+    "right-hand": [],
+    "right-clavicle": [],
+    "right-scapula": [],
+    "right-upper-arm": [],
+    "right-forearm": [],
+    "right-thigh": [],
+    "right-patella": [],
+    "right-lower-leg": [],
+    "right-foot": [],
   };
   for (const structure of schematicStructures) {
     const segment = segmentForStructureId(structure.id);
@@ -141,6 +150,15 @@ export function SkeletonModel() {
         patella={renderStructures(articulatedBySegment["left-patella"])}
         lowerLeg={renderStructures(articulatedBySegment["left-lower-leg"])}
         foot={renderStructures(articulatedBySegment["left-foot"])}
+        rightClavicle={renderStructures(articulatedBySegment["right-clavicle"])}
+        rightScapula={renderStructures(articulatedBySegment["right-scapula"])}
+        rightUpperArm={renderStructures(articulatedBySegment["right-upper-arm"])}
+        rightForearm={renderStructures(articulatedBySegment["right-forearm"])}
+        rightHand={renderStructures(articulatedBySegment["right-hand"])}
+        rightThigh={renderStructures(articulatedBySegment["right-thigh"])}
+        rightPatella={renderStructures(articulatedBySegment["right-patella"])}
+        rightLowerLeg={renderStructures(articulatedBySegment["right-lower-leg"])}
+        rightFoot={renderStructures(articulatedBySegment["right-foot"])}
       />
       {dynamicConnectorStructures.map((structure) => (
         <DynamicConnectorMesh key={structure.id} structure={structure} />

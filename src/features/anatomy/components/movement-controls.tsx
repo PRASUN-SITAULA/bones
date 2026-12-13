@@ -23,7 +23,7 @@ const JOINT_SHORT_LABELS: Record<JointId, string> = {
 };
 
 export function MovementControls() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const activeJoint = useAnatomyViewerStore((state) => state.activeJoint);
   const jointAngles = useAnatomyViewerStore((state) => state.jointAngles);
   const angle = useAnatomyViewerStore((state) => state.movementAngle);
@@ -37,11 +37,13 @@ export function MovementControls() {
   const toggleShowRomGuide = useAnatomyViewerStore((state) => state.toggleShowRomGuide);
   const toggleShowBiomechanics = useAnatomyViewerStore((state) => state.toggleShowBiomechanics);
   const selectedIds = useAnatomyViewerStore((state) => state.selectedIds);
+  const articulationSide = useAnatomyViewerStore((state) => state.articulationSide);
+  const setArticulationSide = useAnatomyViewerStore((state) => state.setArticulationSide);
   const movement = JOINT_MOVEMENTS[activeJoint];
 
   const selectedStructure = selectedIds.length > 0 ? structureById.get(selectedIds[0]) : undefined;
   let biomechanicsStatus: string | null = null;
-  if (showBiomechanics && selectedStructure && selectedStructure.id.endsWith("-left")) {
+  if (showBiomechanics && selectedStructure && (selectedStructure.id.endsWith("-left") || selectedStructure.id.endsWith("-right"))) {
     if (selectedStructure.type === "muscle") {
       const activation = getMuscleActivation(selectedStructure.id, jointAngles);
       if (activation) {
@@ -68,7 +70,7 @@ export function MovementControls() {
   }
 
   return (
-    <section className="scientific-panel absolute bottom-20 left-4 z-30 hidden w-72 rounded-xl border p-3 sm:block" aria-label="Movement controls">
+    <section className="scientific-panel absolute bottom-20 left-4 z-30 hidden w-[min(22rem,calc(100vw-1.5rem))] max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border p-3 scrollbar-thin sm:block" aria-label="Movement controls">
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
           <div className="micro-heading">{movement.label}</div>
@@ -86,6 +88,21 @@ export function MovementControls() {
         </button>
       </div>
 
+      <div className="mb-2 flex gap-1" aria-label="Articulation side">
+        {(["left", "right", "bilateral"] as const).map((side) => (
+          <button
+            key={side}
+            type="button"
+            className={cn(
+              "flex-1 cursor-pointer rounded-md border border-border bg-secondary/60 px-2 py-1 font-heading text-[10px] uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              articulationSide === side && "border-primary/40 bg-primary/10 text-primary",
+            )}
+            onClick={() => setArticulationSide(side)}
+          >
+            {side === "bilateral" ? "Both" : side}
+          </button>
+        ))}
+      </div>
       <div className="mb-2 grid grid-cols-4 gap-1" aria-label="Joint selector">
         {JOINT_SELECTOR_IDS.map((joint) => {
           const isShoulderTab = joint === "shoulder";

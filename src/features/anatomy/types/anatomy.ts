@@ -12,6 +12,8 @@ export type StructureType =
 
 export type StructureSide = "left" | "right" | "bilateral";
 
+export type ArticulationSide = "left" | "right" | "bilateral";
+
 export interface AttachmentPoint {
   id: string;
   kind: "origin" | "insertion";

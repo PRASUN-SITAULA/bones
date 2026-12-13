@@ -8,12 +8,13 @@ import { createConnectiveTissueMaterial, LIGAMENT_NATURAL_BASE_COLOR, TENDON_NAT
 import {
   applyJointGroupTransforms,
   createSegmentRoots,
+  mirrorX,
   segmentForStructureId,
   segmentRootFor,
   smoothstep,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
-import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, sideBones, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -37,7 +38,6 @@ interface PreparedUmModel {
 
 function skinKindFor(structureId: string): UmSkinKind | null {
   const parsed = parseSidedId(structureId);
-  if (parsed.side !== "left") return null;
   if (["acl", "pcl", "mcl", "lcl"].includes(parsed.baseId)) return "knee-ligament";
   if (parsed.baseId === "quadriceps-tendon") return "quadriceps-tendon";
   if (parsed.baseId === "patellar-ligament") return "patellar-ligament";
@@ -76,24 +76,30 @@ function meshYRange(mesh: THREE.Mesh) {
 
 function umSkinWeights(kind: UmSkinKind, structureId: string, mesh: THREE.Mesh) {
   const { minY, maxY } = kind === "achilles" ? meshYRange(mesh) : { minY: 0, maxY: 0 };
+  const parsed = parseSidedId(structureId);
+  const bones = sideBones(parsed.side === "right" ? "right" : "left");
+  const leftAxisKey = `${parsed.baseId}-left`;
   return (point: Vec3): [RigBoneIndex, number][] => {
     if (kind === "knee-ligament") {
-      const axis = KNEE_LIGAMENT_AXES[structureId];
+      const leftAxis = KNEE_LIGAMENT_AXES[leftAxisKey];
+      const axis = parsed.side === "right" && leftAxis
+        ? { from: mirrorX(leftAxis.from), to: mirrorX(leftAxis.to) }
+        : leftAxis;
       const t = axis ? axisProgress(point, axis.from, axis.to) : 0;
       const w = smoothstep(0.08, 0.92, t);
-      return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+      return [[bones.thigh, 1 - w], [bones.lowerLeg, w]];
     }
     if (kind === "quadriceps-tendon") {
       const w = smoothstep(-0.02, -0.24, point[1]);
-      return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.patella, w]];
+      return [[bones.thigh, 1 - w], [bones.patella, w]];
     }
     if (kind === "patellar-ligament") {
       const w = smoothstep(-0.348, -0.455, point[1]);
-      return [[RIG_BONE.patella, 1 - w], [RIG_BONE.lowerLeg, w]];
+      return [[bones.patella, 1 - w], [bones.lowerLeg, w]];
     }
     const longitudinal = Math.max(0, Math.min(1, (maxY - point[1]) / Math.max(maxY - minY, 0.0001)));
     const w = smoothstep(0.08, 0.92, longitudinal);
-    return [[RIG_BONE.lowerLeg, 1 - w], [RIG_BONE.foot, w]];
+    return [[bones.lowerLeg, 1 - w], [bones.foot, w]];
   };
 }
 
@@ -162,8 +168,8 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    applyJointGroupTransforms(prepared.roots, angles);
-    applyAnatomicalRigPose(prepared.rig, angles);
+    applyJointGroupTransforms(prepared.roots, angles, state.articulationSide);
+    applyAnatomicalRigPose(prepared.rig, angles, state.articulationSide);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
     }
@@ -204,6 +210,8 @@ export function UmLowerLimbModel({ onReady }: { onReady: (loaded: boolean) => vo
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightClaviclePivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightHipPivot} {...interactionProps} />
         <primitive object={prepared.skinnedRoot} {...interactionProps} />
       </group>
     </Bvh>

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Bookmark, Bone, HelpCircle, Menu, PanelLeft, PanelRight, User, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bookmark, Bone, HelpCircle, Menu, Moon, PanelLeft, PanelRight, Sun, User, X } from "lucide-react";
 import { AnatomySearch } from "@/features/anatomy/components/anatomy-search";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import { Button } from "@/components/ui/button";
@@ -55,6 +55,12 @@ export function AppHeader() {
   const rightPanelOpen = useAnatomyViewerStore((state) => state.rightPanelOpen);
   const setMobileNavigationOpen = useAnatomyViewerStore((state) => state.setMobileNavigationOpen);
   const mobileNavigationOpen = useAnatomyViewerStore((state) => state.mobileNavigationOpen);
+  const theme = useAnatomyViewerStore((state) => state.theme);
+  const toggleTheme = useAnatomyViewerStore((state) => state.toggleTheme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   return (
     <header className="relative z-40 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background px-3 sm:px-4">
@@ -83,7 +89,7 @@ export function AppHeader() {
       </div>
 
       <div className="ml-auto flex items-center gap-1.5 md:ml-0">
-        <div className="mr-1 hidden items-center gap-2 border border-border bg-secondary/60 px-2.5 py-1.5 xl:flex">
+        <div className="mr-1 hidden items-center gap-2 border border-border bg-secondary/60 px-2.5 py-1.5 md:flex">
           <span className="text-[11px] text-muted-foreground">Learning mode</span>
           <Switch checked={learningMode} onCheckedChange={(checked) => setLearningMode(checked)} size="sm" aria-label="Toggle learning mode" />
         </div>
@@ -92,6 +98,12 @@ export function AppHeader() {
             <PanelLeft className="size-4" aria-hidden="true" />
           </HeaderIconButton>
         </div>
+        <HeaderIconButton
+          label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          onClick={toggleTheme}
+        >
+          {theme === "dark" ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+        </HeaderIconButton>
         <div className="relative">
           <HeaderIconButton label="Bookmarks" onClick={() => setBookmarksOpen(!bookmarksOpen)} active={bookmarksOpen}>
             <Bookmark className="size-4" aria-hidden="true" />

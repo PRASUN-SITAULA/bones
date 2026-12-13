@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import {
+  mirrorX,
   smoothstep,
   transformWorldPointForSegment,
   type JointId,
@@ -7,7 +8,7 @@ import {
 } from "@/features/anatomy/scene/joint-kinematics";
 import type { RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
-import type { Vec3 } from "@/features/anatomy/types/anatomy";
+import type { ArticulationSide, Vec3 } from "@/features/anatomy/types/anatomy";
 
 export interface MuscleActivationState {
   role: "agonist" | "antagonist";
@@ -67,8 +68,8 @@ export function getMuscleActivation(structureId: string, angles: Record<JointId,
     if (Math.abs(scoreRight) < 0.04) return null;
     return { role: scoreRight > 0 ? "agonist" : "antagonist", intensity: Math.abs(scoreRight) };
   }
-  if (!structureId.endsWith("-left")) return null;
-  const baseId = structureId.slice(0, -"-left".length);
+  if (!structureId.endsWith("-left") && !structureId.endsWith("-right")) return null;
+  const baseId = structureId.endsWith("-left") ? structureId.slice(0, -"-left".length) : structureId.slice(0, -"-right".length);
   if (baseId === "sternocleidomastoid") {
     const turningLeft = smoothstep(3, 45, angles.neck);
     const turningRight = smoothstep(3, 45, -angles.neck);
@@ -129,6 +130,26 @@ const STRAIN_ENDPOINTS: Record<string, StrainEndpoints> = {
   "ptfl-left": { from: [0.298, -1.546, -0.171], fromSegment: "left-lower-leg", to: [0.263, -1.560, -0.149], toSegment: "left-foot" },
 };
 
+for (const [id, endpoints] of Object.entries({ ...STRAIN_ENDPOINTS })) {
+  if (!id.endsWith("-left")) continue;
+  const rightId = `${id.slice(0, -"-left".length)}-right`;
+  const mirrorSegment = (segment: KinematicSegment): KinematicSegment =>
+    (segment.startsWith("left-") ? `right-${segment.slice("left-".length)}` : segment) as KinematicSegment;
+  STRAIN_ENDPOINTS[rightId] = {
+    from: mirrorX(endpoints.from),
+    fromSegment: mirrorSegment(endpoints.fromSegment),
+    to: mirrorX(endpoints.to),
+    toSegment: mirrorSegment(endpoints.toSegment),
+  };
+}
+
+export function biomechanicsEligibleSide(structureId: string, side: ArticulationSide): boolean {
+  if (structureId.startsWith("sternocleidomastoid-")) return true;
+  if (structureId.endsWith("-left")) return side !== "right";
+  if (structureId.endsWith("-right")) return side !== "left";
+  return false;
+}
+
 function distanceBetween(a: Vec3, b: Vec3) {
   const dx = a[0] - b[0];
   const dy = a[1] - b[1];
@@ -136,12 +157,12 @@ function distanceBetween(a: Vec3, b: Vec3) {
   return Math.sqrt(dx * dx + dy * dy + dz * dz);
 }
 
-export function getConnectiveTissueStrain(structureId: string, angles: Record<JointId, number>): TissueStrainState | null {
+export function getConnectiveTissueStrain(structureId: string, angles: Record<JointId, number>, side: ArticulationSide = "left"): TissueStrainState | null {
   const endpoints = STRAIN_ENDPOINTS[structureId];
   if (!endpoints) return null;
   const restLength = distanceBetween(endpoints.from, endpoints.to);
-  const currentFrom = transformWorldPointForSegment(endpoints.from, endpoints.fromSegment, angles);
-  const currentTo = transformWorldPointForSegment(endpoints.to, endpoints.toSegment, angles);
+  const currentFrom = transformWorldPointForSegment(endpoints.from, endpoints.fromSegment, angles, side);
+  const currentTo = transformWorldPointForSegment(endpoints.to, endpoints.toSegment, angles, side);
   const currentLength = distanceBetween(currentFrom, currentTo);
   const strain = (currentLength - restLength) / Math.max(restLength, 1e-5);
   if (Math.abs(strain) < 0.02) return null;
@@ -168,7 +189,7 @@ export function applyBiomechanicsToEntry(
   }
 
   if (entry.structure.type === "ligament" || entry.structure.type === "tendon") {
-    const strain = getConnectiveTissueStrain(entry.structure.id, angles);
+    const strain = getConnectiveTissueStrain(entry.structure.id, angles, state.articulationSide);
     if (!strain) return;
     if (strain.state === "taut") {
       tintScratch.copy(tautLowColorScratch).lerp(tautHighColorScratch, strain.intensity);
@@ -204,6 +225,6 @@ export function applyBiomechanicsOverlayToEntries(
 ) {
   if (!state.showBiomechanics) return;
   for (const entry of entries) {
-    if ((entry.structure.id.endsWith("-left") || entry.structure.id === "sternocleidomastoid-right") && entry.structure.type !== "bone") applyEntry(entry, state);
+    if (biomechanicsEligibleSide(entry.structure.id, state.articulationSide) && entry.structure.type !== "bone") applyEntry(entry, state);
   }
 }

@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { createConnectiveTissueMaterial, LIGAMENT_NATURAL_BASE_COLOR } from "@/features/anatomy/scene/connective-tissue-material";
 import { smoothstep } from "@/features/anatomy/scene/joint-kinematics";
-import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, sideBones, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import { anatomyIdFromObject, applyRealMeshPresentation, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
@@ -151,10 +151,11 @@ function createLigamentGeometry(bands: LigamentBandSpec[], side: StructureSide):
 
 type SchematicLigamentEntry = RealMeshEntry;
 
-function skinBonesFor(id: string): [RigBoneIndex, RigBoneIndex] {
-  if (id === "coracoclavicular-ligament-left") return [RIG_BONE.clavicle, RIG_BONE.scapula];
-  if (id === "glenohumeral-ligaments-left") return [RIG_BONE.scapula, RIG_BONE.humerus];
-  return [RIG_BONE.lowerLeg, RIG_BONE.foot];
+function skinBonesFor(baseId: string, side: "left" | "right"): [RigBoneIndex, RigBoneIndex] {
+  const bones = sideBones(side);
+  if (baseId === "coracoclavicular-ligament") return [bones.clavicle, bones.scapula];
+  if (baseId === "glenohumeral-ligaments") return [bones.scapula, bones.humerus];
+  return [bones.lowerLeg, bones.foot];
 }
 
 export function SchematicJointLigaments() {
@@ -178,8 +179,8 @@ export function SchematicJointLigaments() {
         const mesh = new THREE.Mesh(geometry, material);
         mesh.userData.anatomyId = id;
         mesh.name = `schematic-${id}`;
-        if (side === "left") {
-          const [proximalBone, distalBone] = skinBonesFor(id);
+        {
+          const [proximalBone, distalBone] = skinBonesFor(baseId, side);
           const skinned = buildSkinnedMesh(mesh, material, rig, (_point, vertexIndex) => {
             const w = smoothstep(0.08, 0.92, longitudinalT[vertexIndex] ?? 0);
             return [[proximalBone, 1 - w], [distalBone, w]];
@@ -187,11 +188,7 @@ export function SchematicJointLigaments() {
           skinned.userData.anatomyId = id;
           skinnedRoot.add(skinned);
           result.push({ mesh: skinned, material, structure, naturalBaseColor: LIGAMENT_NATURAL_BASE_COLOR });
-          continue;
         }
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        result.push({ mesh, material, structure, naturalBaseColor: LIGAMENT_NATURAL_BASE_COLOR });
       }
     }
     return { entries: result, rig, skinnedRoot };
@@ -205,7 +202,7 @@ export function SchematicJointLigaments() {
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    applyAnatomicalRigPose(prepared.rig, angles);
+    applyAnatomicalRigPose(prepared.rig, angles, state.articulationSide);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(entries, state, applyRealMeshPresentation);
     }

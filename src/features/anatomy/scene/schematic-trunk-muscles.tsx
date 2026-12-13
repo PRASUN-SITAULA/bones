@@ -7,7 +7,7 @@ import { createMuscleTissueMaterial, MUSCLE_NATURAL_BASE_COLOR } from "@/feature
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import { anatomyIdFromObject, applyRealMeshPresentation, type RealMeshEntry } from "@/features/anatomy/scene/real-mesh-utils";
 import { smoothstep } from "@/features/anatomy/scene/joint-kinematics";
-import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE } from "@/features/anatomy/scene/anatomical-rig";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, sideBones } from "@/features/anatomy/scene/anatomical-rig";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useRealMeshPresentation } from "@/features/anatomy/scene/use-real-mesh-presentation";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -140,10 +140,11 @@ export function SchematicTrunkMuscles() {
         const mesh = new THREE.Mesh(geometry, material);
         mesh.userData.anatomyId = id;
         mesh.name = `schematic-${id}`;
-        if (id === "latissimus-dorsi-left") {
+        if (baseId === "latissimus-dorsi") {
+          const bones = sideBones(side);
           const skinned = buildSkinnedMesh(mesh, material, rig, (point) => {
             const w = smoothstep(2.10, 2.44, point[1]);
-            return [[RIG_BONE.root, 1 - w], [RIG_BONE.humerus, w]];
+            return [[RIG_BONE.root, 1 - w], [bones.humerus, w]];
           });
           skinned.userData.anatomyId = id;
           skinnedRoot.add(skinned);
@@ -166,7 +167,7 @@ export function SchematicTrunkMuscles() {
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    applyAnatomicalRigPose(prepared.rig, angles);
+    applyAnatomicalRigPose(prepared.rig, angles, state.articulationSide);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(entries, state, applyRealMeshPresentation);
     }

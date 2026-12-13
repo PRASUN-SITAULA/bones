@@ -57,7 +57,8 @@ export function BodyParts3DModel() {
   useRealMeshPresentation(prepared.entries);
 
   useFrame(() => {
-    applyJointGroupTransforms(prepared.roots, resolveJointAngles(useAnatomyViewerStore.getState()));
+    const state = useAnatomyViewerStore.getState();
+    applyJointGroupTransforms(prepared.roots, resolveJointAngles(state), state.articulationSide);
   });
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
@@ -95,6 +96,8 @@ export function BodyParts3DModel() {
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightClaviclePivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightHipPivot} {...interactionProps} />
       </group>
     </Bvh>
   );

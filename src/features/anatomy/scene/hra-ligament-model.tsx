@@ -13,7 +13,7 @@ import {
   smoothstep,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
-import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, sideBones, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -49,7 +49,7 @@ const HRA_STRUCTURES_REPLACED_BY_UM = new Set([
 
 function isDeformableKneeLigament(structureId: string) {
   const parsed = parseSidedId(structureId);
-  return parsed.side === "left" && ["acl", "pcl", "mcl", "lcl", "patellar-ligament"].includes(parsed.baseId);
+  return parsed.side !== null && ["acl", "pcl", "mcl", "lcl", "patellar-ligament"].includes(parsed.baseId);
 }
 
 function hraSkinWeights(structureId: string, mesh: THREE.Mesh) {
@@ -62,13 +62,15 @@ function hraSkinWeights(structureId: string, mesh: THREE.Mesh) {
     maxY = Math.max(maxY, y);
   }
   const yRange = Math.max(maxY - minY, 0.0001);
-  const isPatellar = structureId === "patellar-ligament-left";
+  const parsed = parseSidedId(structureId);
+  const bones = sideBones(parsed.side === "right" ? "right" : "left");
+  const isPatellar = parsed.baseId === "patellar-ligament";
   return (point: [number, number, number]): [RigBoneIndex, number][] => {
     const longitudinal = Math.max(0, Math.min(1, (maxY - point[1]) / yRange));
     const w = smoothstep(0.08, 0.92, longitudinal);
     return isPatellar
-      ? [[RIG_BONE.patella, 1 - w], [RIG_BONE.lowerLeg, w]]
-      : [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+      ? [[bones.patella, 1 - w], [bones.lowerLeg, w]]
+      : [[bones.thigh, 1 - w], [bones.lowerLeg, w]];
   };
 }
 
@@ -116,7 +118,7 @@ function prepareHraScene(sourceScene: THREE.Group, excludeStructuresReplacedByUm
 
 function applyMeniscusGlide(entries: HraMeshEntry[], rollbackZ: number) {
   for (const entry of entries) {
-    if (entry.structure.id === "meniscus-left") entry.mesh.position.z = rollbackZ;
+    if (entry.structure.id === "meniscus-left" || entry.structure.id === "meniscus-right") entry.mesh.position.z = rollbackZ;
   }
 }
 
@@ -146,9 +148,9 @@ export function HraKneeLigamentModel({
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    applyJointGroupTransforms(prepared.roots, angles);
+    applyJointGroupTransforms(prepared.roots, angles, state.articulationSide);
     const meniscusRollbackZ = computeKneeKinematics(angles.knee).meniscusRollbackZ;
-    applyAnatomicalRigPose(prepared.rig, angles);
+    applyAnatomicalRigPose(prepared.rig, angles, state.articulationSide);
     applyMeniscusGlide(prepared.entries, meniscusRollbackZ);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
@@ -190,6 +192,8 @@ export function HraKneeLigamentModel({
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightClaviclePivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightHipPivot} {...interactionProps} />
         <primitive object={prepared.skinnedRoot} {...interactionProps} />
       </group>
     </Bvh>

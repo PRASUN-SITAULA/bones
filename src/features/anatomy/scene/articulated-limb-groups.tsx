@@ -7,6 +7,10 @@ import {
   LEFT_JOINT_PIVOTS,
   LEFT_SC_PIVOT,
   LEFT_TROCHLEA_CENTER,
+  mirrorX,
+  RIGHT_AC_PIVOT,
+  RIGHT_SC_PIVOT,
+  RIGHT_TROCHLEA_CENTER,
 } from "@/features/anatomy/scene/joint-kinematics";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -31,6 +35,15 @@ export function ArticulatedLimbGroups({
   patella,
   lowerLeg,
   foot,
+  rightClavicle,
+  rightScapula,
+  rightUpperArm,
+  rightForearm,
+  rightHand,
+  rightThigh,
+  rightPatella,
+  rightLowerLeg,
+  rightFoot,
 }: {
   headNeck?: ReactNode;
   clavicle?: ReactNode;
@@ -42,6 +55,15 @@ export function ArticulatedLimbGroups({
   patella?: ReactNode;
   lowerLeg?: ReactNode;
   foot?: ReactNode;
+  rightClavicle?: ReactNode;
+  rightScapula?: ReactNode;
+  rightUpperArm?: ReactNode;
+  rightForearm?: ReactNode;
+  rightHand?: ReactNode;
+  rightThigh?: ReactNode;
+  rightPatella?: ReactNode;
+  rightLowerLeg?: ReactNode;
+  rightFoot?: ReactNode;
 }) {
   const neckRef = useRef<THREE.Group>(null);
   const wristRef = useRef<THREE.Group>(null);
@@ -53,6 +75,15 @@ export function ArticulatedLimbGroups({
   const patellaRef = useRef<THREE.Group>(null);
   const kneeRef = useRef<THREE.Group>(null);
   const ankleRef = useRef<THREE.Group>(null);
+  const rWristRef = useRef<THREE.Group>(null);
+  const rClavicleRef = useRef<THREE.Group>(null);
+  const rScapulaRef = useRef<THREE.Group>(null);
+  const rShoulderRef = useRef<THREE.Group>(null);
+  const rElbowRef = useRef<THREE.Group>(null);
+  const rHipRef = useRef<THREE.Group>(null);
+  const rPatellaRef = useRef<THREE.Group>(null);
+  const rKneeRef = useRef<THREE.Group>(null);
+  const rAnkleRef = useRef<THREE.Group>(null);
   const shoulder = LEFT_JOINT_PIVOTS.shoulder;
   const elbow = LEFT_JOINT_PIVOTS.elbow;
   const wrist = LEFT_JOINT_PIVOTS.wrist;
@@ -60,6 +91,12 @@ export function ArticulatedLimbGroups({
   const hip = LEFT_JOINT_PIVOTS.hip;
   const knee = LEFT_JOINT_PIVOTS.knee;
   const ankle = LEFT_JOINT_PIVOTS.ankle;
+  const rShoulder = mirrorX(shoulder);
+  const rElbow = mirrorX(elbow);
+  const rWrist = mirrorX(wrist);
+  const rHip = mirrorX(hip);
+  const rKnee = mirrorX(knee);
+  const rAnkle = mirrorX(ankle);
 
   useFrame(() => {
     const neckPivot = neckRef.current;
@@ -72,10 +109,42 @@ export function ArticulatedLimbGroups({
     const patellaPivot = patellaRef.current;
     const kneePivot = kneeRef.current;
     const anklePivot = ankleRef.current;
+    const rWristPivot = rWristRef.current;
+    const rClaviclePivot = rClavicleRef.current;
+    const rScapulaPivot = rScapulaRef.current;
+    const rShoulderPivot = rShoulderRef.current;
+    const rElbowPivot = rElbowRef.current;
+    const rHipPivot = rHipRef.current;
+    const rPatellaPivot = rPatellaRef.current;
+    const rKneePivot = rKneeRef.current;
+    const rAnklePivot = rAnkleRef.current;
     if (!neckPivot || !wristPivot || !claviclePivot || !scapulaPivot || !shoulderPivot || !elbowPivot || !hipPivot || !patellaPivot || !kneePivot || !anklePivot) return;
+    if (!rWristPivot || !rClaviclePivot || !rScapulaPivot || !rShoulderPivot || !rElbowPivot || !rHipPivot || !rPatellaPivot || !rKneePivot || !rAnklePivot) return;
+    const state = useAnatomyViewerStore.getState();
     applyJointGroupTransforms(
-      { neckPivot, wristPivot, claviclePivot, scapulaPivot, shoulderPivot, elbowPivot, hipPivot, patellaPivot, kneePivot, anklePivot },
-      resolveJointAngles(useAnatomyViewerStore.getState()),
+      {
+        neckPivot,
+        wristPivot,
+        claviclePivot,
+        scapulaPivot,
+        shoulderPivot,
+        elbowPivot,
+        hipPivot,
+        patellaPivot,
+        kneePivot,
+        anklePivot,
+        rightWristPivot: rWristPivot,
+        rightClaviclePivot: rClaviclePivot,
+        rightScapulaPivot: rScapulaPivot,
+        rightShoulderPivot: rShoulderPivot,
+        rightElbowPivot: rElbowPivot,
+        rightHipPivot: rHipPivot,
+        rightPatellaPivot: rPatellaPivot,
+        rightKneePivot: rKneePivot,
+        rightAnklePivot: rAnklePivot,
+      },
+      resolveJointAngles(state),
+      state.articulationSide,
     );
   });
 
@@ -108,6 +177,33 @@ export function ArticulatedLimbGroups({
           <group position={negative(knee)}>{lowerLeg}</group>
           <group ref={ankleRef} position={subtract(ankle, knee)}>
             <group position={negative(ankle)}>{foot}</group>
+          </group>
+        </group>
+      </group>
+      <group ref={rClavicleRef} position={RIGHT_SC_PIVOT} name="right-clavicle-schematic-pivot">
+        <group position={negative(RIGHT_SC_PIVOT)}>{rightClavicle}</group>
+        <group ref={rScapulaRef} position={subtract(RIGHT_AC_PIVOT, RIGHT_SC_PIVOT)} rotation-order="ZXY">
+          <group position={negative(RIGHT_AC_PIVOT)}>{rightScapula}</group>
+          <group ref={rShoulderRef} position={subtract(rShoulder, RIGHT_AC_PIVOT)} rotation-order="ZXY" name="right-shoulder-schematic-pivot">
+            <group position={negative(rShoulder)}>{rightUpperArm}</group>
+            <group ref={rElbowRef} position={subtract(rElbow, rShoulder)}>
+              <group position={negative(rElbow)}>{rightForearm}</group>
+              <group ref={rWristRef} position={subtract(rWrist, rElbow)}>
+                <group position={negative(rWrist)}>{rightHand}</group>
+              </group>
+            </group>
+          </group>
+        </group>
+      </group>
+      <group ref={rHipRef} position={rHip} name="right-hip-schematic-pivot">
+        <group position={negative(rHip)}>{rightThigh}</group>
+        <group ref={rPatellaRef} position={subtract(RIGHT_TROCHLEA_CENTER, rHip)}>
+          <group position={negative(RIGHT_TROCHLEA_CENTER)}>{rightPatella}</group>
+        </group>
+        <group ref={rKneeRef} position={subtract(rKnee, rHip)}>
+          <group position={negative(rKnee)}>{rightLowerLeg}</group>
+          <group ref={rAnkleRef} position={subtract(rAnkle, rKnee)}>
+            <group position={negative(rAnkle)}>{rightFoot}</group>
           </group>
         </group>
       </group>

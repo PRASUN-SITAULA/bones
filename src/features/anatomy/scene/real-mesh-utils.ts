@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { applyBiomechanicsToEntry } from "@/features/anatomy/scene/biomechanics-overlay";
+import { applyBiomechanicsToEntry, biomechanicsEligibleSide } from "@/features/anatomy/scene/biomechanics-overlay";
 import { ANATOMY_SELECTION_COLOR, getStructureVisualPresentation } from "@/features/anatomy/scene/visual-presentation";
 import { resolveJointAngles } from "@/features/anatomy/stores/movement-runtime";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
@@ -57,7 +57,7 @@ export function applyRealMeshPresentation(
     && !presentation.selected
     && !hovered
     && !presentation.attachmentRole
-    && (entry.structure.id.endsWith("-left") || entry.structure.id === "sternocleidomastoid-right")
+    && biomechanicsEligibleSide(entry.structure.id, state.articulationSide)
   ) {
     applyBiomechanicsToEntry(entry, state, resolveJointAngles(state));
   }

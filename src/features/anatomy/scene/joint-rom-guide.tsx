@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { JOINT_MOVEMENTS } from "@/features/anatomy/data/mock-movements";
 import {
   LEFT_JOINT_PIVOTS,
+  mirrorX,
   transformWorldPointForSegment,
   type JointId,
   type KinematicSegment,
@@ -53,19 +54,34 @@ function arcPoints(center: Vec3, spec: RomPlaneSpec, fromDeg: number, toDeg: num
   return points;
 }
 
+function rightSegmentFor(segment: KinematicSegment | "static"): KinematicSegment | "static" {
+  if (segment.startsWith("left-")) return `right-${segment.slice("left-".length)}` as KinematicSegment;
+  return segment;
+}
+
 export function JointRomGuide() {
   const showRomGuide = useAnatomyViewerStore((state) => state.showRomGuide);
   const activeJoint = useAnatomyViewerStore((state) => state.activeJoint);
   const jointAngles = useAnatomyViewerStore((state) => state.jointAngles);
+  const articulationSide = useAnatomyViewerStore((state) => state.articulationSide);
 
   if (!showRomGuide) return null;
 
+  const mirrored = articulationSide === "right";
   const movement = JOINT_MOVEMENTS[activeJoint];
-  const spec = ROM_PLANES[activeJoint];
-  const pivot = pivotFor(activeJoint);
+  const baseSpec = ROM_PLANES[activeJoint];
+  const spec: RomPlaneSpec = mirrored
+    ? {
+      ...baseSpec,
+      pivotSegment: rightSegmentFor(baseSpec.pivotSegment),
+      zeroDir: [-baseSpec.zeroDir[0], baseSpec.zeroDir[1], baseSpec.zeroDir[2]],
+      sweepDir: [-baseSpec.sweepDir[0], baseSpec.sweepDir[1], baseSpec.sweepDir[2]],
+    }
+    : baseSpec;
+  const pivot = mirrored ? mirrorX(pivotFor(activeJoint)) : pivotFor(activeJoint);
   const center = spec.pivotSegment === "static"
     ? pivot
-    : transformWorldPointForSegment(pivot, spec.pivotSegment, jointAngles);
+    : transformWorldPointForSegment(pivot, spec.pivotSegment, jointAngles, articulationSide);
   const currentAngle = jointAngles[activeJoint];
 
   const romArc = arcPoints(center, spec, movement.minAngle, movement.maxAngle, 28);

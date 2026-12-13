@@ -24,6 +24,8 @@ import {
   Spline,
   Tag,
   Tags,
+  Target,
+  Waves,
 } from "lucide-react";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { CameraView, LabelMode, StructureType, ViewMode } from "@/features/anatomy/types/anatomy";
@@ -97,6 +99,9 @@ export function AnatomyToolbar() {
   const cycleSuperficialMuscleMode = useAnatomyViewerStore((state) => state.cycleSuperficialMuscleMode);
   const showAttachments = useAnatomyViewerStore((state) => state.showAttachments);
   const toggleShowAttachments = useAnatomyViewerStore((state) => state.toggleShowAttachments);
+  const showMuscleFibers = useAnatomyViewerStore((state) => state.showMuscleFibers);
+  const toggleShowMuscleFibers = useAnatomyViewerStore((state) => state.toggleShowMuscleFibers);
+  const focusSelectedStructure = useAnatomyViewerStore((state) => state.focusSelectedStructure);
 
   useEffect(() => {
     const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -149,7 +154,7 @@ export function AnatomyToolbar() {
 
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center px-3">
-      <div className="scientific-panel pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border px-2 py-1.5 scrollbar-thin">
+      <div className="scientific-panel pointer-events-auto flex max-w-[calc(100vw-1.5rem)] items-center gap-1 overflow-x-auto rounded-xl border px-2 py-1.5 scrollbar-thin">
         <div className="flex items-center gap-0.5">
           {cameraButtons.map((button) => (
             <ToolbarButton key={button.view} label={button.label} onClick={() => requestCameraView(button.view)}>
@@ -171,6 +176,13 @@ export function AnatomyToolbar() {
           </ToolbarButton>
           <ToolbarButton label="Reset camera" onClick={resetCamera}>
             <RotateCcw className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton
+            label={selectedIds.length > 0 ? "Frame selected structure" : "Select a structure to frame"}
+            disabled={selectedIds.length === 0}
+            onClick={focusSelectedStructure}
+          >
+            <Target className="size-3.5" aria-hidden="true" />
           </ToolbarButton>
         </div>
 
@@ -208,6 +220,9 @@ export function AnatomyToolbar() {
           </ToolbarButton>
           <ToolbarButton label={showAttachments ? "Hide 3D attachments" : "Show 3D attachments"} active={showAttachments} onClick={toggleShowAttachments}>
             <Crosshair className="size-3.5" aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton label={showMuscleFibers ? "Hide muscle fiber direction" : "Show muscle fiber direction"} active={showMuscleFibers} onClick={toggleShowMuscleFibers}>
+            <Waves className="size-3.5" aria-hidden="true" />
           </ToolbarButton>
           <ToolbarButton label="Normal view" active={viewMode === "normal"} onClick={() => chooseViewMode("normal")}>
             <Eye className="size-3.5" aria-hidden="true" />

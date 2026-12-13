@@ -14,7 +14,7 @@ import {
   smoothstep,
   type KinematicSegmentRoots,
 } from "@/features/anatomy/scene/joint-kinematics";
-import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, sideBones, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -61,7 +61,6 @@ interface PreparedBodyPartsMuscleModel {
 function skinKindFor(structureId: string): MuscleSkinKind | null {
   const parsed = parseSidedId(structureId);
   if (parsed.baseId === "sternocleidomastoid") return "neck-scm";
-  if (parsed.side !== "left") return null;
   if (parsed.baseId === "gastrocnemius") return "knee-gastrocnemius";
   if (parsed.baseId === "gracilis") return "knee-gracilis";
   if (parsed.baseId === "hamstring-tendons") return "knee-hamstring-tendons";
@@ -87,9 +86,10 @@ function skinKindFor(structureId: string): MuscleSkinKind | null {
 }
 
 function proximalElbowWeightFor(structureId: string, y: number) {
-  if (structureId === "brachioradialis-left") return smoothstep(1.68, 1.88, y);
-  if (structureId === "extensor-carpi-radialis-longus-left") return smoothstep(1.68, 1.86, y);
-  if (structureId === "extensor-carpi-radialis-brevis-left") return smoothstep(1.68, 1.83, y);
+  const baseId = parseSidedId(structureId).baseId;
+  if (baseId === "brachioradialis") return smoothstep(1.68, 1.88, y);
+  if (baseId === "extensor-carpi-radialis-longus") return smoothstep(1.68, 1.86, y);
+  if (baseId === "extensor-carpi-radialis-brevis") return smoothstep(1.68, 1.83, y);
   return smoothstep(1.68, 1.80, y);
 }
 
@@ -108,95 +108,98 @@ function meshYRange(mesh: THREE.Mesh) {
 function muscleSkinWeights(kind: MuscleSkinKind, structureId: string, mesh: THREE.Mesh) {
   const { minY, maxY } = kind === "ankle" ? meshYRange(mesh) : { minY: 0, maxY: 0 };
   const yRange = Math.max(maxY - minY, 0.0001);
+  const parsed = parseSidedId(structureId);
+  const bones = sideBones(parsed.side === "right" ? "right" : "left");
   return (point: Vec3): [RigBoneIndex, number][] => {
+    const ax = Math.abs(point[0]);
     switch (kind) {
       case "knee-gastrocnemius": {
         const w = smoothstep(-0.16, -0.42, point[1]);
-        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+        return [[bones.thigh, 1 - w], [bones.lowerLeg, w]];
       }
       case "knee-gracilis": {
         const w = smoothstep(-0.18, -0.42, point[1]);
-        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+        return [[bones.thigh, 1 - w], [bones.lowerLeg, w]];
       }
       case "knee-hamstring-tendons": {
         const w = smoothstep(-0.20, -0.40, point[1]);
-        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+        return [[bones.thigh, 1 - w], [bones.lowerLeg, w]];
       }
       case "knee-quadriceps": {
         const w = point[1] < -0.02 ? smoothstep(-0.02, -0.24, point[1]) : 0;
-        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.patella, w]];
+        return [[bones.thigh, 1 - w], [bones.patella, w]];
       }
       case "shoulder-deltoid": {
         const w = smoothstep(2.68, 2.32, point[1]);
-        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+        return [[bones.scapula, 1 - w], [bones.humerus, w]];
       }
       case "shoulder-rotator-cuff": {
-        const w = smoothstep(0.445, 0.545, point[0]);
-        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+        const w = smoothstep(0.445, 0.545, ax);
+        return [[bones.scapula, 1 - w], [bones.humerus, w]];
       }
       case "shoulder-biceps-tendon": {
         const w = smoothstep(2.66, 2.46, point[1]);
-        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+        return [[bones.scapula, 1 - w], [bones.humerus, w]];
       }
       case "shoulder-pectoralis": {
-        const w = smoothstep(0.30, 0.52, point[0]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.humerus, w]];
+        const w = smoothstep(0.30, 0.52, ax);
+        return [[RIG_BONE.root, 1 - w], [bones.humerus, w]];
       }
       case "shoulder-trapezius": {
-        const w = smoothstep(0.18, 0.44, point[0]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.scapula, w]];
+        const w = smoothstep(0.18, 0.44, ax);
+        return [[RIG_BONE.root, 1 - w], [bones.scapula, w]];
       }
       case "shoulder-serratus": {
         const w = smoothstep(-0.12, -0.28, point[2]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.scapula, w]];
+        return [[RIG_BONE.root, 1 - w], [bones.scapula, w]];
       }
       case "arm-biceps": {
         const wScap = smoothstep(2.46, 2.66, point[1]);
         const wFore = smoothstep(1.94, 1.68, point[1]);
         const wHum = Math.max(0, 1 - wScap - wFore);
-        return [[RIG_BONE.scapula, wScap], [RIG_BONE.humerus, wHum], [RIG_BONE.forearm, wFore]];
+        return [[bones.scapula, wScap], [bones.humerus, wHum], [bones.forearm, wFore]];
       }
       case "arm-triceps": {
-        const wScap = smoothstep(0.50, 0.43, point[0]) * smoothstep(2.42, 2.58, point[1]);
+        const wScap = smoothstep(0.50, 0.43, ax) * smoothstep(2.42, 2.58, point[1]);
         const wFore = smoothstep(1.92, 1.76, point[1]);
         const wHum = Math.max(0, 1 - wScap - wFore);
-        return [[RIG_BONE.scapula, wScap], [RIG_BONE.humerus, wHum], [RIG_BONE.forearm, wFore]];
+        return [[bones.scapula, wScap], [bones.humerus, wHum], [bones.forearm, wFore]];
       }
       case "forearm-elbow-proximal": {
         const wHum = proximalElbowWeightFor(structureId, point[1]);
         const wHand = smoothstep(1.14, 0.96, point[1]);
         const wFore = Math.max(0, 1 - wHum - wHand);
-        return [[RIG_BONE.humerus, wHum], [RIG_BONE.forearm, wFore], [RIG_BONE.hand, wHand]];
+        return [[bones.humerus, wHum], [bones.forearm, wFore], [bones.hand, wHand]];
       }
       case "forearm-wrist-distal": {
         const w = smoothstep(1.14, 0.96, point[1]);
-        return [[RIG_BONE.forearm, 1 - w], [RIG_BONE.hand, w]];
+        return [[bones.forearm, 1 - w], [bones.hand, w]];
       }
       case "cuff-deep": {
-        const w = smoothstep(0.42, 0.54, point[0]);
-        return [[RIG_BONE.scapula, 1 - w], [RIG_BONE.humerus, w]];
+        const w = smoothstep(0.42, 0.54, ax);
+        return [[bones.scapula, 1 - w], [bones.humerus, w]];
       }
       case "pectoralis-minor": {
         const w = smoothstep(2.42, 2.68, point[1]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.scapula, w]];
+        return [[RIG_BONE.root, 1 - w], [bones.scapula, w]];
       }
       case "iliopsoas": {
         const w = smoothstep(1.22, 0.90, point[1]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
+        return [[RIG_BONE.root, 1 - w], [bones.thigh, w]];
       }
       case "piriformis": {
-        const w = smoothstep(0.18, 0.36, point[0]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
+        const w = smoothstep(0.18, 0.36, ax);
+        return [[RIG_BONE.root, 1 - w], [bones.thigh, w]];
       }
       case "sartorius": {
         const wRoot = smoothstep(1.10, 1.32, point[1]);
         const wLow = smoothstep(-0.20, -0.44, point[1]);
         const wThigh = Math.max(0, 1 - wRoot - wLow);
-        return [[RIG_BONE.root, wRoot], [RIG_BONE.thigh, wThigh], [RIG_BONE.lowerLeg, wLow]];
+        return [[RIG_BONE.root, wRoot], [bones.thigh, wThigh], [bones.lowerLeg, wLow]];
       }
       case "tensor-fasciae-latae": {
         const w = smoothstep(1.22, 0.96, point[1]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
+        return [[RIG_BONE.root, 1 - w], [bones.thigh, w]];
       }
       case "neck-scm": {
         const w = smoothstep(2.74, 3.08, point[1]);
@@ -205,7 +208,7 @@ function muscleSkinWeights(kind: MuscleSkinKind, structureId: string, mesh: THRE
       default: {
         const longitudinal = Math.max(0, Math.min(1, (maxY - point[1]) / yRange));
         const w = smoothstep(0.55, 0.98, longitudinal);
-        return [[RIG_BONE.lowerLeg, 1 - w], [RIG_BONE.foot, w]];
+        return [[bones.lowerLeg, 1 - w], [bones.foot, w]];
       }
     }
   };
@@ -267,8 +270,8 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    applyJointGroupTransforms(prepared.roots, angles);
-    applyAnatomicalRigPose(prepared.rig, angles);
+    applyJointGroupTransforms(prepared.roots, angles, state.articulationSide);
+    applyAnatomicalRigPose(prepared.rig, angles, state.articulationSide);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
     }
@@ -309,6 +312,8 @@ export function BodyParts3DMuscleModel({ onReady }: { onReady: (loaded: boolean)
         <primitive object={prepared.roots.neckPivot} {...interactionProps} />
         <primitive object={prepared.roots.claviclePivot} {...interactionProps} />
         <primitive object={prepared.roots.hipPivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightClaviclePivot} {...interactionProps} />
+        <primitive object={prepared.roots.rightHipPivot} {...interactionProps} />
         <primitive object={prepared.skinnedRoot} {...interactionProps} />
       </group>
     </Bvh>

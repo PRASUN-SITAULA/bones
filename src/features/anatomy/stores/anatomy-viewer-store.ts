@@ -1,11 +1,12 @@
 import { create } from "zustand";
 import { anchorForStructure } from "@/features/anatomy/data/bodyparts3d-asset";
 import { JOINT_MOVEMENTS, LEARNING_TOURS, learningTourById, type LearningTourId } from "@/features/anatomy/data/mock-movements";
-import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
+import { segmentForStructureId, transformWorldPointForSegment, type JointId } from "@/features/anatomy/scene/joint-kinematics";
 import { regionById } from "@/features/anatomy/data/mock-regions";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { movementRuntime } from "@/features/anatomy/stores/movement-runtime";
 import type {
+  ArticulationSide,
   CameraControlMode,
   CameraRequest,
   CameraView,
@@ -34,6 +35,16 @@ function readStoredStringArray(key: string): string[] {
 function writeStoredStringArray(key: string, value: string[]) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(key, JSON.stringify(value));
+}
+
+function readStoredTheme(): "dark" | "light" {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const value = window.localStorage.getItem("bones-theme");
+    return value === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
 }
 
 const initialJointAngles = (): Record<JointId, number> => ({
@@ -87,6 +98,10 @@ interface AnatomyViewerState {
   showAttachments: boolean;
   showBiomechanics: boolean;
   showRomGuide: boolean;
+  articulationSide: ArticulationSide;
+  musclePeel: number;
+  showMuscleFibers: boolean;
+  theme: "dark" | "light";
   labelMode: LabelMode;
   viewMode: ViewMode;
   cameraRequest: CameraRequest | null;
@@ -122,7 +137,12 @@ interface AnatomyViewerState {
   setShowAttachments: (enabled: boolean) => void;
   toggleShowAttachments: () => void;
   toggleShowBiomechanics: () => void;
+  setArticulationSide: (side: ArticulationSide) => void;
+  setMusclePeel: (peel: number) => void;
   toggleShowRomGuide: () => void;
+  toggleShowMuscleFibers: () => void;
+  toggleTheme: () => void;
+  focusSelectedStructure: () => void;
 
   showAllLayers: () => void;
   setLabelMode: (mode: LabelMode) => void;
@@ -167,6 +187,35 @@ function cameraFocusRequest(
   };
 }
 
+
+function attachmentFocusFor(
+  structure: { type: string; attachmentPoints?: { position: Vec3; structureId: string }[] },
+  jointAngles: Record<JointId, number>,
+  articulationSide: ArticulationSide,
+): { target: Vec3; distance: number } | null {
+  if (structure.type !== "ligament" && structure.type !== "tendon") return null;
+  const points = structure.attachmentPoints;
+  if (!points || points.length < 2) return null;
+  const worldPoints = points.map((point) =>
+    transformWorldPointForSegment(point.position, segmentForStructureId(point.structureId), jointAngles, articulationSide));
+  const midpoint: Vec3 = [0, 0, 0];
+  for (const point of worldPoints) {
+    midpoint[0] += point[0] / worldPoints.length;
+    midpoint[1] += point[1] / worldPoints.length;
+    midpoint[2] += point[2] / worldPoints.length;
+  }
+  let maxSpan = 0;
+  for (let a = 0; a < worldPoints.length; a += 1) {
+    for (let b = a + 1; b < worldPoints.length; b += 1) {
+      maxSpan = Math.max(maxSpan, Math.hypot(
+        worldPoints[a][0] - worldPoints[b][0],
+        worldPoints[a][1] - worldPoints[b][1],
+        worldPoints[a][2] - worldPoints[b][2],
+      ));
+    }
+  }
+  return { target: midpoint, distance: Math.max(1.05, Math.min(2.6, maxSpan * 3.0)) };
+}
 
 function structureBelongsToRegion(structure: { treePath: string[] }, regionId: string): boolean {
   const region = regionById.get(regionId);
@@ -217,6 +266,10 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
   showAttachments: false,
   showBiomechanics: true,
   showRomGuide: true,
+  articulationSide: "left",
+  musclePeel: 0,
+  showMuscleFibers: false,
+  theme: readStoredTheme(),
   labelMode: "selected",
   viewMode: "normal",
   cameraRequest: null,
@@ -247,8 +300,15 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
           : [...state.selectedIds, id]
         : [id];
       const structure = structureById.get(id);
+      const attachmentFocus = structure
+        ? attachmentFocusFor(structure, state.jointAngles, state.articulationSide)
+        : null;
       const cameraRequest = options.focus && structure
-        ? cameraFocusRequest(state.cameraRequest, anchorForStructure(structure), structure.focusDistance)
+        ? cameraFocusRequest(
+          state.cameraRequest,
+          attachmentFocus?.target ?? anchorForStructure(structure),
+          attachmentFocus?.distance ?? structure.focusDistance,
+        )
         : state.cameraRequest;
       const activeRegionId = structure && !structureBelongsToRegion(structure, state.activeRegionId)
         ? "full-body"
@@ -335,7 +395,51 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
 
   toggleShowBiomechanics: () => set((state) => ({ showBiomechanics: !state.showBiomechanics })),
 
+  setArticulationSide: (side) => {
+    movementRuntime.side = side;
+    set({ articulationSide: side });
+  },
+
+  setMusclePeel: (peel) => {
+    const clamped = Math.max(0, Math.min(1, peel));
+    set((state) => ({
+      musclePeel: clamped,
+      layerVisibility: clamped > 0 && !state.layerVisibility.muscle ? { ...state.layerVisibility, muscle: true } : state.layerVisibility,
+    }));
+  },
+
   toggleShowRomGuide: () => set((state) => ({ showRomGuide: !state.showRomGuide })),
+
+  toggleShowMuscleFibers: () => set((state) => ({ showMuscleFibers: !state.showMuscleFibers })),
+
+  toggleTheme: () => {
+    const next = get().theme === "dark" ? "light" : "dark";
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("bones-theme", next);
+      } catch {
+        // storage unavailable
+      }
+      document.documentElement.classList.toggle("dark", next === "dark");
+    }
+    set({ theme: next });
+  },
+
+  focusSelectedStructure: () => {
+    const state = get();
+    const firstSelected = state.selectedIds[0];
+    if (!firstSelected) return;
+    const structure = structureById.get(firstSelected);
+    if (!structure) return;
+    const attachmentFocus = attachmentFocusFor(structure, state.jointAngles, state.articulationSide);
+    set((current) => ({
+      cameraRequest: cameraFocusRequest(
+        current.cameraRequest,
+        attachmentFocus?.target ?? anchorForStructure(structure),
+        attachmentFocus?.distance ?? structure.focusDistance,
+      ),
+    }));
+  },
 
   showAllLayers: () =>
     set({
@@ -345,6 +449,7 @@ export const useAnatomyViewerStore = create<AnatomyViewerState>()((set, get) => 
       viewMode: "normal",
       muscleLayerVisibility: { superficial: true, deep: true },
       superficialMuscleMode: "solid",
+      musclePeel: 0,
     }),
 
   setLabelMode: (mode) => set({ labelMode: mode }),

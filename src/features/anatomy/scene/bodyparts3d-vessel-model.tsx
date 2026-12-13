@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { BODYPARTS3D_VESSELS_URL, vesselRoleForId } from "@/features/anatomy/data/bodyparts3d-asset";
 import { structureById } from "@/features/anatomy/data/mock-structures";
 import { smoothstep } from "@/features/anatomy/scene/joint-kinematics";
-import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
+import { applyAnatomicalRigPose, buildSkinnedMesh, createAnatomicalRig, RIG_BONE, sideBones, type AnatomicalRig, type RigBoneIndex } from "@/features/anatomy/scene/anatomical-rig";
 import { applyBiomechanicsOverlayToEntries, biomechanicsAnglesChanged, createOverlayAngleTracker } from "@/features/anatomy/scene/biomechanics-overlay";
 import {
   anatomyIdFromObject,
@@ -20,40 +20,44 @@ import type { Vec3 } from "@/features/anatomy/types/anatomy";
 type VesselSkinFn = (point: Vec3) => [RigBoneIndex, number][];
 
 function vesselSkinFor(structureId: string): VesselSkinFn | null {
-  switch (structureId) {
-    case "subclavian-artery-left":
-    case "subclavian-vein-left":
+  if (!structureId.endsWith("-left") && !structureId.endsWith("-right")) return null;
+  const isRight = structureId.endsWith("-right");
+  const baseKey = isRight ? structureId.slice(0, -"-right".length) : structureId.slice(0, -"-left".length);
+  const bones = sideBones(isRight ? "right" : "left");
+  switch (baseKey) {
+    case "subclavian-artery":
+    case "subclavian-vein":
       return (point) => {
-        const w = smoothstep(0.18, 0.42, point[0]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.clavicle, w]];
+        const w = smoothstep(0.18, 0.42, Math.abs(point[0]));
+        return [[RIG_BONE.root, 1 - w], [bones.clavicle, w]];
       };
-    case "axillary-artery-left":
+    case "axillary-artery":
       return (point) => {
-        const w = smoothstep(0.42, 0.56, point[0]);
-        return [[RIG_BONE.clavicle, 1 - w], [RIG_BONE.humerus, w]];
+        const w = smoothstep(0.42, 0.56, Math.abs(point[0]));
+        return [[bones.clavicle, 1 - w], [bones.humerus, w]];
       };
-    case "brachial-artery-left":
-    case "brachial-vein-left":
+    case "brachial-artery":
+    case "brachial-vein":
       return (point) => {
         const w = smoothstep(1.94, 1.68, point[1]);
-        return [[RIG_BONE.humerus, 1 - w], [RIG_BONE.forearm, w]];
+        return [[bones.humerus, 1 - w], [bones.forearm, w]];
       };
-    case "radial-artery-left":
-    case "ulnar-artery-left":
+    case "radial-artery":
+    case "ulnar-artery":
       return (point) => {
         const w = smoothstep(1.14, 0.96, point[1]);
-        return [[RIG_BONE.forearm, 1 - w], [RIG_BONE.hand, w]];
+        return [[bones.forearm, 1 - w], [bones.hand, w]];
       };
-    case "femoral-artery-left":
-    case "femoral-vein-left":
+    case "femoral-artery":
+    case "femoral-vein":
       return (point) => {
         const w = smoothstep(1.18, 0.88, point[1]);
-        return [[RIG_BONE.root, 1 - w], [RIG_BONE.thigh, w]];
+        return [[RIG_BONE.root, 1 - w], [bones.thigh, w]];
       };
-    case "popliteal-artery-left":
+    case "popliteal-artery":
       return (point) => {
         const w = smoothstep(-0.18, -0.44, point[1]);
-        return [[RIG_BONE.thigh, 1 - w], [RIG_BONE.lowerLeg, w]];
+        return [[bones.thigh, 1 - w], [bones.lowerLeg, w]];
       };
     default:
       return null;
@@ -129,7 +133,7 @@ export function BodyParts3DVesselModel({ onReady }: { onReady: (loaded: boolean)
   useFrame(() => {
     const state = useAnatomyViewerStore.getState();
     const angles = resolveJointAngles(state);
-    applyAnatomicalRigPose(prepared.rig, angles);
+    applyAnatomicalRigPose(prepared.rig, angles, state.articulationSide);
     if (biomechanicsAnglesChanged(overlayAnglesRef.current, angles)) {
       applyBiomechanicsOverlayToEntries(prepared.entries, state, applyRealMeshPresentation);
     }

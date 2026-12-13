@@ -1,4 +1,5 @@
 import type { JointId } from "@/features/anatomy/scene/joint-kinematics";
+import type { ArticulationSide } from "@/features/anatomy/types/anatomy";
 
 const initialAngles = (): Record<JointId, number> => ({
   knee: 0,
@@ -15,6 +16,7 @@ const initialAngles = (): Record<JointId, number> => ({
 export const movementRuntime = {
   angle: 0,
   angles: initialAngles(),
+  side: "left" as ArticulationSide,
 };
 
 export function resolveJointAngles(state: {

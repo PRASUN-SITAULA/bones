@@ -4,6 +4,7 @@ import { getClinicalNotes, getJointPrimeMovers, getMovementBehaviorNote } from "
 import { getConnectiveTissueStrain, getMuscleActivation } from "@/features/anatomy/scene/biomechanics-overlay";
 import { parseSidedId } from "@/features/anatomy/scene/visual-specs";
 import { STRUCTURE_TYPE_COLORS, structureById } from "@/features/anatomy/data/mock-structures";
+import { getMuscleFiberSpec } from "@/features/anatomy/data/muscle-fibers";
 import { AttachmentView } from "@/features/anatomy/components/attachment-view";
 import { useAnatomyViewerStore } from "@/features/anatomy/stores/anatomy-viewer-store";
 import type { AnatomicalStructure } from "@/features/anatomy/types/anatomy";
@@ -98,6 +99,8 @@ function OverviewTab({ structure }: { structure: AnatomicalStructure }) {
 
 function FunctionTab({ structure }: { structure: AnatomicalStructure }) {
   const jointAngles = useAnatomyViewerStore((state) => state.jointAngles);
+  const showMuscleFibers = useAnatomyViewerStore((state) => state.showMuscleFibers);
+  const toggleShowMuscleFibers = useAnatomyViewerStore((state) => state.toggleShowMuscleFibers);
   const selectStructure = useAnatomyViewerStore((state) => state.selectStructure);
   const setActiveJoint = useAnatomyViewerStore((state) => state.setActiveJoint);
   const baseId = parseSidedId(structure.id).baseId;
@@ -105,6 +108,7 @@ function FunctionTab({ structure }: { structure: AnatomicalStructure }) {
   const behaviorNote = getMovementBehaviorNote(baseId);
   const isLeftMuscle = structure.type === "muscle" && (structure.id.endsWith("-left") || structure.id === "sternocleidomastoid-right");
   const isLeftConnective = (structure.type === "ligament" || structure.type === "tendon") && structure.id.endsWith("-left");
+  const fiberSpec = structure.type === "muscle" ? getMuscleFiberSpec(structure.id) : null;
   const activation = isLeftMuscle ? getMuscleActivation(structure.id, jointAngles) : null;
   const strain = isLeftConnective ? getConnectiveTissueStrain(structure.id, jointAngles) : null;
   const showLiveState = Boolean(activation || strain || behaviorNote || primeMovers);
@@ -151,6 +155,24 @@ function FunctionTab({ structure }: { structure: AnatomicalStructure }) {
                 Open in Movement
               </button>
             ) : null}
+          </div>
+        </DetailSection>
+      ) : null}
+      {fiberSpec ? (
+        <DetailSection title="Fiber architecture">
+          <div className="space-y-1.5">
+            <div className="text-xs text-foreground">
+              <span className="capitalize">{fiberSpec.architecture}</span>
+              {fiberSpec.pennationDeg > 0 ? ` · ~${fiberSpec.pennationDeg}° pennation` : " · longitudinal fibers"}
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">{fiberSpec.summary}</p>
+            <button
+              type="button"
+              className="cursor-pointer rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[11px] text-primary transition-colors hover:bg-primary/20"
+              onClick={toggleShowMuscleFibers}
+            >
+              {showMuscleFibers ? "Hide 3D fibers" : "Show 3D fibers"}
+            </button>
           </div>
         </DetailSection>
       ) : null}

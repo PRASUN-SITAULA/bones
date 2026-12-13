@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Vec3 } from "@/features/anatomy/types/anatomy";
+import type { ArticulationSide, Vec3 } from "@/features/anatomy/types/anatomy";
 
 export type JointId = "knee" | "shoulder" | "shoulder-flexion" | "elbow" | "wrist" | "hip" | "hip-abduction" | "ankle" | "neck";
 export type KinematicSegment =
@@ -13,7 +13,32 @@ export type KinematicSegment =
   | "left-lower-leg"
   | "left-foot"
   | "left-hand"
+  | "right-clavicle"
+  | "right-scapula"
+  | "right-upper-arm"
+  | "right-forearm"
+  | "right-thigh"
+  | "right-patella"
+  | "right-lower-leg"
+  | "right-foot"
+  | "right-hand"
   | "head-neck";
+
+export function mirrorX(point: Vec3): Vec3 {
+  return [-point[0], point[1], point[2]];
+}
+
+export const RIGHT_SC_PIVOT: Vec3 = [-0.045, 2.690, 0.095];
+export const RIGHT_AC_PIVOT: Vec3 = [-0.445, 2.725, -0.145];
+export const RIGHT_TROCHLEA_CENTER: Vec3 = [-0.263, -0.282, -0.106];
+
+export function mirrorPivot(point: Vec3): Vec3 {
+  return mirrorX(point);
+}
+
+export function rightJointPivot(joint: JointId): Vec3 {
+  return mirrorX(LEFT_JOINT_PIVOTS[joint]);
+}
 
 export const LEFT_JOINT_PIVOTS: Record<JointId, Vec3> = {
   shoulder: [0.534, 2.645, -0.102],
@@ -176,7 +201,30 @@ export function inverseElbowPoint(point: Vec3, weight: number, angleDeg: number)
   return rotateZ(unFlexed, pivot, -e.carryingConvergenceZ * weight);
 }
 
-export function transformWorldPointForSegment(point: Vec3, segment: KinematicSegment, angles: Record<JointId, number>): Vec3 {
+const RIGHT_TO_LEFT_SEGMENT: Partial<Record<KinematicSegment, KinematicSegment>> = {
+  "right-clavicle": "left-clavicle",
+  "right-scapula": "left-scapula",
+  "right-upper-arm": "left-upper-arm",
+  "right-forearm": "left-forearm",
+  "right-thigh": "left-thigh",
+  "right-patella": "left-patella",
+  "right-lower-leg": "left-lower-leg",
+  "right-foot": "left-foot",
+  "right-hand": "left-hand",
+};
+
+export function transformWorldPointForSegment(
+  point: Vec3,
+  segment: KinematicSegment,
+  angles: Record<JointId, number>,
+  side: ArticulationSide = "left",
+): Vec3 {
+  const leftEquivalent = RIGHT_TO_LEFT_SEGMENT[segment];
+  if (leftEquivalent) {
+    if (side === "left") return point;
+    return mirrorX(transformWorldPointForSegment(mirrorX(point), leftEquivalent, angles, "left"));
+  }
+  if (segment.startsWith("left-") && side === "right") return point;
   switch (segment) {
     case "left-clavicle":
       return rotateZ(point, LEFT_SC_PIVOT, computeShoulderKinematics(angles.shoulder, angles["shoulder-flexion"]).clavicleElevationRad);
@@ -218,31 +266,60 @@ export function transformHipPoint(point: Vec3, angles: Record<JointId, number>):
 
 export function segmentForStructureId(structureId: string): KinematicSegment {
   if (["skull", "mandible", "cervical-vertebrae"].includes(structureId)) return "head-neck";
-  if (!structureId.endsWith("-left")) return "static";
-  const baseId = structureId.slice(0, -"-left".length);
-  if (baseId === "clavicle") return "left-clavicle";
-  if (["scapula", "coracoclavicular-ligament", "shoulder-joint", "glenohumeral-ligaments", "deltoid", "rotator-cuff", "biceps-tendon"].includes(baseId)) return "left-scapula";
-  if (["humerus", "elbow-joint", "biceps-muscle", "triceps-brachii"].includes(baseId)) return "left-upper-arm";
-  if (["radius", "ulna", "flexor-carpi-radialis", "flexor-digitorum-superficialis", "flexor-digitorum-profundus", "brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-digitorum", "extensor-carpi-ulnaris"].includes(baseId)) return "left-forearm";
-  if (["hand-bones", "thenar-muscles", "hypothenar-muscles", "hand-lumbricals", "hand-interossei"].includes(baseId)) return "left-hand";
-  if (["femur", "hip-joint", "knee-joint", "rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius", "biceps-femoris", "semitendinosus", "semimembranosus", "adductor-longus", "adductor-brevis", "adductor-magnus", "gracilis", "acl", "pcl", "mcl", "lcl", "quadriceps-tendon", "patellar-ligament", "hamstring-tendons", "gastrocnemius"].includes(baseId)) return "left-thigh";
-  if (baseId === "patella") return "left-patella";
-  if (["tibia", "fibula", "meniscus", "soleus", "tibialis-anterior", "achilles"].includes(baseId)) return "left-lower-leg";
-  if (["talus", "calcaneus", "foot-bones", "deltoid-ligament", "atfl", "cfl", "ptfl", "ankle-joint", "abductor-hallucis", "flexor-digitorum-brevis", "abductor-digiti-minimi-foot", "hallucis-deep-muscles", "foot-lumbricals-interossei"].includes(baseId)) return "left-foot";
+  const isLeft = structureId.endsWith("-left");
+  const isRight = structureId.endsWith("-right");
+  if (!isLeft && !isRight) return "static";
+  const baseId = structureId.slice(0, isLeft ? -"-left".length : -"-right".length);
+  const prefix = isLeft ? "left" : "right";
+  if (baseId === "clavicle") return `${prefix}-clavicle`;
+  if (["scapula", "coracoclavicular-ligament", "shoulder-joint", "glenohumeral-ligaments", "deltoid", "rotator-cuff", "biceps-tendon"].includes(baseId)) return `${prefix}-scapula`;
+  if (["humerus", "elbow-joint", "biceps-muscle", "triceps-brachii"].includes(baseId)) return `${prefix}-upper-arm`;
+  if (["radius", "ulna", "flexor-carpi-radialis", "flexor-digitorum-superficialis", "flexor-digitorum-profundus", "brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-digitorum", "extensor-carpi-ulnaris"].includes(baseId)) return `${prefix}-forearm`;
+  if (["hand-bones", "thenar-muscles", "hypothenar-muscles", "hand-lumbricals", "hand-interossei"].includes(baseId)) return `${prefix}-hand`;
+  if (["femur", "hip-joint", "knee-joint", "rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius", "biceps-femoris", "semitendinosus", "semimembranosus", "adductor-longus", "adductor-brevis", "adductor-magnus", "gracilis", "acl", "pcl", "mcl", "lcl", "quadriceps-tendon", "patellar-ligament", "hamstring-tendons", "gastrocnemius"].includes(baseId)) return `${prefix}-thigh`;
+  if (baseId === "patella") return `${prefix}-patella`;
+  if (["tibia", "fibula", "meniscus", "soleus", "tibialis-anterior", "achilles"].includes(baseId)) return `${prefix}-lower-leg`;
+  if (["talus", "calcaneus", "foot-bones", "deltoid-ligament", "atfl", "cfl", "ptfl", "ankle-joint", "abductor-hallucis", "flexor-digitorum-brevis", "abductor-digiti-minimi-foot", "hallucis-deep-muscles", "foot-lumbricals-interossei"].includes(baseId)) return `${prefix}-foot`;
   return "static";
 }
 
-export interface KinematicPivotGroups {
-  neckPivot: THREE.Group;
-  wristPivot: THREE.Group;
+export interface LimbPivotGroups {
   claviclePivot: THREE.Group;
   scapulaPivot: THREE.Group;
   shoulderPivot: THREE.Group;
   elbowPivot: THREE.Group;
+  wristPivot: THREE.Group;
   hipPivot: THREE.Group;
   patellaPivot: THREE.Group;
   kneePivot: THREE.Group;
   anklePivot: THREE.Group;
+}
+
+export interface KinematicPivotGroups extends LimbPivotGroups {
+  neckPivot: THREE.Group;
+  rightClaviclePivot: THREE.Group;
+  rightScapulaPivot: THREE.Group;
+  rightShoulderPivot: THREE.Group;
+  rightElbowPivot: THREE.Group;
+  rightWristPivot: THREE.Group;
+  rightHipPivot: THREE.Group;
+  rightPatellaPivot: THREE.Group;
+  rightKneePivot: THREE.Group;
+  rightAnklePivot: THREE.Group;
+}
+
+export function rightLimbPivots(roots: KinematicPivotGroups): LimbPivotGroups {
+  return {
+    claviclePivot: roots.rightClaviclePivot,
+    scapulaPivot: roots.rightScapulaPivot,
+    shoulderPivot: roots.rightShoulderPivot,
+    elbowPivot: roots.rightElbowPivot,
+    wristPivot: roots.rightWristPivot,
+    hipPivot: roots.rightHipPivot,
+    patellaPivot: roots.rightPatellaPivot,
+    kneePivot: roots.rightKneePivot,
+    anklePivot: roots.rightAnklePivot,
+  };
 }
 
 export interface KinematicSegmentRoots extends KinematicPivotGroups {
@@ -257,6 +334,15 @@ export interface KinematicSegmentRoots extends KinematicPivotGroups {
   patellaRoot: THREE.Group;
   lowerLegRoot: THREE.Group;
   footRoot: THREE.Group;
+  rightClavicleRoot: THREE.Group;
+  rightScapulaRoot: THREE.Group;
+  rightUpperArmRoot: THREE.Group;
+  rightForearmRoot: THREE.Group;
+  rightHandRoot: THREE.Group;
+  rightThighRoot: THREE.Group;
+  rightPatellaRoot: THREE.Group;
+  rightLowerLegRoot: THREE.Group;
+  rightFootRoot: THREE.Group;
 }
 
 function namedGroup(name: string, position: Vec3 = [0, 0, 0]) {
@@ -326,6 +412,51 @@ export function createSegmentRoots(): KinematicSegmentRoots {
   const footRoot = namedGroup("left-foot-root", negativeVec3(ankle));
   anklePivot.add(footRoot);
 
+  const rShoulder = mirrorX(shoulder);
+  const rElbow = mirrorX(elbow);
+  const rWrist = mirrorX(wrist);
+  const rHip = mirrorX(hip);
+  const rKnee = mirrorX(knee);
+  const rAnkle = mirrorX(ankle);
+
+  const rightClaviclePivot = namedGroup("right-clavicle-pivot", RIGHT_SC_PIVOT);
+  const rightClavicleRoot = namedGroup("right-clavicle-root", negativeVec3(RIGHT_SC_PIVOT));
+  rightClaviclePivot.add(rightClavicleRoot);
+  const rightScapulaPivot = namedGroup("right-scapula-pivot", subtractVec3(RIGHT_AC_PIVOT, RIGHT_SC_PIVOT));
+  rightScapulaPivot.rotation.order = "ZXY";
+  rightClaviclePivot.add(rightScapulaPivot);
+  const rightScapulaRoot = namedGroup("right-scapula-root", negativeVec3(RIGHT_AC_PIVOT));
+  rightScapulaPivot.add(rightScapulaRoot);
+  const rightShoulderPivot = namedGroup("right-shoulder-pivot", subtractVec3(rShoulder, RIGHT_AC_PIVOT));
+  rightShoulderPivot.rotation.order = "ZXY";
+  rightScapulaPivot.add(rightShoulderPivot);
+  const rightUpperArmRoot = namedGroup("right-upper-arm-root", negativeVec3(rShoulder));
+  rightShoulderPivot.add(rightUpperArmRoot);
+  const rightElbowPivot = namedGroup("right-elbow-pivot", subtractVec3(rElbow, rShoulder));
+  rightShoulderPivot.add(rightElbowPivot);
+  const rightForearmRoot = namedGroup("right-forearm-root", negativeVec3(rElbow));
+  rightElbowPivot.add(rightForearmRoot);
+  const rightWristPivot = namedGroup("right-wrist-pivot", subtractVec3(rWrist, rElbow));
+  rightElbowPivot.add(rightWristPivot);
+  const rightHandRoot = namedGroup("right-hand-root", negativeVec3(rWrist));
+  rightWristPivot.add(rightHandRoot);
+
+  const rightHipPivot = namedGroup("right-hip-pivot", rHip);
+  const rightThighRoot = namedGroup("right-thigh-root", negativeVec3(rHip));
+  rightHipPivot.add(rightThighRoot);
+  const rightPatellaPivot = namedGroup("right-patella-pivot", subtractVec3(RIGHT_TROCHLEA_CENTER, rHip));
+  rightHipPivot.add(rightPatellaPivot);
+  const rightPatellaRoot = namedGroup("right-patella-root", negativeVec3(RIGHT_TROCHLEA_CENTER));
+  rightPatellaPivot.add(rightPatellaRoot);
+  const rightKneePivot = namedGroup("right-knee-pivot", subtractVec3(rKnee, rHip));
+  rightHipPivot.add(rightKneePivot);
+  const rightLowerLegRoot = namedGroup("right-lower-leg-root", negativeVec3(rKnee));
+  rightKneePivot.add(rightLowerLegRoot);
+  const rightAnklePivot = namedGroup("right-ankle-pivot", subtractVec3(rAnkle, rKnee));
+  rightKneePivot.add(rightAnklePivot);
+  const rightFootRoot = namedGroup("right-foot-root", negativeVec3(rAnkle));
+  rightAnklePivot.add(rightFootRoot);
+
   return {
     staticRoot,
     neckPivot,
@@ -348,6 +479,24 @@ export function createSegmentRoots(): KinematicSegmentRoots {
     lowerLegRoot,
     anklePivot,
     footRoot,
+    rightClaviclePivot,
+    rightClavicleRoot,
+    rightScapulaPivot,
+    rightScapulaRoot,
+    rightShoulderPivot,
+    rightUpperArmRoot,
+    rightElbowPivot,
+    rightForearmRoot,
+    rightWristPivot,
+    rightHandRoot,
+    rightHipPivot,
+    rightThighRoot,
+    rightPatellaPivot,
+    rightPatellaRoot,
+    rightKneePivot,
+    rightLowerLegRoot,
+    rightAnklePivot,
+    rightFootRoot,
   };
 }
 
@@ -362,44 +511,75 @@ export function segmentRootFor(roots: KinematicSegmentRoots, segment: KinematicS
     case "left-lower-leg": return roots.lowerLegRoot;
     case "left-foot": return roots.footRoot;
     case "left-hand": return roots.handRoot;
+    case "right-clavicle": return roots.rightClavicleRoot;
+    case "right-scapula": return roots.rightScapulaRoot;
+    case "right-upper-arm": return roots.rightUpperArmRoot;
+    case "right-forearm": return roots.rightForearmRoot;
+    case "right-hand": return roots.rightHandRoot;
+    case "right-thigh": return roots.rightThighRoot;
+    case "right-patella": return roots.rightPatellaRoot;
+    case "right-lower-leg": return roots.rightLowerLegRoot;
+    case "right-foot": return roots.rightFootRoot;
     case "head-neck": return roots.headNeckRoot;
     default: return roots.staticRoot;
   }
 }
 
-export function applyJointGroupTransforms(roots: KinematicPivotGroups, angles: Record<JointId, number>) {
+const ZERO_JOINT_ANGLES: Record<JointId, number> = { knee: 0, shoulder: 0, "shoulder-flexion": 0, elbow: 0, wrist: 0, hip: 0, "hip-abduction": 0, ankle: 0, neck: 0 };
+
+export function applyLimbGroupTransforms(
+  pivots: LimbPivotGroups,
+  angles: Record<JointId, number>,
+  mirrorSign: 1 | -1,
+  trochleaCenter: Vec3,
+  hipPivotPosition: Vec3,
+  kneePivotPosition: Vec3,
+) {
   const knee = computeKneeKinematics(angles.knee);
   const shoulder = computeShoulderKinematics(angles.shoulder, angles["shoulder-flexion"]);
   const elbow = computeElbowKinematics(angles.elbow);
-  const hip = LEFT_JOINT_PIVOTS.hip;
-  const kneePivot = LEFT_JOINT_PIVOTS.knee;
 
-  roots.claviclePivot.rotation.z = shoulder.clavicleElevationRad;
-  roots.scapulaPivot.rotation.order = "ZXY";
-  roots.scapulaPivot.rotation.x = shoulder.scapulaTiltX;
-  roots.scapulaPivot.rotation.z = shoulder.scapulaRelativeZ;
-  roots.shoulderPivot.rotation.order = "ZXY";
-  roots.shoulderPivot.rotation.y = shoulder.humeralExternalRotY;
-  roots.shoulderPivot.rotation.x = shoulder.glenohumeralFlexionRad;
-  roots.shoulderPivot.rotation.z = shoulder.glenohumeralAbductionRad;
-  roots.elbowPivot.rotation.x = elbow.flexionRad;
-  roots.elbowPivot.rotation.z = elbow.carryingConvergenceZ;
+  pivots.claviclePivot.rotation.z = shoulder.clavicleElevationRad * mirrorSign;
+  pivots.scapulaPivot.rotation.order = "ZXY";
+  pivots.scapulaPivot.rotation.x = shoulder.scapulaTiltX;
+  pivots.scapulaPivot.rotation.z = shoulder.scapulaRelativeZ * mirrorSign;
+  pivots.shoulderPivot.rotation.order = "ZXY";
+  pivots.shoulderPivot.rotation.y = shoulder.humeralExternalRotY * mirrorSign;
+  pivots.shoulderPivot.rotation.x = shoulder.glenohumeralFlexionRad;
+  pivots.shoulderPivot.rotation.z = shoulder.glenohumeralAbductionRad * mirrorSign;
+  pivots.elbowPivot.rotation.x = elbow.flexionRad;
+  pivots.elbowPivot.rotation.z = elbow.carryingConvergenceZ * mirrorSign;
+  pivots.wristPivot.rotation.x = -(angles.wrist * Math.PI) / 180;
+  pivots.hipPivot.rotation.x = -(angles.hip * Math.PI) / 180;
+  pivots.hipPivot.rotation.z = ((angles["hip-abduction"] * Math.PI) / 180) * mirrorSign;
+  pivots.patellaPivot.position.set(
+    trochleaCenter[0] - hipPivotPosition[0],
+    trochleaCenter[1] - hipPivotPosition[1],
+    trochleaCenter[2] - hipPivotPosition[2],
+  );
+  pivots.patellaPivot.rotation.x = knee.patellaArcRad;
+  pivots.kneePivot.position.set(
+    kneePivotPosition[0] - hipPivotPosition[0],
+    kneePivotPosition[1] - hipPivotPosition[1] + knee.rollbackY,
+    kneePivotPosition[2] - hipPivotPosition[2] + knee.rollbackZ,
+  );
+  pivots.kneePivot.rotation.x = knee.flexionRad;
+  pivots.kneePivot.rotation.y = knee.internalRotY * mirrorSign;
+  pivots.anklePivot.rotation.x = (angles.ankle * Math.PI) / 180;
+}
+
+export function applyJointGroupTransforms(roots: KinematicPivotGroups, angles: Record<JointId, number>, side: ArticulationSide = "left") {
+  const zeroed = ZERO_JOINT_ANGLES;
+  const leftAngles = side === "right" ? zeroed : angles;
+  const rightAngles = side === "left" ? zeroed : angles;
+  applyLimbGroupTransforms(roots, leftAngles, 1, LEFT_TROCHLEA_CENTER, LEFT_JOINT_PIVOTS.hip, LEFT_JOINT_PIVOTS.knee);
+  applyLimbGroupTransforms(
+    rightLimbPivots(roots),
+    rightAngles,
+    -1,
+    RIGHT_TROCHLEA_CENTER,
+    mirrorX(LEFT_JOINT_PIVOTS.hip),
+    mirrorX(LEFT_JOINT_PIVOTS.knee),
+  );
   roots.neckPivot.rotation.y = (angles.neck * Math.PI) / 180;
-  roots.wristPivot.rotation.x = -(angles.wrist * Math.PI) / 180;
-  roots.hipPivot.rotation.x = -(angles.hip * Math.PI) / 180;
-  roots.hipPivot.rotation.z = (angles["hip-abduction"] * Math.PI) / 180;
-  roots.patellaPivot.position.set(
-    LEFT_TROCHLEA_CENTER[0] - hip[0],
-    LEFT_TROCHLEA_CENTER[1] - hip[1],
-    LEFT_TROCHLEA_CENTER[2] - hip[2],
-  );
-  roots.patellaPivot.rotation.x = knee.patellaArcRad;
-  roots.kneePivot.position.set(
-    kneePivot[0] - hip[0],
-    kneePivot[1] - hip[1] + knee.rollbackY,
-    kneePivot[2] - hip[2] + knee.rollbackZ,
-  );
-  roots.kneePivot.rotation.x = knee.flexionRad;
-  roots.kneePivot.rotation.y = knee.internalRotY;
-  roots.anklePivot.rotation.x = (angles.ankle * Math.PI) / 180;
 }
